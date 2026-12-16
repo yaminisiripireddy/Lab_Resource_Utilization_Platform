@@ -37,14 +37,14 @@ const DueSoonCalibrations = () => {
 
     if (loading) {
         return (
-            <div className="min-h-screen bg-[#0d0e12] flex justify-center items-center">
-                <h2 className="text-white text-xl">Loading...</h2>
+            <div className="min-h-screen bg-white flex justify-center items-center">
+                <h2 className="text-slate-900 text-xl">Loading...</h2>
             </div>
         );
     }
 
     return (
-        <div className="min-h-screen bg-[#0d0e12] text-white px-8 py-8">
+        <div className="min-h-screen bg-white text-slate-900 px-8 py-8">
 
             <div className="flex justify-between items-center mb-8">
 
@@ -53,7 +53,7 @@ const DueSoonCalibrations = () => {
                         Due Soon Calibrations
                     </h1>
 
-                    <p className="text-gray-400 mt-2">
+                    <p className="text-slate-500 mt-2">
                         Equipment requiring calibration soon
                     </p>
                 </div>
@@ -65,12 +65,12 @@ const DueSoonCalibrations = () => {
                         min="1"
                         value={days}
                         onChange={(e) => setDays(e.target.value)}
-                        className="bg-[#222533] border border-gray-700 rounded-lg px-4 py-2 w-28"
+                        className="bg-white border border-slate-200 rounded-lg px-4 py-2 w-28"
                     />
 
                     <button
                         onClick={handleSearch}
-                        className="bg-purple-600 hover:bg-purple-700 px-5 rounded-lg"
+                        className="bg-purple-600 hover:bg-purple-700 px-5 rounded-lg text-white"
                     >
                         Search
                     </button>
@@ -79,11 +79,11 @@ const DueSoonCalibrations = () => {
 
             </div>
 
-            <div className="bg-[#161821] rounded-xl border border-white/10 overflow-hidden">
+            <div className="bg-slate-50 rounded-xl border border-slate-200 overflow-hidden">
 
                 <table className="w-full">
 
-                    <thead className="bg-[#1f2230]">
+                    <thead className="bg-slate-100">
 
                         <tr>
                             <th className="p-4 text-left">Equipment</th>
@@ -102,7 +102,7 @@ const DueSoonCalibrations = () => {
                             <tr>
                                 <td
                                     colSpan="5"
-                                    className="text-center py-10 text-gray-400"
+                                    className="text-center py-10 text-slate-500"
                                 >
                                     No due calibrations found.
                                 </td>
@@ -114,7 +114,7 @@ const DueSoonCalibrations = () => {
 
                                 <tr
                                     key={item.id}
-                                    className="border-t border-white/10 hover:bg-[#202330]"
+                                    className="border-t border-slate-200 hover:bg-slate-100"
                                 >
 
                                     <td className="p-4">{item.equipmentName}</td>
@@ -135,8 +135,8 @@ const DueSoonCalibrations = () => {
                                         <span
                                             className={`px-3 py-1 rounded-full text-sm font-semibold ${
                                                 item.result === "PASS"
-                                                    ? "bg-green-500/20 text-green-400"
-                                                    : "bg-red-500/20 text-red-400"
+                                                    ? "bg-green-500/20 text-green-700"
+                                                    : "bg-red-500/20 text-red-600"
                                             }`}
                                         >
                                             {item.result}

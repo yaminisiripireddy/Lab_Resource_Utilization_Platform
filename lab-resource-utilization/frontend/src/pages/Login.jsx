@@ -28,16 +28,16 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#0d0e12] px-4 relative overflow-hidden font-sans">
+    <div className="min-h-screen flex items-center justify-center bg-white px-4 relative overflow-hidden font-sans">
       {/* Background Neon Glows */}
-      <div className="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] rounded-full bg-purple-900/20 blur-[120px] pointer-events-none"></div>
-      <div className="absolute bottom-[-10%] right-[-10%] w-[500px] h-[500px] rounded-full bg-violet-900/20 blur-[120px] pointer-events-none"></div>
+      <div className="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] rounded-full bg-purple-100/80 blur-[120px] pointer-events-none"></div>
+      <div className="absolute bottom-[-10%] right-[-10%] w-[500px] h-[500px] rounded-full bg-violet-100/80 blur-[120px] pointer-events-none"></div>
 
-      <div className="w-full max-w-md bg-white/[0.03] backdrop-blur-md border border-white/[0.08] rounded-2xl p-8 shadow-2xl relative z-10 transition-all duration-300 hover:border-purple-500/30">
+      <div className="w-full max-w-md bg-slate-50 backdrop-blur-md border border-slate-200 rounded-2xl p-8 shadow-2xl relative z-10 transition-all duration-300 hover:border-purple-500/30">
         
         {/* Back Button */}
         <div className="mb-6">
-          <Link to="/" className="inline-flex items-center gap-2 text-sm text-gray-400 hover:text-white bg-white/5 hover:bg-white/10 px-3 py-1.5 rounded-lg border border-white/10 transition-all w-fit">
+          <Link to="/" className="inline-flex items-center gap-2 text-sm text-slate-500 hover:text-slate-900 bg-slate-100 hover:bg-slate-100 px-3 py-1.5 rounded-lg border border-slate-200 transition-all w-fit">
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
             </svg>
@@ -47,17 +47,17 @@ const Login = () => {
 
         {/* Title & Subtitle */}
         <div className="text-center mb-8">
-          <div className="inline-flex p-3 rounded-full bg-purple-500/10 text-purple-400 mb-3 animate-pulse border border-purple-500/20">
+          <div className="inline-flex p-3 rounded-full bg-purple-500/10 text-purple-600 mb-3 animate-pulse border border-purple-500/20">
             <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
             </svg>
           </div>
-          <h2 className="text-3xl font-bold text-white tracking-tight">Welcome Back</h2>
-          <p className="text-gray-400 mt-2 text-sm">Access your Lab Resource account</p>
+          <h2 className="text-3xl font-bold text-slate-900 tracking-tight">Welcome Back</h2>
+          <p className="text-slate-500 mt-2 text-sm">Access your Lab Resource account</p>
         </div>
 
         {error && (
-          <div className="mb-6 p-4 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400 text-sm flex items-center gap-2 animate-shake">
+          <div className="mb-6 p-4 rounded-lg bg-red-500/10 border border-red-500/20 text-red-600 text-sm flex items-center gap-2 animate-shake">
             <svg className="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
             </svg>
@@ -68,7 +68,7 @@ const Login = () => {
         <form onSubmit={handleSubmit} className="space-y-5">
           <div>
             <label
-                className="block text-sm font-medium text-gray-300 mb-1.5"
+                className="block text-sm font-medium text-slate-600 mb-1.5"
                 htmlFor="login"
             >
               University ID / Email
@@ -81,16 +81,16 @@ const Login = () => {
                 value={loginId}
                 onChange={(e) => setLoginId(e.target.value)}
                 placeholder="e.g. 23CSE1045 or abc@xyz.edu"
-                className="w-full bg-[#16171d] border border-white/[0.08] text-white rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 transition duration-200 placeholder-gray-600"
+                className="w-full bg-white border border-slate-200 text-slate-900 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 transition duration-200 placeholder-slate-400"
             />
           </div>
 
           <div>
             <div className="flex justify-between items-center mb-1.5">
-              <label className="text-sm font-medium text-gray-300" htmlFor="password">
+              <label className="text-sm font-medium text-slate-600" htmlFor="password">
                 Password
               </label>
-              <Link to="/forgot-password" className="text-xs text-purple-400 hover:text-purple-300 font-medium transition duration-200">
+              <Link to="/forgot-password" className="text-xs text-purple-600 hover:text-purple-600 font-medium transition duration-200">
                 Forgot?
               </Link>
             </div>
@@ -102,12 +102,12 @@ const Login = () => {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full bg-[#16171d] border border-white/[0.08] text-white rounded-lg px-4 py-3 pr-12 focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 transition duration-200 placeholder-gray-600"
+                className="w-full bg-white border border-slate-200 text-slate-900 rounded-lg px-4 py-3 pr-12 focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 transition duration-200 placeholder-slate-400"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword((prev) => !prev)}
-                className="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400 hover:text-white transition duration-200"
+                className="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-500 hover:text-slate-900 transition duration-200"
                 aria-label={showPassword ? 'Hide password' : 'Show password'}
               >
                 {showPassword ? (
@@ -137,9 +137,9 @@ const Login = () => {
           </button>
         </form>
 
-        <div className="mt-6 text-center text-sm text-gray-400">
+        <div className="mt-6 text-center text-sm text-slate-500">
           Don't have an account?{' '}
-          <Link to="/signup" className="text-purple-400 hover:text-purple-300 font-medium transition duration-200">
+          <Link to="/signup" className="text-purple-600 hover:text-purple-600 font-medium transition duration-200">
             Sign Up
           </Link>
         </div>

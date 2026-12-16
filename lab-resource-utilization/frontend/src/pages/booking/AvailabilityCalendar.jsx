@@ -4,12 +4,12 @@ import api from '../../services/api';
 import { AuthContext } from '../../context/AuthContext';
 
 const STATUS_COLORS = {
-  PENDING_APPROVAL: { dot: 'bg-amber-400',   text: 'text-amber-400',   bg: 'bg-amber-500/10 border-amber-500/20' },
-  CONFIRMED:        { dot: 'bg-emerald-400',  text: 'text-emerald-400', bg: 'bg-emerald-500/10 border-emerald-500/20' },
-  IN_USE:           { dot: 'bg-blue-400',     text: 'text-blue-400',    bg: 'bg-blue-500/10 border-blue-500/20' },
-  COMPLETED:        { dot: 'bg-purple-400',   text: 'text-purple-400',  bg: 'bg-purple-500/10 border-purple-500/20' },
-  CANCELLED:        { dot: 'bg-gray-500',     text: 'text-gray-400',    bg: 'bg-gray-500/10 border-gray-500/20' },
-  REJECTED:         { dot: 'bg-red-400',      text: 'text-red-400',     bg: 'bg-red-500/10 border-red-500/20' },
+  PENDING_APPROVAL: { dot: 'bg-amber-400 text-white',   text: 'text-amber-700',   bg: 'bg-amber-500/10 border-amber-500/20' },
+  CONFIRMED:        { dot: 'bg-emerald-400 text-white',  text: 'text-emerald-700', bg: 'bg-emerald-500/10 border-emerald-500/20' },
+  IN_USE:           { dot: 'bg-blue-400 text-white',     text: 'text-blue-600',    bg: 'bg-blue-500/10 border-blue-500/20' },
+  COMPLETED:        { dot: 'bg-purple-400 text-white',   text: 'text-purple-600',  bg: 'bg-purple-500/10 border-purple-500/20' },
+  CANCELLED:        { dot: 'bg-slate-400',     text: 'text-slate-500',    bg: 'bg-gray-500/10 border-slate-300' },
+  REJECTED:         { dot: 'bg-red-400 text-white',      text: 'text-red-600',     bg: 'bg-red-500/10 border-red-500/20' },
 };
 
 const DAY_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -260,18 +260,18 @@ const AvailabilityCalendar = () => {
 
   /* ── render ──────────────────────────────────────────────────── */
   return (
-    <div className="min-h-screen bg-[#0d0e12] text-white p-6 md:p-12 font-sans">
+    <div className="min-h-screen bg-white text-slate-900 p-6 md:p-8 font-sans">
       <div className="max-w-6xl mx-auto">
 
         {/* Header */}
         <div className="flex items-center justify-between mb-8 gap-4">
           <div>
             <h1 className="text-3xl font-bold tracking-tight">Availability Calendar</h1>
-            <p className="text-gray-400 mt-1">See equipment bookings at a glance.</p>
+            <p className="text-slate-500 mt-1">See equipment bookings at a glance.</p>
           </div>
           <button
             onClick={() => navigate('/bookings')}
-            className="flex items-center gap-2 px-4 py-2 rounded-lg bg-white/[0.05] border border-white/[0.1] hover:bg-white/[0.1] transition font-medium text-sm shrink-0"
+            className="flex items-center gap-2 px-4 py-2 rounded-lg bg-slate-100 border border-slate-200 hover:bg-slate-100 transition font-medium text-sm shrink-0"
           >
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 19l-7-7 7-7" />
@@ -286,7 +286,7 @@ const AvailabilityCalendar = () => {
           <div className="flex items-center gap-3">
             <button
               onClick={prevMonth}
-              className="p-2 rounded-lg bg-white/[0.05] border border-white/[0.08] hover:bg-white/[0.1] transition"
+              className="p-2 rounded-lg bg-slate-100 border border-slate-200 hover:bg-slate-100 transition"
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 19l-7-7 7-7" />
@@ -297,7 +297,7 @@ const AvailabilityCalendar = () => {
             </span>
             <button
               onClick={nextMonth}
-              className="p-2 rounded-lg bg-white/[0.05] border border-white/[0.08] hover:bg-white/[0.1] transition"
+              className="p-2 rounded-lg bg-slate-100 border border-slate-200 hover:bg-slate-100 transition"
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
@@ -305,7 +305,7 @@ const AvailabilityCalendar = () => {
             </button>
             <button
               onClick={() => { setYear(today.getFullYear()); setMonth(today.getMonth()); setSelectedDay(today); }}
-              className="px-3 py-1.5 text-xs rounded-lg bg-purple-600 hover:bg-purple-500 transition font-medium"
+              className="px-3 py-1.5 text-xs rounded-lg bg-purple-600 hover:bg-purple-500 transition font-medium text-white"
             >
               Today
             </button>
@@ -315,7 +315,7 @@ const AvailabilityCalendar = () => {
           <select
             value={equipFilter}
             onChange={e => { setEquipFilter(e.target.value); setSelectedDay(null); }}
-            className="bg-[#181922] border border-white/[0.08] rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-purple-500 focus:outline-none md:ml-auto"
+            className="bg-white border border-slate-200 rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-purple-500 focus:outline-none md:ml-auto"
           >
             <option value="">All Equipment</option>
             {equipmentList.map(eq => (
@@ -329,21 +329,21 @@ const AvailabilityCalendar = () => {
           {Object.entries(STATUS_COLORS).map(([status, c]) => (
             <div key={status} className="flex items-center gap-1.5">
               <span className={`w-2.5 h-2.5 rounded-full ${c.dot}`} />
-              <span className="text-gray-400">{status.replace(/_/g,' ')}</span>
+              <span className="text-slate-500">{status.replace(/_/g,' ')}</span>
             </div>
           ))}
         </div>
 
         {loading ? (
-          <div className="p-12 text-center text-gray-400">Loading calendar…</div>
+          <div className="p-12 text-center text-slate-500">Loading calendar…</div>
         ) : error ? (
-          <div className="p-12 text-center text-red-400">{error}</div>
+          <div className="p-12 text-center text-red-600">{error}</div>
         ) : (
-          <div className="bg-[#12131a] border border-white/[0.05] rounded-xl overflow-hidden shadow-xl">
+          <div className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xl">
             {/* Day-name header */}
-            <div className="grid grid-cols-7 border-b border-white/[0.05]">
+            <div className="grid grid-cols-7 border-b border-slate-200">
               {DAY_NAMES.map(d => (
-                <div key={d} className="py-3 text-center text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                <div key={d} className="py-3 text-center text-xs font-semibold text-slate-500 uppercase tracking-wider">
                   {d}
                 </div>
               ))}
@@ -353,7 +353,7 @@ const AvailabilityCalendar = () => {
             <div className="grid grid-cols-7">
               {/* Leading empty cells */}
               {Array.from({ length: firstDayOfMonth }).map((_, i) => (
-                <div key={`e-${i}`} className="min-h-[90px] border-b border-r border-white/[0.03] bg-[#0d0e12]/40" />
+                <div key={`e-${i}`} className="min-h-[90px] border-b border-r border-slate-200 bg-white/80" />
               ))}
 
               {/* Day cells */}
@@ -377,16 +377,16 @@ const AvailabilityCalendar = () => {
                   <div
                     key={day}
                     onClick={() => handleDayClick(day)}
-                    className={`min-h-[110px] border-b border-r border-white/[0.03] p-2 cursor-pointer transition
-                      ${isSelected ? 'bg-purple-500/10 ring-1 ring-inset ring-purple-500/40' : 'hover:bg-white/[0.02]'}`}
+                    className={`min-h-[110px] border-b border-r border-slate-200 p-2 cursor-pointer transition
+                      ${isSelected ? 'bg-purple-500/10 ring-1 ring-inset ring-purple-500/40' : 'hover:bg-slate-50'}`}
                   >
                     {/* Day name + date number stacked */}
                     <div className="flex flex-col items-center mb-1.5">
-                      <span className="text-[9px] font-semibold text-gray-600 uppercase tracking-wider leading-none mb-0.5">
+                      <span className="text-[9px] font-semibold text-slate-400 uppercase tracking-wider leading-none mb-0.5">
                         {dayName}
                       </span>
                       <div className={`w-7 h-7 flex items-center justify-center rounded-full text-xs font-bold
-                        ${isToday ? 'bg-purple-600 text-white' : 'text-gray-300'}`}>
+                        ${isToday ? 'bg-purple-600 text-white' : 'text-slate-600'}`}>
                         {day}
                       </div>
                     </div>
@@ -406,7 +406,7 @@ const AvailabilityCalendar = () => {
                         );
                       })}
                       {items.length > 2 && (
-                        <div className="text-[10px] text-gray-500 pl-1">+{items.length - 2} more</div>
+                        <div className="text-[10px] text-slate-500 pl-1">+{items.length - 2} more</div>
                       )}
                     </div>
                   </div>
@@ -418,9 +418,9 @@ const AvailabilityCalendar = () => {
 
         {/* Day detail modal */}
         {selectedDay && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 overflow-y-auto">
-            <div className="bg-[#12131a] border border-white/[0.05] rounded-xl p-6 shadow-xl w-full max-w-2xl max-h-[85vh] overflow-y-auto relative">
-              <div className="flex flex-col md:flex-row md:items-center justify-between mb-6 gap-4 sticky top-0 bg-[#12131a] z-10 pb-4 border-b border-white/[0.05] pt-2">
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 backdrop-blur-sm p-4 overflow-y-auto">
+            <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-xl w-full max-w-2xl max-h-[85vh] overflow-y-auto relative">
+              <div className="flex flex-col md:flex-row md:items-center justify-between mb-6 gap-4 sticky top-0 bg-slate-50 z-10 pb-4 border-b border-slate-200 pt-2">
                 <h2 className="text-xl font-bold">
                   {selectedDay.toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
                 </h2>
@@ -435,13 +435,13 @@ const AvailabilityCalendar = () => {
                       }));
                       setIsAddOpen(true);
                     }}
-                    className="px-4 py-2 bg-purple-600 hover:bg-purple-500 rounded-lg text-sm font-medium transition shadow-lg shadow-purple-500/20 whitespace-nowrap"
+                    className="px-4 py-2 bg-purple-600 hover:bg-purple-500 rounded-lg text-sm font-medium transition shadow-lg shadow-purple-500/20 whitespace-nowrap text-white"
                   >
                     + Add Book Equipment
                   </button>
                   <button
                     onClick={() => setSelectedDay(null)}
-                    className="text-gray-500 hover:text-white transition w-8 h-8 flex items-center justify-center rounded-lg hover:bg-white/[0.05]"
+                    className="text-slate-500 hover:text-slate-900 transition w-8 h-8 flex items-center justify-center rounded-lg hover:bg-slate-100"
                   >
                     ✕
                   </button>
@@ -449,8 +449,8 @@ const AvailabilityCalendar = () => {
               </div>
 
               {dayBookings.length === 0 ? (
-                <div className="py-12 text-center border border-white/[0.02] rounded-lg bg-white/[0.01]">
-                  <p className="text-gray-500">No bookings on this day.</p>
+                <div className="py-12 text-center border border-slate-200 rounded-lg bg-slate-50">
+                  <p className="text-slate-500">No bookings on this day.</p>
                 </div>
               ) : (
                 <div className="space-y-3">
@@ -459,18 +459,18 @@ const AvailabilityCalendar = () => {
                     return (
                       <div key={b.id} className={`flex flex-col md:flex-row md:items-center justify-between gap-3 p-4 rounded-lg border ${c.bg}`}>
                         <div>
-                          <p className="font-semibold text-white text-sm">{b.equipmentName}</p>
-                          <p className="text-xs text-gray-400 mt-0.5">
+                          <p className="font-semibold text-slate-900 text-sm">{b.equipmentName}</p>
+                          <p className="text-xs text-slate-500 mt-0.5">
                             {formatTime(b.startTime)} – {formatTime(b.endTime)}
                           </p>
                           {b.purpose && (
-                            <p className="text-xs text-gray-500 mt-0.5 italic">"{b.purpose}"</p>
+                            <p className="text-xs text-slate-500 mt-0.5 italic">"{b.purpose}"</p>
                           )}
                         </div>
                         <div className="flex items-center gap-3 shrink-0">
                           <div className="text-right">
-                            <p className="text-xs text-gray-400">{b.userName}</p>
-                            <p className="text-[10px] text-gray-600">{b.userEmail}</p>
+                            <p className="text-xs text-slate-500">{b.userName}</p>
+                            <p className="text-[10px] text-slate-400">{b.userEmail}</p>
                           </div>
                           <span className={`px-2.5 py-1 text-xs font-semibold rounded-full border ${c.text} ${c.bg}`}>
                             {b.status.replace(/_/g,' ')}
@@ -489,13 +489,13 @@ const AvailabilityCalendar = () => {
           ADD RESERVATION MODAL
       ════════════════════════════════════════════════════════ */}
       {isAddOpen && (
-        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 overflow-y-auto">
-          <div className="bg-[#12131a] border border-white/[0.08] rounded-2xl p-6 w-full max-w-lg shadow-2xl my-8 relative">
+        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-slate-900/40 backdrop-blur-sm p-4 overflow-y-auto">
+          <div className="bg-white border border-slate-200 rounded-2xl p-6 w-full max-w-lg shadow-2xl my-8 relative">
             <h2 className="text-xl font-bold mb-4">New Reservation</h2>
 
             {submitError && (
               <div className={`mb-4 p-3 rounded-lg text-sm border flex gap-2 items-start
-                ${isConflict ? 'bg-orange-500/10 border-orange-500/20 text-orange-400' : 'bg-red-500/10 border-red-500/20 text-red-400'}`}>
+                ${isConflict ? 'bg-orange-500/10 border-orange-500/20 text-orange-700' : 'bg-red-500/10 border-red-500/20 text-red-600'}`}>
                 <svg className="w-4 h-4 mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
                 </svg>
@@ -508,7 +508,7 @@ const AvailabilityCalendar = () => {
                         type="button"
                         onClick={handleJoinWaitlist}
                         disabled={joiningWaitlist || waitlistSuccess}
-                        className="w-full px-3 py-1.5 rounded bg-orange-500/20 hover:bg-orange-500/30 border border-orange-500/30 transition text-xs font-medium flex items-center justify-center gap-2 text-orange-400"
+                        className="w-full px-3 py-1.5 rounded bg-orange-500/20 hover:bg-orange-500/30 border border-orange-500/30 transition text-xs font-medium flex items-center justify-center gap-2 text-orange-700"
                       >
                         {joiningWaitlist ? (
                           <>
@@ -538,7 +538,7 @@ const AvailabilityCalendar = () => {
             )}
 
             {waitlistSuccess && (
-              <div className="mb-4 p-3 rounded-lg text-sm border bg-emerald-500/10 border-emerald-500/20 text-emerald-400 flex gap-2 items-start">
+              <div className="mb-4 p-3 rounded-lg text-sm border bg-emerald-500/10 border-emerald-500/20 text-emerald-700 flex gap-2 items-start">
                 <svg className="w-4 h-4 mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7" />
                 </svg>
@@ -547,7 +547,7 @@ const AvailabilityCalendar = () => {
             )}
 
             {waitlistInfo && (
-              <div className="mb-4 p-3 rounded-lg text-sm border bg-blue-500/10 border-blue-500/20 text-blue-400 flex gap-2 items-start">
+              <div className="mb-4 p-3 rounded-lg text-sm border bg-blue-500/10 border-blue-500/20 text-blue-600 flex gap-2 items-start">
                 <svg className="w-4 h-4 mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
@@ -557,8 +557,8 @@ const AvailabilityCalendar = () => {
 
             <form onSubmit={handleAddSubmit} className="space-y-4">
               <div>
-                <label className="block text-sm text-gray-400 mb-1">Equipment *</label>
-                <select required name="equipmentId" value={formData.equipmentId} onChange={handleInputChange} className="w-full bg-[#181922] border border-white/[0.08] rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-purple-500 focus:outline-none">
+                <label className="block text-sm text-slate-500 mb-1">Equipment *</label>
+                <select required name="equipmentId" value={formData.equipmentId} onChange={handleInputChange} className="w-full bg-white border border-slate-200 rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-purple-500 focus:outline-none">
                   <option value="">Select equipment…</option>
                   {equipmentList.map(eq => (
                     <option key={eq.id} value={eq.id}>{eq.name} — {eq.status.replace(/_/g, ' ')} (Qty: {eq.availableQuantity ?? eq.quantity})</option>
@@ -566,13 +566,13 @@ const AvailabilityCalendar = () => {
                 </select>
 
                 {equipmentList.find(e => e.id == formData.equipmentId)?.status === 'UNDER_MAINTENANCE' && (
-                  <div className="mt-3 p-3.5 rounded-xl text-sm border bg-amber-500/10 border-amber-500/30 text-amber-300 flex gap-3 items-start shadow-sm">
-                    <svg className="w-5 h-5 mt-0.5 shrink-0 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <div className="mt-3 p-3.5 rounded-xl text-sm border bg-amber-500/10 border-amber-500/30 text-amber-700 flex gap-3 items-start shadow-sm">
+                    <svg className="w-5 h-5 mt-0.5 shrink-0 text-amber-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2"
                         d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
                     </svg>
                     <div>
-                      <p className="font-semibold text-amber-200">Equipment Under Maintenance</p>
+                      <p className="font-semibold text-amber-700">Equipment Under Maintenance</p>
                       <p className="text-xs mt-0.5 text-amber-300/90 leading-relaxed">
                         This equipment is currently undergoing maintenance and cannot be booked.
                       </p>
@@ -582,59 +582,59 @@ const AvailabilityCalendar = () => {
               </div>
 
               <div>
-                <label className="block text-sm text-gray-400 mb-1">Quantity *</label>
-                <input required type="number" min="1" disabled={!formData.equipmentId || equipmentList.find(e => e.id == formData.equipmentId)?.status === 'UNDER_MAINTENANCE'} max={equipmentList.find(e => e.id == formData.equipmentId)?.availableQuantity ?? 1} name="quantity" value={formData.equipmentId ? formData.quantity : ''} onChange={handleInputChange} className="w-full bg-[#181922] border border-white/[0.08] rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-purple-500 text-white focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed" />
+                <label className="block text-sm text-slate-500 mb-1">Quantity *</label>
+                <input required type="number" min="1" disabled={!formData.equipmentId || equipmentList.find(e => e.id == formData.equipmentId)?.status === 'UNDER_MAINTENANCE'} max={equipmentList.find(e => e.id == formData.equipmentId)?.availableQuantity ?? 1} name="quantity" value={formData.equipmentId ? formData.quantity : ''} onChange={handleInputChange} className="w-full bg-white border border-slate-200 rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-purple-500 text-slate-900 focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed" />
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm text-gray-400 mb-1">Start Time *</label>
-                  <input required type="datetime-local" disabled={equipmentList.find(e => e.id == formData.equipmentId)?.status === 'UNDER_MAINTENANCE'} name="startTime" value={formData.startTime} onChange={handleInputChange} className="w-full bg-[#181922] border border-white/[0.08] rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-purple-500 text-white focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed" />
+                  <label className="block text-sm text-slate-500 mb-1">Start Time *</label>
+                  <input required type="datetime-local" disabled={equipmentList.find(e => e.id == formData.equipmentId)?.status === 'UNDER_MAINTENANCE'} name="startTime" value={formData.startTime} onChange={handleInputChange} className="w-full bg-white border border-slate-200 rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-purple-500 text-slate-900 focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed" />
                 </div>
                 <div>
-                  <label className="block text-sm text-gray-400 mb-1">End Time *</label>
-                  <input required type="datetime-local" disabled={equipmentList.find(e => e.id == formData.equipmentId)?.status === 'UNDER_MAINTENANCE'} name="endTime" value={formData.endTime} onChange={handleInputChange} className="w-full bg-[#181922] border border-white/[0.08] rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-purple-500 text-white focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed" />
+                  <label className="block text-sm text-slate-500 mb-1">End Time *</label>
+                  <input required type="datetime-local" disabled={equipmentList.find(e => e.id == formData.equipmentId)?.status === 'UNDER_MAINTENANCE'} name="endTime" value={formData.endTime} onChange={handleInputChange} className="w-full bg-white border border-slate-200 rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-purple-500 text-slate-900 focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed" />
                 </div>
               </div>
 
               <div>
-                <label className="block text-sm text-gray-400 mb-1">Purpose *</label>
-                <textarea required rows="2" disabled={equipmentList.find(e => e.id == formData.equipmentId)?.status === 'UNDER_MAINTENANCE'} name="purpose" value={formData.purpose} onChange={handleInputChange} placeholder="State the usage purpose…" className="w-full bg-[#181922] border border-white/[0.08] rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-purple-500 focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed" />
+                <label className="block text-sm text-slate-500 mb-1">Purpose *</label>
+                <textarea required rows="2" disabled={equipmentList.find(e => e.id == formData.equipmentId)?.status === 'UNDER_MAINTENANCE'} name="purpose" value={formData.purpose} onChange={handleInputChange} placeholder="State the usage purpose…" className="w-full bg-white border border-slate-200 rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-purple-500 focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed" />
               </div>
 
-              <div className="border border-white/[0.06] rounded-xl p-4 bg-white/[0.01]">
+              <div className="border border-slate-200 rounded-xl p-4 bg-slate-50">
                 <label className="flex items-center gap-3 cursor-pointer select-none">
                   <div className="relative">
                     <input type="checkbox" name="isRecurring" checked={formData.isRecurring} onChange={handleInputChange} className="sr-only peer" />
-                    <div className="w-10 h-5 bg-white/10 rounded-full peer-checked:bg-purple-600 transition-colors" />
+                    <div className="w-10 h-5 bg-slate-100 rounded-full peer-checked:bg-purple-600 transition-colors" />
                     <div className="absolute top-0.5 left-0.5 w-4 h-4 bg-white rounded-full transition-transform peer-checked:translate-x-5" />
                   </div>
-                  <span className="text-sm font-medium text-gray-300">Recurring Booking</span>
+                  <span className="text-sm font-medium text-slate-600">Recurring Booking</span>
                 </label>
 
                 {formData.isRecurring && (
                   <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs text-gray-500 mb-1">Pattern *</label>
-                      <select name="recurrencePattern" required={formData.isRecurring} value={formData.recurrencePattern} onChange={handleInputChange} className="w-full bg-[#181922] border border-white/[0.08] rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-purple-500 focus:outline-none">
+                      <label className="block text-xs text-slate-500 mb-1">Pattern *</label>
+                      <select name="recurrencePattern" required={formData.isRecurring} value={formData.recurrencePattern} onChange={handleInputChange} className="w-full bg-white border border-slate-200 rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-purple-500 focus:outline-none">
                         <option value="">Select pattern…</option>
                         {RECURRENCE_OPTIONS.map(opt => <option key={opt} value={opt}>{opt.charAt(0) + opt.slice(1).toLowerCase()}</option>)}
                       </select>
                     </div>
                     <div>
-                      <label className="block text-xs text-gray-500 mb-1">Recurrence End Date</label>
-                      <input type="date" name="recurrenceEndDate" value={formData.recurrenceEndDate} onChange={handleInputChange} className="w-full bg-[#181922] border border-white/[0.08] rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-purple-500 text-white focus:outline-none" />
+                      <label className="block text-xs text-slate-500 mb-1">Recurrence End Date</label>
+                      <input type="date" name="recurrenceEndDate" value={formData.recurrenceEndDate} onChange={handleInputChange} className="w-full bg-white border border-slate-200 rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-purple-500 text-slate-900 focus:outline-none" />
                     </div>
                   </div>
                 )}
               </div>
 
-              <div className="flex justify-end gap-3 pt-4 border-t border-white/[0.05] mt-2">
-                <button type="button" disabled={submitting} onClick={() => { setIsAddOpen(false); resetForm(); }} className="px-4 py-2 rounded-lg bg-white/[0.05] hover:bg-white/[0.1] text-sm transition">
+              <div className="flex justify-end gap-3 pt-4 border-t border-slate-200 mt-2">
+                <button type="button" disabled={submitting} onClick={() => { setIsAddOpen(false); resetForm(); }} className="px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-100 text-sm transition">
                   {waitlistSuccess || waitlistInfo ? 'Close' : 'Cancel'}
                 </button>
                 {!waitlistSuccess && !waitlistInfo && (
-                  <button type="submit" disabled={submitting || equipmentList.find(e => e.id == formData.equipmentId)?.status === 'UNDER_MAINTENANCE'} className="px-4 py-2 rounded-lg bg-purple-600 hover:bg-purple-500 text-sm font-medium transition shadow-lg shadow-purple-500/20 flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed">
+                  <button type="submit" disabled={submitting || equipmentList.find(e => e.id == formData.equipmentId)?.status === 'UNDER_MAINTENANCE'} className="px-4 py-2 rounded-lg bg-purple-600 hover:bg-purple-500 text-sm font-medium transition shadow-lg shadow-purple-500/20 flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed text-white">
                     {submitting ? 'Verifying…' : 'Book Equipment'}
                   </button>
                 )}

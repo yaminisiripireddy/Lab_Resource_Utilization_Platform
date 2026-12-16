@@ -1,66 +1,18 @@
-//import React, { useContext, useState } from 'react';
 import React, { useContext, useState, useEffect, useRef } from "react";
-import { Link, useNavigate, useLocation } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
 import {
   getMyNotifications,
   markAllAsRead
 } from "../services/notificationService";
-// Configuration for role-based navigation menus
-const ROLE_MENUS = {
-  RESEARCHER: [
-    { label: 'Dashboard', path: '/dashboard/researcher' },
-    { label: 'Equipment', path: '/researcher/equipment' },
-    { label: 'Bookings', path: '/bookings' },
-    { label: 'Reports', path: '/researcher/reports' },
-  ],
+import { ROLE_MENUS } from './Sidebar';
 
-  LAB_TECHNICIAN: [
-    { label: 'Dashboard', path: '/dashboard/lab-technician' },
-    { label: 'Equipment', path: '/equipment' },
-    { label: 'Calibration', path: '/calibrations' },
-    { label: 'Maintenance', path: '/maintenance' },
-    { label: 'Reports', path: '/reports' },   // <-- ADD THIS
-  ],
-
-  LAB_MANAGER: [
-    { label: 'Dashboard', path: '/dashboard/lab-manager' },
-    { label: 'Equipment Management', path: '/equipment' },
-    { label: 'Calibration', path: '/calibrations' },
-    { label: 'Maintenance', path: '/maintenance' },
-    { label: 'Bookings', path: '/bookings' },
-    { label: 'Utilization', path: '/analytics/utilization' },
-    { label: 'Reports', path: '/reports' },
-  ],
-
-  DEPARTMENT_HEAD: [
-    { label: 'Dashboard', path: '/dashboard/department-head' },
-    { label: 'Bookings', path: '/bookings' },
-    { label: 'Utilization', path: '/analytics/utilization' },
-    { label: 'Reports', path: '/reports' },
-  ],
-
-  INSTITUTION_ADMIN: [
-    { label: 'Dashboard', path: '/dashboard/institution-admin' },
-    { label: 'Users', path: '/users' },
-    { label: 'Utilization', path: '/analytics/utilization' },
-    { label: 'Reports', path: '/reports' },
-  ],
-
-  SYSTEM_ADMIN: [
-    { label: 'Dashboard', path: '/dashboard/system-admin' },
-    { label: 'Equipment', path: '/equipment' },
-    { label: 'Calibration', path: '/calibrations' },
-    { label: 'Bookings', path: '/bookings' },
-    { label: 'Utilization', path: '/analytics/utilization' },
-    { label: 'Maintenance', path: '/maintenance' },
-    { label: 'Users', path: '/users' },
-    { label: 'Reports', path: '/reports' },
-    { label: 'Settings', path: '/settings' },
-  ]
-};
-
-const Navbar = () => {
+/**
+ * Top bar shown next to the sidebar.
+ * Holds the sidebar toggle, the current section title, notifications and the profile menu.
+ * (Notification + logout behaviour is unchanged from the previous navbar.)
+ */
+const Navbar = ({ onToggleSidebar, sidebarOpen }) => {
   const { user, logout } = useContext(AuthContext);
   const navigate = useNavigate();
   const location = useLocation();
@@ -88,18 +40,6 @@ const Navbar = () => {
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
-
-  if (!user) return null;
-
-  // Retrieve the authorized links for the current user's role
-  // Default to empty array if role is somehow undefined
-  const authorizedLinks = ROLE_MENUS[user.role] || [];
-
-  const handleLogout = () => {
-    logout();
-    navigate('/');
-  };
-
 
   const fetchNotifications = async () => {
 
@@ -129,46 +69,44 @@ const Navbar = () => {
 
   }, [user]);
 
+  if (!user) return null;
+
+  // Section title = the menu entry that matches the current URL
+  const authorizedLinks = ROLE_MENUS[user.role] || [];
+  const currentSection = authorizedLinks.find(l => location.pathname.startsWith(l.path));
+
+  const handleLogout = () => {
+    logout();
+    navigate('/');
+  };
+
   return (
-    <nav className="bg-[#12131a] border-b border-white/[0.05] sticky top-0 z-50 shadow-md">
-      <div className="max-w-[1400px] mx-auto px-4 py-3 flex flex-col md:flex-row items-center justify-between gap-2 md:gap-4">
-        
-        {/* Logo and Brand */}
-        <div className="flex items-center gap-3 shrink-0">
-          <Link to={authorizedLinks.length > 0 ? authorizedLinks[0].path : "/"} className="flex items-center gap-2 group">
-            <div className="p-2 rounded-lg bg-gradient-to-tr from-purple-600 to-indigo-600 group-hover:shadow-lg group-hover:shadow-purple-500/30 transition">
-              <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
-              </svg>
-            </div>
-            <span className="font-bold tracking-tight text-white hidden md:block">Lab Resource</span>
-          </Link>
+    <header className="sticky top-0 z-30 h-16 bg-white/90 backdrop-blur border-b border-slate-200">
+      <div className="h-full px-4 sm:px-6 flex items-center justify-between gap-4">
+
+        {/* Sidebar toggle + section title */}
+        <div className="flex items-center gap-3 min-w-0">
+          <button
+            type="button"
+            onClick={onToggleSidebar}
+            aria-label={sidebarOpen ? "Close sidebar" : "Open sidebar"}
+            aria-expanded={sidebarOpen}
+            className="w-10 h-10 shrink-0 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-600 hover:text-slate-900 flex items-center justify-center transition cursor-pointer"
+          >
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h10" />
+            </svg>
+          </button>
+          {currentSection && (
+            <h1 className="text-base sm:text-lg font-semibold text-slate-900 truncate">
+              {currentSection.label}
+            </h1>
+          )}
         </div>
 
-        {/* Dynamic Role-Aware Navigation Links */}
-        <div className="flex items-center gap-1 overflow-x-auto w-full md:w-auto pb-1 md:pb-0 [::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] justify-center md:justify-start">
-          {authorizedLinks.map((link, index) => {
-            const isActive = location.pathname.startsWith(link.path);
-            return (
-              <Link
-                key={index}
-                to={link.path}
-                className={`px-2.5 py-1.5 rounded-lg text-xs md:text-sm font-medium transition-all duration-200 whitespace-nowrap ${
-                  isActive 
-                    ? 'bg-purple-500/10 text-purple-400 border border-purple-500/20' 
-                    : 'text-gray-400 hover:text-white hover:bg-white/[0.05]'
-                }`}
-              >
-                {link.label}
-              </Link>
-            );
-          })}
-        </div>
-
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-3">
 
           {/* Notification Bell */}
-
           <div className="relative" ref={notificationRef}>
 
             <button
@@ -187,12 +125,13 @@ const Navbar = () => {
 
                 }}
 
-                className="relative w-10 h-10 rounded-full bg-[#1a1c23] hover:bg-[#252833] flex items-center justify-center transition"
+                aria-label="Notifications"
+                className="relative w-10 h-10 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-600 hover:text-slate-900 flex items-center justify-center transition cursor-pointer"
 
             >
 
               <svg
-                  className="w-6 h-6 text-white"
+                  className="w-5 h-5"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -207,7 +146,7 @@ const Navbar = () => {
 
               {unreadCount > 0 && (
 
-                  <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
+                  <span className="absolute -top-1.5 -right-1.5 min-w-5 h-5 px-1 bg-red-500 text-white text-[11px] font-semibold rounded-full flex items-center justify-center ring-2 ring-white">
 
                     {unreadCount}
 
@@ -219,10 +158,10 @@ const Navbar = () => {
 
             {notificationOpen && (
 
-                <div className="absolute right-0 mt-3 w-96 max-h-[500px] bg-[#1a1c23] rounded-xl border border-white/10 shadow-2xl z-50 overflow-hidden">
-                  <div className="p-4 border-b border-white/10">
+                <div className="absolute right-0 mt-3 w-[calc(100vw-2rem)] sm:w-96 max-h-[500px] bg-white rounded-2xl border border-slate-200 shadow-xl z-50 overflow-hidden">
+                  <div className="px-5 py-4 border-b border-slate-200 bg-slate-50">
 
-                    <h2 className="text-white font-bold text-lg">
+                    <h2 className="text-slate-900 font-bold text-base">
                       Notifications
                     </h2>
 
@@ -230,13 +169,13 @@ const Navbar = () => {
 
                   {notifications.length === 0 ? (
 
-                      <div className="p-5 text-gray-300 text-center">
+                      <div className="p-8 text-slate-500 text-center text-sm">
                         No notifications
                       </div>
 
                   ) : (
 
-                      <div className="max-h-[420px] overflow-y-auto scrollbar-thin scrollbar-thumb-purple-500 scrollbar-track-[#1a1c23]">
+                      <div className="max-h-[420px] overflow-y-auto">
 
                         {notifications.map(notification => (
                           <div
@@ -245,17 +184,17 @@ const Navbar = () => {
                                 setNotificationOpen(false);
                                 navigate('/bookings?tab=all');
                               }}
-                              className="p-4 border-b border-white/5 hover:bg-white/5 transition duration-200 cursor-pointer"
+                              className="px-5 py-4 border-b border-slate-100 hover:bg-slate-50 transition duration-200 cursor-pointer"
                           >
-                            <h3 className="text-white font-semibold">
+                            <h3 className="text-slate-900 font-semibold text-sm">
                               {notification.title}
                             </h3>
 
-                            <p className="text-gray-300 text-sm mt-1 leading-relaxed">
+                            <p className="text-slate-600 text-sm mt-1 leading-relaxed">
                               {notification.message}
                             </p>
 
-                            <p className="text-gray-500 text-xs mt-3">
+                            <p className="text-slate-400 text-xs mt-2">
                               {new Date(notification.createdAt).toLocaleString()}
                             </p>
                           </div>
@@ -273,47 +212,44 @@ const Navbar = () => {
 
          {/* User Profile & Actions */}
         <div className="relative flex items-center shrink-0" ref={profileRef}>
-          <button 
+          <button
             onClick={() => setDropdownOpen(!dropdownOpen)}
-            className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/[0.03] border border-white/[0.08] hover:bg-white/[0.08] transition duration-200 cursor-pointer"
+            className="flex items-center gap-2 pl-1.5 pr-3 h-10 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 transition duration-200 cursor-pointer"
           >
-            <div className="w-7 h-7 rounded-full bg-purple-500/20 flex items-center justify-center text-purple-400">
+            <div className="w-7 h-7 rounded-full bg-purple-100 flex items-center justify-center text-purple-700">
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
             </div>
-            <span className="text-sm font-medium text-gray-200">Profile</span>
+            <span className="hidden sm:inline text-sm font-medium text-slate-700">Profile</span>
+            <svg className="hidden sm:block w-4 h-4 text-slate-400" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" /></svg>
           </button>
 
           {dropdownOpen && (
 
-              <div className="absolute right-0 top-12 w-64 bg-[#1a1c23] border border-white/10 rounded-xl shadow-2xl overflow-hidden z-50">
+              <div className="absolute right-0 top-12 w-64 bg-white border border-slate-200 rounded-2xl shadow-xl overflow-hidden z-50">
+
+                <div className="px-4 py-3 border-b border-slate-200 bg-slate-50">
+                  <p className="text-sm font-semibold text-slate-900 truncate">{user.name || user.email}</p>
+                  {user.name && user.email && (
+                    <p className="text-xs text-slate-500 truncate">{user.email}</p>
+                  )}
+                </div>
 
                 <button
                     onClick={() => {
                       navigate("/profile");
                       setDropdownOpen(false);
                     }}
-                    className="w-full text-left px-4 py-3 hover:bg-white/5 text-white flex items-center gap-3"
+                    className="w-full text-left px-4 py-3 hover:bg-slate-50 text-slate-700 text-sm flex items-center gap-3 cursor-pointer"
                 >
-                  👤
+                  <svg className="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
                   <span>View Profile</span>
                 </button>
 
-                {/*<button*/}
-                {/*    onClick={() => {*/}
-                {/*      navigate("/notifications");*/}
-                {/*      setDropdownOpen(false);*/}
-                {/*    }}*/}
-                {/*    className="w-full text-left px-4 py-3 hover:bg-white/5 text-white flex items-center gap-3"*/}
-                {/*>*/}
-                {/*  🔔*/}
-                {/*  <span>Notifications</span>*/}
-                {/*</button>*/}
-
                 <button
                     onClick={handleLogout}
-                    className="w-full text-left px-4 py-3 hover:bg-red-500/10 text-red-400 flex items-center gap-3"
+                    className="w-full text-left px-4 py-3 hover:bg-red-50 text-red-600 text-sm flex items-center gap-3 border-t border-slate-100 cursor-pointer"
                 >
-                  🚪
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" /></svg>
                   <span>Logout</span>
                 </button>
 
@@ -322,8 +258,8 @@ const Navbar = () => {
           )}
         </div>
       </div>
-        </div>
-    </nav>
+      </div>
+    </header>
   );
 };
 

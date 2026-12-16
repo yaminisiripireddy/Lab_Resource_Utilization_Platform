@@ -24,7 +24,7 @@ ReactDOM.createRoot(document.getElementById("root")).render(
           closeOnClick
           pauseOnHover
           draggable
-          theme="dark"
+          theme="light"
         />
       </BrowserRouter>
     </AuthProvider>

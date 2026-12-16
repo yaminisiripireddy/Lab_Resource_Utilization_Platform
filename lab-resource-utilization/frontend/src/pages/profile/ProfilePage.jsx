@@ -108,7 +108,7 @@ const ProfilePage = () => {
 
         return(
 
-            <div className="min-h-screen bg-[#0d0e12] flex items-center justify-center text-white">
+            <div className="min-h-screen bg-white flex items-center justify-center text-slate-900">
 
                 Loading Profile...
 
@@ -120,7 +120,7 @@ const ProfilePage = () => {
 
     return (
 
-        <div className="min-h-screen bg-[#0d0e12] text-white">
+        <div className="min-h-screen bg-white text-slate-900">
 
             <div className="max-w-6xl mx-auto px-6 py-10">
 
@@ -132,7 +132,7 @@ const ProfilePage = () => {
                         My Profile
                     </h1>
 
-                    <p className="text-gray-400 mt-2">
+                    <p className="text-slate-500 mt-2">
                         Manage your personal information and account details.
                     </p>
 
@@ -140,13 +140,13 @@ const ProfilePage = () => {
 
                 {/* Profile Card */}
 
-                <div className="bg-[#12131a] rounded-3xl border border-white/10 shadow-xl p-8">
+                <div className="bg-white rounded-3xl border border-slate-200 shadow-xl p-8">
 
                     <div className="flex flex-col md:flex-row items-center gap-8">
 
                         {/* Avatar */}
 
-                        <div className="w-32 h-32 rounded-full bg-gradient-to-br from-purple-600 to-indigo-600 flex items-center justify-center text-5xl font-bold">
+                        <div className="w-32 h-32 rounded-full bg-gradient-to-br from-purple-600 to-indigo-600 flex items-center justify-center text-5xl font-bold text-white">
 
                             {profile.name?.charAt(0).toUpperCase()}
 
@@ -162,7 +162,7 @@ const ProfilePage = () => {
 
                             </h2>
 
-                            <p className="text-purple-400 text-lg mt-2">
+                            <p className="text-purple-600 text-lg mt-2">
 
                                 {profile.role}
 
@@ -172,14 +172,14 @@ const ProfilePage = () => {
 
                                 <div>
 
-                                    <label className="text-gray-400 text-sm">
+                                    <label className="text-slate-500 text-sm">
 
                                         Email Address
 
                                     </label>
 
 
-                                    <div className="mt-2 bg-[#1d1f27] rounded-lg px-4 py-3 border border-white/10 text-gray-300">
+                                    <div className="mt-2 bg-slate-100 rounded-lg px-4 py-3 border border-slate-200 text-slate-600">
 
                                         {profile.email}
 
@@ -189,11 +189,11 @@ const ProfilePage = () => {
 
                                 <div>
 
-                                    <label className="text-gray-400 text-sm">
+                                    <label className="text-slate-500 text-sm">
                                         University ID
                                     </label>
 
-                                    <div className="mt-2 bg-[#1d1f27] rounded-lg px-4 py-3 border border-white/10 text-gray-300">
+                                    <div className="mt-2 bg-slate-100 rounded-lg px-4 py-3 border border-slate-200 text-slate-600">
 
                                         {profile.universityId}
 
@@ -205,13 +205,13 @@ const ProfilePage = () => {
 
                                 <div>
 
-                                    <label className="text-gray-400 text-sm">
+                                    <label className="text-slate-500 text-sm">
 
                                         Role
 
                                     </label>
 
-                                    <div className="mt-2 bg-[#1d1f27] rounded-lg px-4 py-3 border border-white/10 text-gray-300 uppercase">
+                                    <div className="mt-2 bg-slate-100 rounded-lg px-4 py-3 border border-slate-200 text-slate-600 uppercase">
 
                                         {profile.role}
 
@@ -229,7 +229,7 @@ const ProfilePage = () => {
 
                 {/* Personal Information */}
 
-                <div className="mt-10 bg-[#12131a] rounded-3xl border border-white/10 shadow-xl p-8">
+                <div className="mt-10 bg-white rounded-3xl border border-slate-200 shadow-xl p-8">
 
                     <h2 className="text-2xl font-bold mb-8">
 
@@ -243,7 +243,7 @@ const ProfilePage = () => {
 
                         <div>
 
-                            <label className="block text-gray-400 mb-2">
+                            <label className="block text-slate-500 mb-2">
 
                                 Full Name
 
@@ -254,7 +254,7 @@ const ProfilePage = () => {
                                 name="name"
                                 value={profile.name || ""}
                                 onChange={handleChange}
-                                className="w-full bg-[#1d1f27] border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-purple-500"
+                                className="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-slate-900 focus:outline-none focus:border-purple-500"
                             />
 
                         </div>
@@ -266,7 +266,7 @@ const ProfilePage = () => {
 
                         <div>
 
-                            <label className="block text-gray-400 mb-2">
+                            <label className="block text-slate-500 mb-2">
 
                                 Age
 
@@ -277,7 +277,7 @@ const ProfilePage = () => {
                                 name="age"
                                 value={profile.age || ""}
                                 onChange={handleChange}
-                                className="w-full bg-[#1d1f27] border border-white/10 rounded-xl px-4 py-3 text-white"
+                                className="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-slate-900"
                             />
 
                         </div>
@@ -286,7 +286,7 @@ const ProfilePage = () => {
 
                         <div>
 
-                            <label className="block text-gray-400 mb-2">
+                            <label className="block text-slate-500 mb-2">
 
                                 Gender
 
@@ -296,7 +296,7 @@ const ProfilePage = () => {
                                 name="gender"
                                 value={profile.gender || ""}
                                 onChange={handleChange}
-                                className="w-full bg-[#1d1f27] border border-white/10 rounded-xl px-4 py-3 text-white"
+                                className="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-slate-900"
                             >
 
                                 <option value="">Select</option>
@@ -315,7 +315,7 @@ const ProfilePage = () => {
 
                         <div>
 
-                            <label className="block text-gray-400 mb-2">
+                            <label className="block text-slate-500 mb-2">
 
                                 Phone Number
 
@@ -326,7 +326,7 @@ const ProfilePage = () => {
                                 name="phone"
                                 value={profile.phone || ""}
                                 onChange={handleChange}
-                                className="w-full bg-[#1d1f27] border border-white/10 rounded-xl px-4 py-3 text-white"
+                                className="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-slate-900"
                             />
 
                         </div>
@@ -335,7 +335,7 @@ const ProfilePage = () => {
 
                         <div>
 
-                            <label className="block text-gray-400 mb-2">
+                            <label className="block text-slate-500 mb-2">
 
                                 Department
 
@@ -346,7 +346,7 @@ const ProfilePage = () => {
                                 name="department"
                                 value={profile.department || ""}
                                 onChange={handleChange}
-                                className="w-full bg-[#1d1f27] border border-white/10 rounded-xl px-4 py-3 text-white"
+                                className="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-slate-900"
                             />
 
                         </div>
@@ -355,7 +355,7 @@ const ProfilePage = () => {
 
                         <div>
 
-                            <label className="block text-gray-400 mb-2">
+                            <label className="block text-slate-500 mb-2">
 
                                 Institution
 
@@ -366,7 +366,7 @@ const ProfilePage = () => {
                                 name="institution"
                                 value={profile.institution || ""}
                                 onChange={handleChange}
-                                className="w-full bg-[#1d1f27] border border-white/10 rounded-xl px-4 py-3 text-white"
+                                className="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-slate-900"
                             />
 
                         </div>
@@ -376,7 +376,7 @@ const ProfilePage = () => {
                 </div>
                 {message && (
 
-                    <div className="mb-6 text-green-400 font-medium">
+                    <div className="mb-6 text-green-700 font-medium">
 
                         {message}
 
@@ -391,7 +391,7 @@ const ProfilePage = () => {
 
                         disabled={saving}
 
-                        className="px-8 py-3 bg-purple-600 hover:bg-purple-500 rounded-xl font-semibold transition"
+                        className="px-8 py-3 bg-purple-600 hover:bg-purple-500 rounded-xl font-semibold transition text-white"
 
                     >
 

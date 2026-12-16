@@ -151,55 +151,55 @@ const UsersReport = () => {
 
     if (loading) {
         return (
-            <div className="min-h-screen bg-[#0d0e12] flex justify-center items-center text-white">
+            <div className="min-h-screen bg-white flex justify-center items-center text-slate-900">
                 Loading Users Report...
             </div>
         );
     }
 
     return (
-        <div className="min-h-screen bg-[#0d0e12] text-white p-8">
+        <div className="min-h-screen bg-white text-slate-900 p-8">
             <div className="max-w-7xl mx-auto">
                 <h1 className="text-4xl font-bold">Users Report</h1>
-                <p className="text-gray-400 mt-2">
+                <p className="text-slate-500 mt-2">
                     Generate registered user account reports and role distributions.
                 </p>
 
                 {/* Summary */}
                 <div className="grid md:grid-cols-4 gap-5 mt-8">
-                    <div className="bg-[#15171f] rounded-xl p-5">
-                        <p className="text-gray-400 text-sm">Total Users</p>
-                        <h2 className="text-3xl mt-2 font-bold text-purple-400">
+                    <div className="bg-slate-50 rounded-xl p-5">
+                        <p className="text-slate-500 text-sm">Total Users</p>
+                        <h2 className="text-3xl mt-2 font-bold text-purple-600">
                             {summary["Total Users"]}
                         </h2>
                     </div>
-                    <div className="bg-[#15171f] rounded-xl p-5">
-                        <p className="text-gray-400 text-sm">Researchers</p>
-                        <h2 className="text-3xl mt-2 font-bold text-blue-400">
+                    <div className="bg-slate-50 rounded-xl p-5">
+                        <p className="text-slate-500 text-sm">Researchers</p>
+                        <h2 className="text-3xl mt-2 font-bold text-blue-600">
                             {summary["Researchers"]}
                         </h2>
                     </div>
-                    <div className="bg-[#15171f] rounded-xl p-5">
-                        <p className="text-gray-400 text-sm">Lab Technicians</p>
-                        <h2 className="text-3xl mt-2 font-bold text-green-400">
+                    <div className="bg-slate-50 rounded-xl p-5">
+                        <p className="text-slate-500 text-sm">Lab Technicians</p>
+                        <h2 className="text-3xl mt-2 font-bold text-green-700">
                             {summary["Lab Technicians"]}
                         </h2>
                     </div>
-                    <div className="bg-[#15171f] rounded-xl p-5">
-                        <p className="text-gray-400 text-sm">Admins & Managers</p>
-                        <h2 className="text-3xl mt-2 font-bold text-yellow-400">
+                    <div className="bg-slate-50 rounded-xl p-5">
+                        <p className="text-slate-500 text-sm">Admins & Managers</p>
+                        <h2 className="text-3xl mt-2 font-bold text-yellow-700">
                             {summary["Admins & Managers"]}
                         </h2>
                     </div>
                 </div>
 
                 {/* Filters */}
-                <div className="bg-[#15171f] rounded-xl mt-8 p-6">
+                <div className="bg-slate-50 rounded-xl mt-8 p-6">
                     <div className="grid md:grid-cols-4 gap-5">
                         <select
                             value={roleFilter}
                             onChange={(e) => setRoleFilter(e.target.value)}
-                            className="bg-[#0d0e12] rounded-lg p-3 text-white border border-white/10"
+                            className="bg-white rounded-lg p-3 text-slate-900 border border-slate-200"
                         >
                             {roles.map((r) => (
                                 <option key={r} value={r}>
@@ -210,7 +210,7 @@ const UsersReport = () => {
                         <select
                             value={departmentFilter}
                             onChange={(e) => setDepartmentFilter(e.target.value)}
-                            className="bg-[#0d0e12] rounded-lg p-3 text-white border border-white/10"
+                            className="bg-white rounded-lg p-3 text-slate-900 border border-slate-200"
                         >
                             {departments.map((dept) => (
                                 <option key={dept} value={dept}>
@@ -222,7 +222,7 @@ const UsersReport = () => {
                             placeholder="Search by name, email, ID..."
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
-                            className="bg-[#0d0e12] rounded-lg p-3 text-white border border-white/10 md:col-span-2"
+                            className="bg-white rounded-lg p-3 text-slate-900 border border-slate-200 md:col-span-2"
                         />
                     </div>
 
@@ -233,7 +233,7 @@ const UsersReport = () => {
                                 setDepartmentFilter("ALL");
                                 setSearch("");
                             }}
-                            className="px-5 py-3 rounded-lg bg-white/10 hover:bg-white/20 transition font-medium"
+                            className="px-5 py-3 rounded-lg bg-slate-100 hover:bg-slate-200 transition font-medium"
                         >
                             Clear Filters
                         </button>
@@ -241,13 +241,13 @@ const UsersReport = () => {
                         <div className="flex gap-4">
                             <button
                                 onClick={handlePDF}
-                                className="bg-red-600 hover:bg-red-500 px-6 py-3 rounded-lg font-semibold transition"
+                                className="bg-red-600 hover:bg-red-500 px-6 py-3 rounded-lg font-semibold transition text-white"
                             >
                                 📄 Generate PDF
                             </button>
                             <button
                                 onClick={handleExcel}
-                                className="bg-green-600 hover:bg-green-500 px-6 py-3 rounded-lg font-semibold transition"
+                                className="bg-green-600 hover:bg-green-500 px-6 py-3 rounded-lg font-semibold transition text-white"
                             >
                                 📊 Export Excel
                             </button>
@@ -256,13 +256,13 @@ const UsersReport = () => {
 
                     <div className="mt-10">
                         <h2 className="text-2xl font-bold">User Accounts Preview</h2>
-                        <p className="text-gray-400 mt-2 mb-6">
+                        <p className="text-slate-500 mt-2 mb-6">
                             Showing {filteredUsers.length} of {usersList.length} registered users
                         </p>
 
-                        <div className="overflow-x-auto rounded-xl border border-white/10">
+                        <div className="overflow-x-auto rounded-xl border border-slate-200">
                             <table className="min-w-full">
-                                <thead className="bg-[#1b1d26]">
+                                <thead className="bg-slate-50">
                                     <tr>
                                         <th className="text-left p-4">ID</th>
                                         <th className="text-left p-4">Name</th>
@@ -276,19 +276,19 @@ const UsersReport = () => {
                                 <tbody>
                                     {filteredUsers.length === 0 ? (
                                         <tr>
-                                            <td colSpan="7" className="text-center p-10 text-gray-400">
+                                            <td colSpan="7" className="text-center p-10 text-slate-500">
                                                 No user accounts found.
                                             </td>
                                         </tr>
                                     ) : (
                                         filteredUsers.map((record) => (
-                                            <tr key={record.id} className="border-t border-white/10 hover:bg-white/5 transition">
+                                            <tr key={record.id} className="border-t border-slate-200 hover:bg-slate-100 transition">
                                                 <td className="p-4">{record.id}</td>
                                                 <td className="p-4 font-semibold">{record.name}</td>
                                                 <td className="p-4">{record.email}</td>
                                                 <td className="p-4">{record.universityId || "-"}</td>
                                                 <td className="p-4">
-                                                    <span className="px-3 py-1 rounded-full text-xs font-semibold uppercase bg-purple-500/20 text-purple-300">
+                                                    <span className="px-3 py-1 rounded-full text-xs font-semibold uppercase bg-purple-500/20 text-purple-600">
                                                         {record.role ? record.role.replace(/_/g, ' ') : "-"}
                                                     </span>
                                                 </td>

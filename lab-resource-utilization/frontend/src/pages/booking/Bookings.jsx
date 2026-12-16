@@ -5,12 +5,12 @@ import { AuthContext } from '../../context/AuthContext';
 
 /* ── status helpers ─────────────────────────────────────────────── */
 const STATUS_STYLES = {
-  PENDING_APPROVAL: 'bg-amber-500/10 text-amber-400 border-amber-500/20',
-  CONFIRMED:        'bg-emerald-500/10 text-emerald-400 border-emerald-500/20',
-  IN_USE:           'bg-blue-500/10 text-blue-400 border-blue-500/20',
-  COMPLETED:        'bg-purple-500/10 text-purple-400 border-purple-500/20',
-  CANCELLED:        'bg-red-500/10 text-red-400 border-red-500/20',
-  REJECTED:         'bg-red-500/10 text-red-400 border-red-500/20',
+  PENDING_APPROVAL: 'bg-amber-500/10 text-amber-700 border-amber-500/20',
+  CONFIRMED:        'bg-emerald-500/10 text-emerald-700 border-emerald-500/20',
+  IN_USE:           'bg-blue-500/10 text-blue-600 border-blue-500/20',
+  COMPLETED:        'bg-purple-500/10 text-purple-600 border-purple-500/20',
+  CANCELLED:        'bg-red-500/10 text-red-600 border-red-500/20',
+  REJECTED:         'bg-red-500/10 text-red-600 border-red-500/20',
 };
 
 const RECURRENCE_OPTIONS = ['DAILY', 'WEEKLY', 'BIWEEKLY', 'MONTHLY'];
@@ -287,22 +287,22 @@ const Bookings = () => {
 
   /* ── render ─────────────────────────────────────────────────── */
   return (
-    <div className="min-h-screen bg-[#0d0e12] text-white p-6 md:p-12 font-sans">
+    <div className="min-h-screen bg-white text-slate-900 p-6 md:p-8 font-sans">
       <div className="max-w-7xl mx-auto">
 
         {/* ── Page header ── */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
           <div>
             <h1 className="text-3xl font-bold tracking-tight">Booking Management</h1>
-            <p className="text-gray-400 mt-1">Reserve equipment and monitor time slots.</p>
+            <p className="text-slate-500 mt-1">Reserve equipment and monitor time slots.</p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
             {/* Quick-nav links to sub-pages */}
             <Link
               to="/bookings/calendar"
-              className="px-4 py-2 rounded-lg bg-white/[0.05] border border-white/[0.08] hover:bg-white/[0.1] transition font-medium text-sm flex items-center gap-1.5"
+              className="px-4 py-2 rounded-lg bg-slate-100 border border-slate-200 hover:bg-slate-100 transition font-medium text-sm flex items-center gap-1.5"
             >
-              <svg className="w-4 h-4 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-4 h-4 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2"
                   d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
               </svg>
@@ -310,9 +310,9 @@ const Bookings = () => {
             </Link>
             <Link
               to="/bookings/history"
-              className="px-4 py-2 rounded-lg bg-white/[0.05] border border-white/[0.08] hover:bg-white/[0.1] transition font-medium text-sm flex items-center gap-1.5"
+              className="px-4 py-2 rounded-lg bg-slate-100 border border-slate-200 hover:bg-slate-100 transition font-medium text-sm flex items-center gap-1.5"
             >
-              <svg className="w-4 h-4 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-4 h-4 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2"
                   d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
               </svg>
@@ -320,9 +320,9 @@ const Bookings = () => {
             </Link>
             <Link
               to="/bookings/waitlist"
-              className="px-4 py-2 rounded-lg bg-white/[0.05] border border-white/[0.08] hover:bg-white/[0.1] transition font-medium text-sm flex items-center gap-1.5"
+              className="px-4 py-2 rounded-lg bg-slate-100 border border-slate-200 hover:bg-slate-100 transition font-medium text-sm flex items-center gap-1.5"
             >
-              <svg className="w-4 h-4 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-4 h-4 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2"
                   d="M4 6h16M4 10h16M4 14h16M4 18h16" />
               </svg>
@@ -330,7 +330,7 @@ const Bookings = () => {
             </Link>
             <button
               onClick={() => { resetForm(); setIsAddOpen(true); }}
-              className="px-4 py-2 rounded-lg bg-purple-600 hover:bg-purple-500 transition shadow-lg shadow-purple-500/20 font-medium text-sm"
+              className="px-4 py-2 rounded-lg bg-purple-600 hover:bg-purple-500 transition shadow-lg shadow-purple-500/20 font-medium text-sm text-white"
             >
               + Reserve Equipment
             </button>
@@ -338,16 +338,16 @@ const Bookings = () => {
         </div>
 
         {/* ── Tabs and Filters Row ── */}
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-end border-b border-white/[0.05] mb-6 pb-2 gap-4">
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-end border-b border-slate-200 mb-6 pb-2 gap-4">
           
           {/* Tabs: 'My Bookings' strictly for Researchers, 'All Portal Bookings' for all other roles */}
           <div className="flex gap-4">
             {isResearcher ? (
-              <span className="pb-2 px-1 text-sm font-semibold border-b-2 border-purple-500 text-purple-400">
+              <span className="pb-2 px-1 text-sm font-semibold border-b-2 border-purple-500 text-purple-600">
                 My Bookings
               </span>
             ) : (
-              <span className="pb-2 px-1 text-sm font-semibold border-b-2 border-purple-500 text-purple-400">
+              <span className="pb-2 px-1 text-sm font-semibold border-b-2 border-purple-500 text-purple-600">
                 All Portal Bookings
               </span>
             )}
@@ -358,11 +358,11 @@ const Bookings = () => {
             <div className="flex flex-wrap items-center gap-4">
                {/* Status Filter */}
                <div className="flex items-center gap-2">
-                 <span className="text-xs text-gray-400 font-medium">Status:</span>
+                 <span className="text-xs text-slate-500 font-medium">Status:</span>
                  <select
                    value={statusFilter}
                    onChange={(e) => setStatusFilter(e.target.value)}
-                   className="bg-[#181922] border border-white/[0.08] rounded-lg px-2 py-1.5 text-sm text-white focus:ring-2 focus:ring-purple-500 focus:outline-none"
+                   className="bg-white border border-slate-200 rounded-lg px-2 py-1.5 text-sm text-slate-900 focus:ring-2 focus:ring-purple-500 focus:outline-none"
                  >
                    <option value="">All ({bookings.length})</option>
                    {Object.entries(counts).map(([status, count]) => (
@@ -374,11 +374,11 @@ const Bookings = () => {
                {/* Role Filter (only for managers looking at all bookings) */}
                {canViewAllBookings && viewTab === 'all' && (
                  <div className="flex items-center gap-2">
-                   <span className="text-xs text-gray-400 font-medium">Role:</span>
+                   <span className="text-xs text-slate-500 font-medium">Role:</span>
                    <select
                      value={roleFilter}
                      onChange={(e) => setRoleFilter(e.target.value)}
-                     className="bg-[#181922] border border-white/[0.08] rounded-lg px-2 py-1.5 text-sm text-white focus:ring-2 focus:ring-purple-500 focus:outline-none"
+                     className="bg-white border border-slate-200 rounded-lg px-2 py-1.5 text-sm text-slate-900 focus:ring-2 focus:ring-purple-500 focus:outline-none"
                    >
                      <option value="">All Roles</option>
                      {Array.from(new Set(bookings.map(b => b.userRole).filter(Boolean))).map(role => (
@@ -392,13 +392,13 @@ const Bookings = () => {
         </div>
 
         {/* ── Bookings table ── */}
-        <div className="bg-[#12131a] border border-white/[0.05] rounded-xl overflow-hidden shadow-xl">
+        <div className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xl">
           {loading ? (
-            <div className="p-12 text-center text-gray-400">Loading bookings…</div>
+            <div className="p-12 text-center text-slate-500">Loading bookings…</div>
           ) : error ? (
-            <div className="p-12 text-center text-red-400">{error}</div>
+            <div className="p-12 text-center text-red-600">{error}</div>
           ) : displayed.length === 0 ? (
-            <div className="p-12 text-center text-gray-500">
+            <div className="p-12 text-center text-slate-500">
               {statusFilter
                 ? `No bookings with status "${statusFilter.replace(/_/g, ' ')}".`
                 : 'No reservations found. Click "Reserve Equipment" to start.'}
@@ -407,43 +407,43 @@ const Bookings = () => {
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="bg-[#161720] border-b border-white/[0.05]">
-                    <th className="px-6 py-4 text-xs font-semibold text-gray-400 uppercase">Equipment</th>
-                    <th className="px-6 py-4 text-xs font-semibold text-gray-400 uppercase">Reserved By</th>
-                    <th className="px-6 py-4 text-xs font-semibold text-gray-400 uppercase">Start Time</th>
-                    <th className="px-6 py-4 text-xs font-semibold text-gray-400 uppercase">End Time</th>
-                    <th className="px-6 py-4 text-xs font-semibold text-gray-400 uppercase">Purpose</th>
-                    <th className="px-6 py-4 text-xs font-semibold text-gray-400 uppercase">Recurring</th>
-                    <th className="px-6 py-4 text-xs font-semibold text-gray-400 uppercase">Status</th>
+                  <tr className="bg-slate-50 border-b border-slate-200">
+                    <th className="px-6 py-4 text-xs font-semibold text-slate-500 uppercase">Equipment</th>
+                    <th className="px-6 py-4 text-xs font-semibold text-slate-500 uppercase">Reserved By</th>
+                    <th className="px-6 py-4 text-xs font-semibold text-slate-500 uppercase">Start Time</th>
+                    <th className="px-6 py-4 text-xs font-semibold text-slate-500 uppercase">End Time</th>
+                    <th className="px-6 py-4 text-xs font-semibold text-slate-500 uppercase">Purpose</th>
+                    <th className="px-6 py-4 text-xs font-semibold text-slate-500 uppercase">Recurring</th>
+                    <th className="px-6 py-4 text-xs font-semibold text-slate-500 uppercase">Status</th>
                     {showActionsColumn && (
-                      <th className="px-6 py-4 text-xs font-semibold text-gray-400 uppercase text-right">Actions</th>
+                      <th className="px-6 py-4 text-xs font-semibold text-slate-500 uppercase text-right">Actions</th>
                     )}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-white/[0.03]">
+                <tbody className="divide-y divide-slate-200">
                   {displayed.map(item => (
-                    <tr key={item.id} className="hover:bg-white/[0.02] transition">
-                      <td className="px-6 py-4 font-medium text-white">{item.equipmentName}</td>
-                      <td className="px-6 py-4 text-sm text-gray-400">
+                    <tr key={item.id} className="hover:bg-slate-50 transition">
+                      <td className="px-6 py-4 font-medium text-slate-900">{item.equipmentName}</td>
+                      <td className="px-6 py-4 text-sm text-slate-500">
                         <div>{item.userName}</div>
-                        <div className="text-xs text-gray-600">{item.userEmail}</div>
+                        <div className="text-xs text-slate-400">{item.userEmail}</div>
                       </td>
-                      <td className="px-6 py-4 text-sm text-gray-400">
+                      <td className="px-6 py-4 text-sm text-slate-500">
                         {new Date(item.startTime).toLocaleString()}
                       </td>
-                      <td className="px-6 py-4 text-sm text-gray-400">
+                      <td className="px-6 py-4 text-sm text-slate-500">
                         {new Date(item.endTime).toLocaleString()}
                       </td>
-                      <td className="px-6 py-4 text-sm text-gray-400" style={{ wordBreak: 'break-word', whiteSpace: 'normal' }}>
+                      <td className="px-6 py-4 text-sm text-slate-500" style={{ wordBreak: 'break-word', whiteSpace: 'normal' }}>
                         {item.purpose}
                       </td>
                       <td className="px-6 py-4 text-sm">
                         {item.isRecurring ? (
-                          <span className="px-2 py-0.5 text-xs rounded bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+                          <span className="px-2 py-0.5 text-xs rounded bg-indigo-500/10 text-indigo-600 border border-indigo-500/20">
                             {item.recurrencePattern || 'Recurring'}
                           </span>
                         ) : (
-                          <span className="text-gray-700">—</span>
+                          <span className="text-slate-500">—</span>
                         )}
                       </td>
                       <td className="px-6 py-4">
@@ -462,7 +462,7 @@ const Bookings = () => {
                                (isManagerOrAdmin && item.status === 'CONFIRMED') ) && (
                               <button
                                 onClick={() => handleStatusChange(item.id, 'CANCELLED')}
-                                className="text-red-400 hover:text-red-300 text-xs px-2.5 py-1.5 rounded bg-red-500/5 border border-red-500/10 hover:bg-red-500/10 transition whitespace-nowrap"
+                                className="text-red-600 hover:text-red-600 text-xs px-2.5 py-1.5 rounded bg-red-500/5 border border-red-500/10 hover:bg-red-500/10 transition whitespace-nowrap"
                               >
                                 Cancel
                               </button>
@@ -473,13 +473,13 @@ const Bookings = () => {
                               <>
                                 <button
                                   onClick={() => handleStatusChange(item.id, 'CONFIRMED')}
-                                  className="text-emerald-400 hover:text-emerald-300 text-xs px-2.5 py-1.5 rounded bg-emerald-500/5 border border-emerald-500/10 hover:bg-emerald-500/10 transition whitespace-nowrap"
+                                  className="text-emerald-700 hover:text-emerald-700 text-xs px-2.5 py-1.5 rounded bg-emerald-500/5 border border-emerald-500/10 hover:bg-emerald-500/10 transition whitespace-nowrap"
                                 >
                                   Approve
                                 </button>
                                 <button
                                   onClick={() => handleReject(item.id)}
-                                  className="text-red-400 hover:text-red-300 text-xs px-2.5 py-1.5 rounded bg-red-500/5 border border-red-500/10 hover:bg-red-500/10 transition whitespace-nowrap"
+                                  className="text-red-600 hover:text-red-600 text-xs px-2.5 py-1.5 rounded bg-red-500/5 border border-red-500/10 hover:bg-red-500/10 transition whitespace-nowrap"
                                 >
                                   Reject
                                 </button>
@@ -490,7 +490,7 @@ const Bookings = () => {
                             {item.status === 'CONFIRMED' && (
                               <button
                                 onClick={() => handleStatusChange(item.id, 'IN_USE')}
-                                className="text-blue-400 hover:text-blue-300 text-xs px-2.5 py-1.5 rounded bg-blue-500/5 border border-blue-500/10 hover:bg-blue-500/10 transition"
+                                className="text-blue-600 hover:text-blue-600 text-xs px-2.5 py-1.5 rounded bg-blue-500/5 border border-blue-500/10 hover:bg-blue-500/10 transition"
                               >
                                 Check In
                               </button>
@@ -500,7 +500,7 @@ const Bookings = () => {
                             {item.status === 'IN_USE' && (
                               <button
                                 onClick={() => handleStatusChange(item.id, 'COMPLETED')}
-                                className="text-purple-400 hover:text-purple-300 text-xs px-2.5 py-1.5 rounded bg-purple-500/5 border border-purple-500/10 hover:bg-purple-500/10 transition"
+                                className="text-purple-600 hover:text-purple-600 text-xs px-2.5 py-1.5 rounded bg-purple-500/5 border border-purple-500/10 hover:bg-purple-500/10 transition"
                               >
                                 Complete
                               </button>
@@ -521,21 +521,21 @@ const Bookings = () => {
           ADD RESERVATION MODAL
       ════════════════════════════════════════════════════════ */}
       {isAddOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 overflow-y-auto">
-          <div className="bg-[#12131a] border border-white/[0.08] rounded-2xl p-6 w-full max-w-lg shadow-2xl my-8">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 backdrop-blur-sm p-4 overflow-y-auto">
+          <div className="bg-white border border-slate-200 rounded-2xl p-6 w-full max-w-lg shadow-2xl my-8">
             <h2 className="text-xl font-bold mb-4">New Reservation</h2>
 
             <form onSubmit={handleAddSubmit} className="space-y-4">
 
               {/* Equipment select */}
               <div>
-                <label className="block text-sm text-gray-400 mb-1">Equipment *</label>
+                <label className="block text-sm text-slate-500 mb-1">Equipment *</label>
                 <select
                   required
                   name="equipmentId"
                   value={formData.equipmentId}
                   onChange={handleInputChange}
-                  className="w-full bg-[#181922] border border-white/[0.08] rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-purple-500 focus:outline-none"
+                  className="w-full bg-white border border-slate-200 rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-purple-500 focus:outline-none"
                 >
                   <option value="">Select equipment…</option>
                   {equipmentList.map(eq => (
@@ -546,13 +546,13 @@ const Bookings = () => {
                 </select>
 
                 {equipmentList.find(e => e.id == formData.equipmentId)?.status === 'UNDER_MAINTENANCE' && (
-                  <div className="mt-3 p-3.5 rounded-xl text-sm border bg-amber-500/10 border-amber-500/30 text-amber-300 flex gap-3 items-start shadow-sm">
-                    <svg className="w-5 h-5 mt-0.5 shrink-0 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <div className="mt-3 p-3.5 rounded-xl text-sm border bg-amber-500/10 border-amber-500/30 text-amber-700 flex gap-3 items-start shadow-sm">
+                    <svg className="w-5 h-5 mt-0.5 shrink-0 text-amber-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2"
                         d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
                     </svg>
                     <div>
-                      <p className="font-semibold text-amber-200">Equipment Under Maintenance</p>
+                      <p className="font-semibold text-amber-700">Equipment Under Maintenance</p>
                       <p className="text-xs mt-0.5 text-amber-300/90 leading-relaxed">
                         This equipment is currently undergoing maintenance and cannot be booked.
                       </p>
@@ -563,22 +563,22 @@ const Bookings = () => {
 
               {/* Quantity */}
               <div>
-                <label className="block text-sm text-gray-400 mb-1">Quantity *</label>
+                <label className="block text-sm text-slate-500 mb-1">Quantity *</label>
                 <input
                   required type="number" min="1"
                   disabled={!formData.equipmentId}
                   max={equipmentList.find(e => e.id == formData.equipmentId)?.availableQuantity ?? 1}
                   name="quantity" value={formData.equipmentId ? formData.quantity : ''}
                   onChange={handleInputChange}
-                  className="w-full bg-[#181922] border border-white/[0.08] rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-purple-500 text-white focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full bg-white border border-slate-200 rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-purple-500 text-slate-900 focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed"
                 />
               </div>
 
             {submitError && (
               <div className={`mb-4 p-3 rounded-lg text-sm border flex gap-2 items-start
                 ${isConflict
-                  ? 'bg-orange-500/10 border-orange-500/20 text-orange-400'
-                  : 'bg-red-500/10 border-red-500/20 text-red-400'}`}>
+                  ? 'bg-orange-500/10 border-orange-500/20 text-orange-700'
+                  : 'bg-red-500/10 border-red-500/20 text-red-600'}`}>
                 <svg className="w-4 h-4 mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2"
                     d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
@@ -599,7 +599,7 @@ const Bookings = () => {
                         type="button"
                         onClick={handleJoinWaitlist}
                         disabled={joiningWaitlist || waitlistSuccess || !!waitlistInfo}
-                        className="w-full px-3 py-1.5 rounded bg-orange-500/20 hover:bg-orange-500/30 border border-orange-500/30 transition text-xs font-medium flex items-center justify-center gap-2 text-orange-400"
+                        className="w-full px-3 py-1.5 rounded bg-orange-500/20 hover:bg-orange-500/30 border border-orange-500/30 transition text-xs font-medium flex items-center justify-center gap-2 text-orange-700"
                       >
                         {joiningWaitlist ? (
                           <>
@@ -636,7 +636,7 @@ const Bookings = () => {
             )}
 
             {waitlistSuccess && (
-              <div className="mb-4 p-3 rounded-lg text-sm border bg-emerald-500/10 border-emerald-500/20 text-emerald-400 flex gap-2 items-start">
+              <div className="mb-4 p-3 rounded-lg text-sm border bg-emerald-500/10 border-emerald-500/20 text-emerald-700 flex gap-2 items-start">
                 <svg className="w-4 h-4 mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7" />
                 </svg>
@@ -645,7 +645,7 @@ const Bookings = () => {
             )}
 
             {waitlistInfo && (
-              <div className="mb-4 p-3 rounded-lg text-sm border bg-blue-500/10 border-blue-500/20 text-blue-400 flex gap-2 items-start">
+              <div className="mb-4 p-3 rounded-lg text-sm border bg-blue-500/10 border-blue-500/20 text-blue-600 flex gap-2 items-start">
                 <svg className="w-4 h-4 mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
@@ -656,39 +656,39 @@ const Bookings = () => {
               {/* Time range */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm text-gray-400 mb-1">Start Time *</label>
+                  <label className="block text-sm text-slate-500 mb-1">Start Time *</label>
                   <input
                     required type="datetime-local"
                     name="startTime" value={formData.startTime}
                     onChange={handleInputChange}
-                    className="w-full bg-[#181922] border border-white/[0.08] rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-purple-500 text-white focus:outline-none"
+                    className="w-full bg-white border border-slate-200 rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-purple-500 text-slate-900 focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm text-gray-400 mb-1">End Time *</label>
+                  <label className="block text-sm text-slate-500 mb-1">End Time *</label>
                   <input
                     required type="datetime-local"
                     name="endTime" value={formData.endTime}
                     onChange={handleInputChange}
-                    className="w-full bg-[#181922] border border-white/[0.08] rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-purple-500 text-white focus:outline-none"
+                    className="w-full bg-white border border-slate-200 rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-purple-500 text-slate-900 focus:outline-none"
                   />
                 </div>
               </div>
 
               {/* Purpose */}
               <div>
-                <label className="block text-sm text-gray-400 mb-1">Purpose *</label>
+                <label className="block text-sm text-slate-500 mb-1">Purpose *</label>
                 <textarea
                   required rows="2"
                   name="purpose" value={formData.purpose}
                   onChange={handleInputChange}
                   placeholder="State the usage purpose…"
-                  className="w-full bg-[#181922] border border-white/[0.08] rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-purple-500 focus:outline-none"
+                  className="w-full bg-white border border-slate-200 rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-purple-500 focus:outline-none"
                 />
               </div>
 
               {/* ── Recurring booking toggle ── */}
-              <div className="border border-white/[0.06] rounded-xl p-4 bg-white/[0.01]">
+              <div className="border border-slate-200 rounded-xl p-4 bg-slate-50">
                 <label className="flex items-center gap-3 cursor-pointer select-none">
                   <div className="relative">
                     <input
@@ -698,22 +698,22 @@ const Bookings = () => {
                       onChange={handleInputChange}
                       className="sr-only peer"
                     />
-                    <div className="w-10 h-5 bg-white/10 rounded-full peer-checked:bg-purple-600 transition-colors" />
+                    <div className="w-10 h-5 bg-slate-100 rounded-full peer-checked:bg-purple-600 transition-colors" />
                     <div className="absolute top-0.5 left-0.5 w-4 h-4 bg-white rounded-full transition-transform peer-checked:translate-x-5" />
                   </div>
-                  <span className="text-sm font-medium text-gray-300">Recurring Booking</span>
+                  <span className="text-sm font-medium text-slate-600">Recurring Booking</span>
                 </label>
 
                 {formData.isRecurring && (
                   <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs text-gray-500 mb-1">Pattern *</label>
+                      <label className="block text-xs text-slate-500 mb-1">Pattern *</label>
                       <select
                         name="recurrencePattern"
                         required={formData.isRecurring}
                         value={formData.recurrencePattern}
                         onChange={handleInputChange}
-                        className="w-full bg-[#181922] border border-white/[0.08] rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-purple-500 focus:outline-none"
+                        className="w-full bg-white border border-slate-200 rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-purple-500 focus:outline-none"
                       >
                         <option value="">Select pattern…</option>
                         {RECURRENCE_OPTIONS.map(opt => (
@@ -722,13 +722,13 @@ const Bookings = () => {
                       </select>
                     </div>
                     <div>
-                      <label className="block text-xs text-gray-500 mb-1">Recurrence End Date</label>
+                      <label className="block text-xs text-slate-500 mb-1">Recurrence End Date</label>
                       <input
                         type="date"
                         name="recurrenceEndDate"
                         value={formData.recurrenceEndDate}
                         onChange={handleInputChange}
-                        className="w-full bg-[#181922] border border-white/[0.08] rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-purple-500 text-white focus:outline-none"
+                        className="w-full bg-white border border-slate-200 rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-purple-500 text-slate-900 focus:outline-none"
                       />
                     </div>
                   </div>
@@ -736,12 +736,12 @@ const Bookings = () => {
               </div>
 
               {/* Submit row */}
-              <div className="flex justify-end gap-3 pt-4 border-t border-white/[0.05] mt-2">
+              <div className="flex justify-end gap-3 pt-4 border-t border-slate-200 mt-2">
                 <button
                   type="button"
                   disabled={submitting}
                   onClick={() => { setIsAddOpen(false); resetForm(); }}
-                  className="px-4 py-2 rounded-lg bg-white/[0.05] hover:bg-white/[0.1] text-sm transition"
+                  className="px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-100 text-sm transition"
                 >
                   {waitlistSuccess || waitlistInfo ? 'Close' : 'Cancel'}
                 </button>
@@ -749,7 +749,7 @@ const Bookings = () => {
                   <button
                     type="submit"
                     disabled={submitting || equipmentList.find(e => e.id == formData.equipmentId)?.status === 'UNDER_MAINTENANCE'}
-                    className="px-4 py-2 rounded-lg bg-purple-600 hover:bg-purple-500 text-sm font-medium transition shadow-lg shadow-purple-500/20 flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="px-4 py-2 rounded-lg bg-purple-600 hover:bg-purple-500 text-sm font-medium transition shadow-lg shadow-purple-500/20 flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed text-white"
                   >
                     {submitting ? (
                       <>
@@ -771,47 +771,47 @@ const Bookings = () => {
           REJECT MODAL
       ════════════════════════════════════════════════════════ */}
       {rejectModal.open && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-          <div className="bg-[#12131a] border border-red-500/20 rounded-2xl p-6 w-full max-w-md shadow-2xl">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 backdrop-blur-sm p-4">
+          <div className="bg-white border border-red-500/20 rounded-2xl p-6 w-full max-w-md shadow-2xl">
             <div className="flex items-center gap-3 mb-4">
               <div className="w-10 h-10 rounded-full bg-red-500/10 flex items-center justify-center shrink-0">
-                <svg className="w-5 h-5 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-5 h-5 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2"
                     d="M6 18L18 6M6 6l12 12" />
                 </svg>
               </div>
               <div>
-                <h2 className="text-lg font-bold text-white">Reject Booking</h2>
-                <p className="text-xs text-gray-400">Booking #{rejectModal.bookingId}</p>
+                <h2 className="text-lg font-bold text-slate-900">Reject Booking</h2>
+                <p className="text-xs text-slate-500">Booking #{rejectModal.bookingId}</p>
               </div>
             </div>
 
             <div className="mb-5">
-              <label className="block text-sm text-gray-400 mb-1.5">
-                Reason for rejection <span className="text-gray-600">(optional)</span>
+              <label className="block text-sm text-slate-500 mb-1.5">
+                Reason for rejection <span className="text-slate-400">(optional)</span>
               </label>
               <textarea
                 rows="3"
                 value={rejectReason}
                 onChange={e => setRejectReason(e.target.value)}
                 placeholder="e.g. Equipment unavailable due to maintenance, conflicting priority booking…"
-                className="w-full bg-[#181922] border border-white/[0.08] rounded-lg px-4 py-2.5 text-sm focus:ring-2 focus:ring-red-500/50 focus:outline-none text-white placeholder-gray-600 resize-none"
+                className="w-full bg-white border border-slate-200 rounded-lg px-4 py-2.5 text-sm focus:ring-2 focus:ring-red-500/50 focus:outline-none text-slate-900 placeholder-slate-400 resize-none"
               />
-              <p className="text-xs text-gray-600 mt-1">This reason will be visible to the requester.</p>
+              <p className="text-xs text-slate-400 mt-1">This reason will be visible to the requester.</p>
             </div>
 
             <div className="flex justify-end gap-3">
               <button
                 onClick={() => setRejectModal({ open: false, bookingId: null })}
                 disabled={rejectSubmitting}
-                className="px-4 py-2 rounded-lg bg-white/[0.05] hover:bg-white/[0.1] text-sm transition"
+                className="px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-100 text-sm transition"
               >
                 Cancel
               </button>
               <button
                 onClick={submitReject}
                 disabled={rejectSubmitting}
-                className="px-4 py-2 rounded-lg bg-red-600 hover:bg-red-500 text-sm font-medium transition flex items-center gap-2 disabled:opacity-60"
+                className="px-4 py-2 rounded-lg bg-red-600 hover:bg-red-500 text-sm font-medium transition flex items-center gap-2 disabled:opacity-60 text-white"
               >
                 {rejectSubmitting ? (
                   <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />

@@ -18,21 +18,21 @@ import {
 
 const StatCard = ({ label, value, color = 'purple', icon, sub }) => {
     const colors = {
-        purple: 'bg-purple-500/10 text-purple-400 border-purple-500/20',
-        emerald: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20',
-        amber: 'bg-amber-500/10 text-amber-400 border-amber-500/20',
-        blue: 'bg-blue-500/10 text-blue-400 border-blue-500/20',
-        red: 'bg-red-500/10 text-red-400 border-red-500/20',
-        indigo: 'bg-indigo-500/10 text-indigo-400 border-indigo-500/20',
+        purple: 'bg-purple-500/10 text-purple-600 border-purple-500/20',
+        emerald: 'bg-emerald-500/10 text-emerald-700 border-emerald-500/20',
+        amber: 'bg-amber-500/10 text-amber-700 border-amber-500/20',
+        blue: 'bg-blue-500/10 text-blue-600 border-blue-500/20',
+        red: 'bg-red-500/10 text-red-600 border-red-500/20',
+        indigo: 'bg-indigo-500/10 text-indigo-600 border-indigo-500/20',
     };
     return (
-        <div className={`bg-[#15171f] border rounded-xl p-5 flex flex-col gap-2 ${colors[color].split(' ')[2]}`}>
+        <div className={`bg-slate-50 border rounded-xl p-5 flex flex-col gap-2 ${colors[color].split(' ')[2]}`}>
             <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold text-gray-400 uppercase tracking-wider">{label}</span>
+                <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">{label}</span>
                 <span className={`text-xs px-2 py-0.5 rounded-full border ${colors[color]}`}>{icon}</span>
             </div>
-            <p className="text-3xl font-bold text-white">{value}</p>
-            {sub && <p className="text-xs text-gray-400">{sub}</p>}
+            <p className="text-3xl font-bold text-slate-900">{value}</p>
+            {sub && <p className="text-xs text-slate-500">{sub}</p>}
         </div>
     );
 };
@@ -286,19 +286,19 @@ const UtilizationReport = () => {
 
     if (loading) {
         return (
-            <div className="min-h-screen bg-[#0d0e12] flex justify-center items-center text-white">
+            <div className="min-h-screen bg-white flex justify-center items-center text-slate-900">
                 Loading Utilization Report...
             </div>
         );
     }
 
     return (
-        <div className="min-h-screen bg-[#0d0e12] text-white p-8">
+        <div className="min-h-screen bg-white text-slate-900 p-8">
             <div className="max-w-7xl mx-auto">
                 <div className="flex justify-between items-center">
                     <div>
                         <h1 className="text-4xl font-bold">{reportTitle}</h1>
-                        <p className="text-gray-400 mt-2">
+                        <p className="text-slate-500 mt-2">
                             Comprehensive resource utilization analytics computed from live booking data.
                         </p>
                     </div>
@@ -306,13 +306,13 @@ const UtilizationReport = () => {
                     <div className="flex gap-4">
                         <button
                             onClick={handlePDF}
-                            className="bg-red-600 hover:bg-red-500 px-6 py-3 rounded-lg font-semibold transition flex items-center gap-2"
+                            className="bg-red-600 hover:bg-red-500 px-6 py-3 rounded-lg font-semibold transition flex items-center gap-2 text-white"
                         >
                             📄 Export PDF
                         </button>
                         <button
                             onClick={handleExcel}
-                            className="bg-green-600 hover:bg-green-500 px-6 py-3 rounded-lg font-semibold transition flex items-center gap-2"
+                            className="bg-green-600 hover:bg-green-500 px-6 py-3 rounded-lg font-semibold transition flex items-center gap-2 text-white"
                         >
                             📊 Export Excel
                         </button>
@@ -356,12 +356,12 @@ const UtilizationReport = () => {
                 </div>
 
                 {/* ── Filters Section ── */}
-                <div className="bg-[#15171f] rounded-xl mt-8 p-6">
+                <div className="bg-slate-50 rounded-xl mt-8 p-6">
                     <div className="grid md:grid-cols-4 gap-5">
                         <select
                             value={statusFilter}
                             onChange={(e) => setStatusFilter(e.target.value)}
-                            className="bg-[#0d0e12] rounded-lg p-3 text-white border border-white/10"
+                            className="bg-white rounded-lg p-3 text-slate-900 border border-slate-200"
                         >
                             <option value="ALL">All Status</option>
                             <option value="AVAILABLE">Available</option>
@@ -372,7 +372,7 @@ const UtilizationReport = () => {
                         <select
                             value={categoryFilter}
                             onChange={(e) => setCategoryFilter(e.target.value)}
-                            className="bg-[#0d0e12] rounded-lg p-3 text-white border border-white/10"
+                            className="bg-white rounded-lg p-3 text-slate-900 border border-slate-200"
                         >
                             {categories.map((cat) => (
                                 <option key={cat} value={cat}>
@@ -384,7 +384,7 @@ const UtilizationReport = () => {
                             placeholder="Search equipment..."
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
-                            className="bg-[#0d0e12] rounded-lg p-3 text-white border border-white/10 md:col-span-2"
+                            className="bg-white rounded-lg p-3 text-slate-900 border border-slate-200 md:col-span-2"
                         />
                     </div>
 
@@ -395,7 +395,7 @@ const UtilizationReport = () => {
                                 setCategoryFilter("ALL");
                                 setSearch("");
                             }}
-                            className="px-5 py-3 rounded-lg bg-white/10 hover:bg-white/20 transition font-medium"
+                            className="px-5 py-3 rounded-lg bg-slate-100 hover:bg-slate-200 transition font-medium"
                         >
                             Clear Filters
                         </button>
@@ -403,14 +403,14 @@ const UtilizationReport = () => {
 
                     {/* ── All Equipment Items Table ── */}
                     <div className="mt-8">
-                        <h2 className="text-2xl font-bold text-white">All Equipment Inventory List</h2>
-                        <p className="text-gray-400 mt-2 mb-6">
+                        <h2 className="text-2xl font-bold text-slate-900">All Equipment Inventory List</h2>
+                        <p className="text-slate-500 mt-2 mb-6">
                             Showing {filteredEquipmentList.length} of {allEquipment.length} total equipment items
                         </p>
 
-                        <div className="overflow-x-auto rounded-xl border border-white/10">
+                        <div className="overflow-x-auto rounded-xl border border-slate-200">
                             <table className="min-w-full">
-                                <thead className="bg-[#1b1d26]">
+                                <thead className="bg-slate-50">
                                     <tr>
                                         <th className="text-left p-4">ID</th>
                                         <th className="text-left p-4">Equipment Name</th>
@@ -424,28 +424,28 @@ const UtilizationReport = () => {
                                 <tbody>
                                     {filteredEquipmentList.length === 0 ? (
                                         <tr>
-                                            <td colSpan="7" className="text-center p-10 text-gray-400">
+                                            <td colSpan="7" className="text-center p-10 text-slate-500">
                                                 No equipment items found.
                                             </td>
                                         </tr>
                                     ) : (
                                         filteredEquipmentList.map((record) => (
-                                            <tr key={record.id} className="border-t border-white/10 hover:bg-white/5 transition">
+                                            <tr key={record.id} className="border-t border-slate-200 hover:bg-slate-100 transition">
                                                 <td className="p-4">{record.id}</td>
-                                                <td className="p-4 font-semibold text-white">{record.name}</td>
+                                                <td className="p-4 font-semibold text-slate-900">{record.name}</td>
                                                 <td className="p-4">{record.category || "-"}</td>
                                                 <td className="p-4">{record.department || "-"}</td>
                                                 <td className="p-4">{record.quantity || 1}</td>
-                                                <td className="p-4 font-bold text-purple-400">{record.bookingCount}</td>
+                                                <td className="p-4 font-bold text-purple-600">{record.bookingCount}</td>
                                                 <td className="p-4">
                                                     <span className={`px-3 py-1 rounded-full text-sm font-medium ${
                                                         record.status === "AVAILABLE"
-                                                            ? "bg-green-500/20 text-green-400"
+                                                            ? "bg-green-500/20 text-green-700"
                                                             : record.status === "UNDER_MAINTENANCE"
-                                                            ? "bg-yellow-500/20 text-yellow-400"
+                                                            ? "bg-yellow-500/20 text-yellow-700"
                                                             : record.status === "BOOKED"
-                                                            ? "bg-blue-500/20 text-blue-400"
-                                                            : "bg-red-500/20 text-red-400"
+                                                            ? "bg-blue-500/20 text-blue-600"
+                                                            : "bg-red-500/20 text-red-600"
                                                     }`}>
                                                         {record.status || "AVAILABLE"}
                                                     </span>
@@ -462,26 +462,26 @@ const UtilizationReport = () => {
                 {/* ── Utilization Analytics Rates Section ── */}
                 <div className="grid lg:grid-cols-2 gap-8 mt-10">
                     {/* Equipment Utilization Rates */}
-                    <div className="bg-[#15171f] border border-white/10 rounded-xl p-6">
-                        <h2 className="text-xl font-bold mb-4 text-purple-400">Equipment Utilization Rates (30 Days)</h2>
+                    <div className="bg-slate-50 border border-slate-200 rounded-xl p-6">
+                        <h2 className="text-xl font-bold mb-4 text-purple-600">Equipment Utilization Rates (30 Days)</h2>
                         <div className="overflow-x-auto">
                             <table className="w-full text-left text-sm">
-                                <thead className="bg-[#1b1d26]">
+                                <thead className="bg-slate-50">
                                     <tr>
                                         <th className="p-3">Equipment</th>
                                         <th className="p-3">Category</th>
                                         <th className="p-3 text-right">Utilization</th>
                                     </tr>
                                 </thead>
-                                <tbody className="divide-y divide-white/10">
+                                <tbody className="divide-y divide-slate-200">
                                     {(equipmentRates.length > 0 ? equipmentRates : filteredEquipmentList).length === 0 ? (
-                                        <tr><td colSpan="3" className="p-4 text-center text-gray-400">No equipment rates available</td></tr>
+                                        <tr><td colSpan="3" className="p-4 text-center text-slate-500">No equipment rates available</td></tr>
                                     ) : (
                                         (equipmentRates.length > 0 ? equipmentRates : filteredEquipmentList).map(eq => (
-                                            <tr key={eq.equipmentId || eq.id} className="hover:bg-white/5">
+                                            <tr key={eq.equipmentId || eq.id} className="hover:bg-slate-100">
                                                 <td className="p-3 font-semibold">{eq.equipmentName || eq.name}</td>
-                                                <td className="p-3 text-gray-400 text-xs">{eq.category || "-"}</td>
-                                                <td className="p-3 text-right font-bold text-indigo-400">
+                                                <td className="p-3 text-slate-500 text-xs">{eq.category || "-"}</td>
+                                                <td className="p-3 text-right font-bold text-indigo-600">
                                                     {eq.utilizationRate !== undefined ? `${eq.utilizationRate}%` : '0.0%'}
                                                 </td>
                                             </tr>
@@ -493,26 +493,26 @@ const UtilizationReport = () => {
                     </div>
 
                     {/* Department Utilization Rates */}
-                    <div className="bg-[#15171f] border border-white/10 rounded-xl p-6">
-                        <h2 className="text-xl font-bold mb-4 text-emerald-400">Department Utilization Rates</h2>
+                    <div className="bg-slate-50 border border-slate-200 rounded-xl p-6">
+                        <h2 className="text-xl font-bold mb-4 text-emerald-700">Department Utilization Rates</h2>
                         <div className="overflow-x-auto">
                             <table className="w-full text-left text-sm">
-                                <thead className="bg-[#1b1d26]">
+                                <thead className="bg-slate-50">
                                     <tr>
                                         <th className="p-3">Department</th>
                                         <th className="p-3">Target Rate</th>
                                         <th className="p-3 text-right">Actual Rate</th>
                                     </tr>
                                 </thead>
-                                <tbody className="divide-y divide-white/10">
+                                <tbody className="divide-y divide-slate-200">
                                     {deptRates.length === 0 ? (
-                                        <tr><td colSpan="3" className="p-4 text-center text-gray-400">No department rates available</td></tr>
+                                        <tr><td colSpan="3" className="p-4 text-center text-slate-500">No department rates available</td></tr>
                                     ) : (
                                         deptRates.map((d, i) => (
-                                            <tr key={i} className="hover:bg-white/5">
+                                            <tr key={i} className="hover:bg-slate-100">
                                                 <td className="p-3 font-semibold">{d.groupName}</td>
-                                                <td className="p-3 text-gray-400 text-xs">{d.targetRate}%</td>
-                                                <td className="p-3 text-right font-bold text-emerald-400">{d.utilizationRate}%</td>
+                                                <td className="p-3 text-slate-500 text-xs">{d.targetRate}%</td>
+                                                <td className="p-3 text-right font-bold text-emerald-700">{d.utilizationRate}%</td>
                                             </tr>
                                         ))
                                     )}
@@ -525,26 +525,26 @@ const UtilizationReport = () => {
                 {/* ── Idle Equipment & Real-Time Tracking ── */}
                 <div className="grid lg:grid-cols-2 gap-8 mt-8">
                     {/* Idle Equipment Alerts */}
-                    <div className="bg-[#15171f] border border-red-500/20 rounded-xl p-6">
-                        <h2 className="text-xl font-bold mb-4 text-red-400">Idle Equipment Alerts (&ge; 14 Days)</h2>
+                    <div className="bg-slate-50 border border-red-500/20 rounded-xl p-6">
+                        <h2 className="text-xl font-bold mb-4 text-red-600">Idle Equipment Alerts (&ge; 14 Days)</h2>
                         <div className="overflow-x-auto">
                             <table className="w-full text-left text-sm">
-                                <thead className="bg-[#1b1d26]">
+                                <thead className="bg-slate-50">
                                     <tr>
                                         <th className="p-3">Equipment</th>
                                         <th className="p-3">Category</th>
                                         <th className="p-3 text-right">Idle Time</th>
                                     </tr>
                                 </thead>
-                                <tbody className="divide-y divide-white/10">
+                                <tbody className="divide-y divide-slate-200">
                                     {idleEquip.length === 0 ? (
-                                        <tr><td colSpan="3" className="p-4 text-center text-gray-400">No idle equipment detected.</td></tr>
+                                        <tr><td colSpan="3" className="p-4 text-center text-slate-500">No idle equipment detected.</td></tr>
                                     ) : (
                                         idleEquip.map(item => (
-                                            <tr key={item.equipmentId} className="hover:bg-white/5">
+                                            <tr key={item.equipmentId} className="hover:bg-slate-100">
                                                 <td className="p-3 font-semibold">{item.equipmentName}</td>
-                                                <td className="p-3 text-gray-400 text-xs">{item.category || "-"}</td>
-                                                <td className="p-3 text-right font-bold text-red-400">
+                                                <td className="p-3 text-slate-500 text-xs">{item.category || "-"}</td>
+                                                <td className="p-3 text-right font-bold text-red-600">
                                                     {item.daysIdle >= 999 ? "Never Used" : `${item.daysIdle} days`}
                                                 </td>
                                             </tr>
@@ -556,26 +556,26 @@ const UtilizationReport = () => {
                     </div>
 
                     {/* Institution Utilization Rates */}
-                    <div className="bg-[#15171f] border border-white/10 rounded-xl p-6">
-                        <h2 className="text-xl font-bold mb-4 text-blue-400">Institution Utilization Rates</h2>
+                    <div className="bg-slate-50 border border-slate-200 rounded-xl p-6">
+                        <h2 className="text-xl font-bold mb-4 text-blue-600">Institution Utilization Rates</h2>
                         <div className="overflow-x-auto">
                             <table className="w-full text-left text-sm">
-                                <thead className="bg-[#1b1d26]">
+                                <thead className="bg-slate-50">
                                     <tr>
                                         <th className="p-3">Institution</th>
                                         <th className="p-3">Target Rate</th>
                                         <th className="p-3 text-right">Actual Rate</th>
                                     </tr>
                                 </thead>
-                                <tbody className="divide-y divide-white/10">
+                                <tbody className="divide-y divide-slate-200">
                                     {instRates.length === 0 ? (
-                                        <tr><td colSpan="3" className="p-4 text-center text-gray-400">No institution rates available</td></tr>
+                                        <tr><td colSpan="3" className="p-4 text-center text-slate-500">No institution rates available</td></tr>
                                     ) : (
                                         instRates.map((inst, i) => (
-                                            <tr key={i} className="hover:bg-white/5">
+                                            <tr key={i} className="hover:bg-slate-100">
                                                 <td className="p-3 font-semibold">{inst.groupName}</td>
-                                                <td className="p-3 text-gray-400 text-xs">{inst.targetRate}%</td>
-                                                <td className="p-3 text-right font-bold text-blue-400">{inst.utilizationRate}%</td>
+                                                <td className="p-3 text-slate-500 text-xs">{inst.targetRate}%</td>
+                                                <td className="p-3 text-right font-bold text-blue-600">{inst.utilizationRate}%</td>
                                             </tr>
                                         ))
                                     )}

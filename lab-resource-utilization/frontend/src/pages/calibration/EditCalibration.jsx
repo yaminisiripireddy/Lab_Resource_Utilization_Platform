@@ -72,16 +72,16 @@ navigate("/calibrations");
 
     if (loading) {
         return (
-            <div className="min-h-screen bg-[#0d0e12] flex items-center justify-center">
-                <h2 className="text-white text-xl">Loading...</h2>
+            <div className="min-h-screen bg-white flex items-center justify-center">
+                <h2 className="text-slate-900 text-xl">Loading...</h2>
             </div>
         );
     }
 
     return (
-        <div className="min-h-screen bg-[#0d0e12] text-white px-8 py-8">
+        <div className="min-h-screen bg-white text-slate-900 px-8 py-8">
 
-            <div className="max-w-3xl mx-auto bg-[#161821] border border-white/10 rounded-xl p-8">
+            <div className="max-w-3xl mx-auto bg-slate-50 border border-slate-200 rounded-xl p-8">
 
                 <h1 className="text-3xl font-bold mb-8">
                     Edit Calibration
@@ -99,7 +99,7 @@ navigate("/calibrations");
                             value={formData.equipmentId}
                             onChange={handleChange}
                             required
-                            className="w-full bg-[#222533] border border-gray-700 rounded-lg p-3"
+                            className="w-full bg-white border border-slate-200 rounded-lg p-3"
                         >
                             <option value="">Select Equipment</option>
 
@@ -126,7 +126,7 @@ navigate("/calibrations");
                             value={formData.calibrationDate}
                             onChange={handleChange}
                             required
-                            className="w-full bg-[#222533] border border-gray-700 rounded-lg p-3"
+                            className="w-full bg-white border border-slate-200 rounded-lg p-3"
                         />
                     </div>
 
@@ -141,7 +141,7 @@ navigate("/calibrations");
                             value={formData.nextDueDate}
                             onChange={handleChange}
                             required
-                            className="w-full bg-[#222533] border border-gray-700 rounded-lg p-3"
+                            className="w-full bg-white border border-slate-200 rounded-lg p-3"
                         />
                     </div>
 
@@ -156,7 +156,7 @@ navigate("/calibrations");
                             value={formData.certificateNumber}
                             onChange={handleChange}
                             required
-                            className="w-full bg-[#222533] border border-gray-700 rounded-lg p-3"
+                            className="w-full bg-white border border-slate-200 rounded-lg p-3"
                         />
                     </div>
 
@@ -171,7 +171,7 @@ navigate("/calibrations");
                             value={formData.technicianName}
                             onChange={handleChange}
                             required
-                            className="w-full bg-[#222533] border border-gray-700 rounded-lg p-3"
+                            className="w-full bg-white border border-slate-200 rounded-lg p-3"
                         />
                     </div>
 
@@ -184,7 +184,7 @@ navigate("/calibrations");
                             name="result"
                             value={formData.result}
                             onChange={handleChange}
-                            className="w-full bg-[#222533] border border-gray-700 rounded-lg p-3"
+                            className="w-full bg-white border border-slate-200 rounded-lg p-3"
                         >
                             <option value="PASS">PASS</option>
                             <option value="FAIL">FAIL</option>
@@ -201,7 +201,7 @@ navigate("/calibrations");
                             name="remarks"
                             value={formData.remarks}
                             onChange={handleChange}
-                            className="w-full bg-[#222533] border border-gray-700 rounded-lg p-3"
+                            className="w-full bg-white border border-slate-200 rounded-lg p-3"
                         />
                     </div>
 
@@ -209,7 +209,7 @@ navigate("/calibrations");
 
                         <button
                             type="submit"
-                            className="bg-purple-600 hover:bg-purple-700 px-6 py-3 rounded-lg font-semibold"
+                            className="bg-purple-600 hover:bg-purple-700 px-6 py-3 rounded-lg font-semibold text-white"
                         >
                             Update Calibration
                         </button>
@@ -217,7 +217,7 @@ navigate("/calibrations");
                         <button
                             type="button"
                             onClick={() => navigate("/calibrations")}
-                            className="bg-gray-600 hover:bg-gray-700 px-6 py-3 rounded-lg"
+                            className="bg-slate-200 hover:bg-slate-300 px-6 py-3 rounded-lg"
                         >
                             Cancel
                         </button>

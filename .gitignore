@@ -1,9 +1,30 @@
+
+# React
 node_modules/
-**/node_modules/
-target/
-**/target/
+dist/
 .env
-**/.env
+.env.*
+!.env.example
+
+# Java / Spring Boot
+target/
+*.class
+
+# IDE
 .idea/
 .vscode/
+
+# Logs
 *.log
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Temporary and backup files
+*.tmp
+*.bak
+
+# Local database and debug files
+*.db
+*.sqlite

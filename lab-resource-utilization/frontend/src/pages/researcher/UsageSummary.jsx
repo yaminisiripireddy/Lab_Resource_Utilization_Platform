@@ -149,7 +149,7 @@ const UsageSummary = () => {
 
         return (
 
-            <div className="min-h-screen bg-[#0d0e12] flex justify-center items-center text-white">
+            <div className="min-h-screen bg-white flex justify-center items-center text-slate-900">
 
                 Loading Usage Summary...
 
@@ -161,7 +161,7 @@ const UsageSummary = () => {
 
     return (
 
-        <div className="min-h-screen bg-[#0d0e12] text-white px-8 py-8">
+        <div className="min-h-screen bg-white text-slate-900 px-8 py-8">
 
             <div className="max-w-7xl mx-auto">
 
@@ -169,7 +169,7 @@ const UsageSummary = () => {
                     Usage Summary
                 </h1>
 
-                <p className="text-gray-400 mt-2">
+                <p className="text-slate-500 mt-2">
                     View your laboratory equipment usage statistics.
                 </p>
 
@@ -177,9 +177,9 @@ const UsageSummary = () => {
 
                 <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-6 mt-8">
 
-                    <div className="bg-[#12131a] rounded-xl p-6">
+                    <div className="bg-slate-50 rounded-xl p-6">
 
-                        <p className="text-gray-400">
+                        <p className="text-slate-500">
                             Total Bookings
                         </p>
 
@@ -189,37 +189,37 @@ const UsageSummary = () => {
 
                     </div>
 
-                    <div className="bg-[#12131a] rounded-xl p-6">
+                    <div className="bg-slate-50 rounded-xl p-6">
 
-                        <p className="text-gray-400">
+                        <p className="text-slate-500">
                             Bookings This Month
                         </p>
 
-                        <h2 className="text-4xl font-bold mt-3 text-purple-400">
+                        <h2 className="text-4xl font-bold mt-3 text-purple-600">
                             {monthlyBookings}
                         </h2>
 
                     </div>
 
-                    <div className="bg-[#12131a] rounded-xl p-6">
+                    <div className="bg-slate-50 rounded-xl p-6">
 
-                        <p className="text-gray-400">
+                        <p className="text-slate-500">
                             Bookings This Week
                         </p>
 
-                        <h2 className="text-4xl font-bold mt-3 text-indigo-400">
+                        <h2 className="text-4xl font-bold mt-3 text-indigo-600">
                             {weeklyBookings}
                         </h2>
 
                     </div>
 
-                    <div className="bg-[#12131a] rounded-xl p-6">
+                    <div className="bg-slate-50 rounded-xl p-6">
 
-                        <p className="text-gray-400">
+                        <p className="text-slate-500">
                             Completed Bookings
                         </p>
 
-                        <h2 className="text-4xl font-bold mt-3 text-green-400">
+                        <h2 className="text-4xl font-bold mt-3 text-green-700">
                             {completedCount}
                         </h2>
 
@@ -231,37 +231,37 @@ const UsageSummary = () => {
 
                 <div className="grid md:grid-cols-3 gap-6 mt-8">
 
-                    <div className="bg-[#12131a] rounded-xl p-6">
+                    <div className="bg-slate-50 rounded-xl p-6">
 
-                        <p className="text-gray-400">
+                        <p className="text-slate-500">
                             Total Usage Hours
                         </p>
 
-                        <h2 className="text-4xl font-bold mt-3 text-yellow-400">
+                        <h2 className="text-4xl font-bold mt-3 text-yellow-700">
                             {totalHours.toFixed(1)}
                         </h2>
 
                     </div>
 
-                    <div className="bg-[#12131a] rounded-xl p-6">
+                    <div className="bg-slate-50 rounded-xl p-6">
 
-                        <p className="text-gray-400">
+                        <p className="text-slate-500">
                             Average Session
                         </p>
 
-                        <h2 className="text-4xl font-bold mt-3 text-cyan-400">
+                        <h2 className="text-4xl font-bold mt-3 text-cyan-700">
                             {averageHours} hrs
                         </h2>
 
                     </div>
 
-                    <div className="bg-[#12131a] rounded-xl p-6">
+                    <div className="bg-slate-50 rounded-xl p-6">
 
-                        <p className="text-gray-400">
+                        <p className="text-slate-500">
                             Most Used Equipment
                         </p>
 
-                        <h2 className="text-xl font-semibold mt-3 text-purple-400">
+                        <h2 className="text-xl font-semibold mt-3 text-purple-600">
 
                             {mostUsed
                                 ? mostUsed.equipment
@@ -271,7 +271,7 @@ const UsageSummary = () => {
 
                         {mostUsed && (
 
-                            <p className="text-gray-400 mt-2">
+                            <p className="text-slate-500 mt-2">
 
                                 {mostUsed.count} completed bookings
 
@@ -295,7 +295,7 @@ const UsageSummary = () => {
 
                     {usageRows.length === 0 ? (
 
-                        <div className="bg-[#12131a] rounded-xl p-8 text-center">
+                        <div className="bg-slate-50 rounded-xl p-8 text-center">
 
                             <h3 className="text-xl">
 
@@ -303,7 +303,7 @@ const UsageSummary = () => {
 
                             </h3>
 
-                            <p className="text-gray-400 mt-3">
+                            <p className="text-slate-500 mt-3">
 
                                 Equipment usage statistics will appear here after your completed bookings.
 
@@ -313,11 +313,11 @@ const UsageSummary = () => {
 
                     ) : (
 
-                        <div className="overflow-x-auto rounded-xl border border-white/10">
+                        <div className="overflow-x-auto rounded-xl border border-slate-200">
 
                             <table className="min-w-full">
 
-                                <thead className="bg-[#161821]">
+                                <thead className="bg-slate-50">
 
                                 <tr>
 
@@ -343,7 +343,7 @@ const UsageSummary = () => {
 
                                     <tr
                                         key={index}
-                                        className="border-t border-white/10 hover:bg-white/5"
+                                        className="border-t border-slate-200 hover:bg-slate-100"
                                     >
 
                                         <td className="p-4">

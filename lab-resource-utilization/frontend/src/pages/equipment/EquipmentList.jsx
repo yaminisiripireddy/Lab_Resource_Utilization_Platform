@@ -184,14 +184,14 @@ const EquipmentList = () => {
   const departments = [...new Set(equipment.map(item => item.department).filter(Boolean))];
 
   return (
-    <div className="min-h-screen bg-[#0d0e12] text-white p-6 md:p-12 font-sans">
+    <div className="min-h-screen bg-white text-slate-900 p-6 md:p-8 font-sans">
       <div className="max-w-7xl mx-auto">
         
         {/* Header & Actions */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
           <div>
             <h1 className="text-3xl font-bold tracking-tight">Equipment Inventory</h1>
-            <p className="text-gray-400 mt-1">Manage and track all laboratory resources.</p>
+            <p className="text-slate-500 mt-1">Manage and track all laboratory resources.</p>
           </div>
           <div className="flex items-center gap-3 w-full md:w-auto">
 
@@ -201,7 +201,7 @@ const EquipmentList = () => {
                       resetForm();
                       setIsAddOpen(true);
                     }}
-                    className="px-4 py-2 rounded-lg bg-purple-600 hover:bg-purple-500 transition shadow-lg shadow-purple-500/20 font-medium text-sm w-full md:w-auto"
+                    className="px-4 py-2 rounded-lg bg-purple-600 hover:bg-purple-500 transition shadow-lg shadow-purple-500/20 font-medium text-sm w-full md:w-auto text-white"
                 >
                   + Add Equipment
                 </button>
@@ -210,18 +210,18 @@ const EquipmentList = () => {
         </div>
 
         {/* Filters */}
-        <div className="bg-[#12131a] border border-white/[0.05] rounded-xl p-4 mb-6 flex flex-col md:flex-row gap-4">
+        <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 mb-6 flex flex-col md:flex-row gap-4">
           <div className="flex-1">
             <input 
               type="text" placeholder="Search by name or manufacturer..." 
               value={search} onChange={(e) => setSearch(e.target.value)}
-              className="w-full bg-[#181922] border border-white/[0.08] rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-purple-500 focus:outline-none"
+              className="w-full bg-white border border-slate-200 rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-purple-500 focus:outline-none"
             />
           </div>
           <div className="w-full md:w-48">
             <select 
               value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}
-              className="w-full bg-[#181922] border border-white/[0.08] rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-purple-500 focus:outline-none"
+              className="w-full bg-white border border-slate-200 rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-purple-500 focus:outline-none"
             >
               <option value="">All Statuses</option>
               <option value="AVAILABLE">Available</option>
@@ -234,7 +234,7 @@ const EquipmentList = () => {
           <div className="w-full md:w-48">
             <select 
               value={departmentFilter} onChange={(e) => setDepartmentFilter(e.target.value)}
-              className="w-full bg-[#181922] border border-white/[0.08] rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-purple-500 focus:outline-none"
+              className="w-full bg-white border border-slate-200 rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-purple-500 focus:outline-none"
             >
               <option value="">All Departments</option>
               {departments.map(dept => (
@@ -245,53 +245,53 @@ const EquipmentList = () => {
         </div>
 
         {/* Equipment List */}
-        <div className="bg-[#12131a] border border-white/[0.05] rounded-xl overflow-hidden shadow-xl">
+        <div className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xl">
           {loading ? (
-            <div className="p-12 text-center text-gray-400">Loading inventory...</div>
+            <div className="p-12 text-center text-slate-500">Loading inventory...</div>
           ) : error ? (
-            <div className="p-12 text-center text-red-400">{error}</div>
+            <div className="p-12 text-center text-red-600">{error}</div>
           ) : filteredEquipment.length === 0 ? (
-            <div className="p-12 text-center text-gray-500">No equipment found matching criteria.</div>
+            <div className="p-12 text-center text-slate-500">No equipment found matching criteria.</div>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse whitespace-nowrap">
                 <thead>
-                  <tr className="bg-[#161720] border-b border-white/[0.05]">
-                    <th className="px-6 py-4 text-xs font-semibold text-gray-400 uppercase">Name</th>
-                    <th className="px-6 py-4 text-xs font-semibold text-gray-400 uppercase">Category</th>
-                    <th className="px-6 py-4 text-xs font-semibold text-gray-400 uppercase">Department / Inst.</th>
-                    <th className="px-6 py-4 text-xs font-semibold text-gray-400 uppercase">Manufacturer</th>
-                    <th className="px-6 py-4 text-xs font-semibold text-gray-400 uppercase">Avail / Total</th>
-                    <th className="px-6 py-4 text-xs font-semibold text-gray-400 uppercase">Status</th>
-                    <th className="px-6 py-4 text-xs font-semibold text-gray-400 uppercase text-right">Actions</th>
+                  <tr className="bg-slate-50 border-b border-slate-200">
+                    <th className="px-6 py-4 text-xs font-semibold text-slate-500 uppercase">Name</th>
+                    <th className="px-6 py-4 text-xs font-semibold text-slate-500 uppercase">Category</th>
+                    <th className="px-6 py-4 text-xs font-semibold text-slate-500 uppercase">Department / Inst.</th>
+                    <th className="px-6 py-4 text-xs font-semibold text-slate-500 uppercase">Manufacturer</th>
+                    <th className="px-6 py-4 text-xs font-semibold text-slate-500 uppercase">Avail / Total</th>
+                    <th className="px-6 py-4 text-xs font-semibold text-slate-500 uppercase">Status</th>
+                    <th className="px-6 py-4 text-xs font-semibold text-slate-500 uppercase text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-white/[0.03]">
+                <tbody className="divide-y divide-slate-200">
                   {filteredEquipment.map(item => (
-                    <tr key={item.id} className="hover:bg-white/[0.02] transition">
+                    <tr key={item.id} className="hover:bg-slate-50 transition">
                       <td className="px-6 py-4 font-medium">
-                        <Link to={`/equipment/${item.id}`} className="hover:text-purple-400 transition">{item.name}</Link>
+                        <Link to={`/equipment/${item.id}`} className="hover:text-purple-600 transition">{item.name}</Link>
                       </td>
-                      <td className="px-6 py-4 text-sm text-gray-400">{item.category}</td>
-                      <td className="px-6 py-4 text-sm text-gray-400">
-                        {item.department || '-'} <span className="text-gray-600">/</span> {item.institution || '-'}
+                      <td className="px-6 py-4 text-sm text-slate-500">{item.category}</td>
+                      <td className="px-6 py-4 text-sm text-slate-500">
+                        {item.department || '-'} <span className="text-slate-400">/</span> {item.institution || '-'}
                       </td>
-                      <td className="px-6 py-4 text-sm text-gray-400">{item.manufacturer || '-'}</td>
-                      <td className="px-6 py-4 text-sm text-gray-400">
+                      <td className="px-6 py-4 text-sm text-slate-500">{item.manufacturer || '-'}</td>
+                      <td className="px-6 py-4 text-sm text-slate-500">
                         {item.availableQuantity != null
                           ? <span>
-                              <span className={item.availableQuantity === 0 ? 'text-red-400 font-medium' : 'text-emerald-400 font-medium'}>
+                              <span className={item.availableQuantity === 0 ? 'text-red-600 font-medium' : 'text-emerald-700 font-medium'}>
                                 {item.availableQuantity}
                               </span>
-                              <span className="text-gray-600"> / {item.quantity}</span>
+                              <span className="text-slate-400"> / {item.quantity}</span>
                             </span>
                           : item.quantity}
                       </td>
                       <td className="px-6 py-4">
                         <span className={`px-2.5 py-1 text-xs font-medium rounded-full border 
-                          ${item.status === 'AVAILABLE' ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20' : 
-                            item.status === 'UNDER_MAINTENANCE' ? 'bg-amber-500/10 text-amber-400 border-amber-500/20' : 
-                            'bg-gray-500/10 text-gray-400 border-gray-500/20'}`}>
+                          ${item.status === 'AVAILABLE' ? 'bg-emerald-500/10 text-emerald-700 border-emerald-500/20' : 
+                            item.status === 'UNDER_MAINTENANCE' ? 'bg-amber-500/10 text-amber-700 border-amber-500/20' : 
+                            'bg-gray-500/10 text-slate-500 border-slate-300'}`}>
                           {item.status.replace(/_/g, ' ')}
                         </span>
                       </td>
@@ -301,7 +301,7 @@ const EquipmentList = () => {
                           {/* RESEARCHER — Join Waitlist for unavailable equipment */}
                           {user.role === 'RESEARCHER' && UNAVAILABLE_STATUSES.includes(item.status) && (
                             myWaitlistIds.has(String(item.id)) ? (
-                              <span className="text-xs px-3 py-1.5 rounded bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-medium">
+                              <span className="text-xs px-3 py-1.5 rounded bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 font-medium">
                                 ✓ On Waitlist
                               </span>
                             ) : (
@@ -309,7 +309,7 @@ const EquipmentList = () => {
                                 id={`join-waitlist-${item.id}`}
                                 onClick={() => handleJoinWaitlist(item)}
                                 disabled={joiningId === item.id}
-                                className="text-amber-400 hover:text-amber-300 text-xs px-3 py-1.5 rounded bg-amber-500/5 border border-amber-500/20 hover:bg-amber-500/10 transition disabled:opacity-50 disabled:cursor-not-allowed font-medium flex items-center gap-1"
+                                className="text-amber-700 hover:text-amber-700 text-xs px-3 py-1.5 rounded bg-amber-500/5 border border-amber-500/20 hover:bg-amber-500/10 transition disabled:opacity-50 disabled:cursor-not-allowed font-medium flex items-center gap-1"
                               >
                                 {joiningId === item.id ? (
                                   <>
@@ -327,7 +327,7 @@ const EquipmentList = () => {
                           {user.role === 'LAB_TECHNICIAN' && (
                             <button
                               onClick={() => openEditModal(item)}
-                              className="text-amber-400 hover:text-amber-300 text-sm"
+                              className="text-amber-700 hover:text-amber-700 text-sm"
                             >
                               Update Status
                             </button>
@@ -338,13 +338,13 @@ const EquipmentList = () => {
                             <>
                               <button
                                 onClick={() => openEditModal(item)}
-                                className="text-purple-400 hover:text-purple-300 text-sm"
+                                className="text-purple-600 hover:text-purple-600 text-sm"
                               >
                                 Edit
                               </button>
                               <button
                                 onClick={() => openDeleteModal(item)}
-                                className="text-red-400 hover:text-red-300 text-sm"
+                                className="text-red-600 hover:text-red-600 text-sm"
                               >
                                 Delete
                               </button>
@@ -364,20 +364,20 @@ const EquipmentList = () => {
 
       {/* Waitlist Toast Notification */}
       {waitlistToast && (
-        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-xl bg-[#1e1f2b] border border-white/[0.1] text-sm text-white shadow-2xl flex items-center gap-3 max-w-md w-full mx-4 animate-fade-in">
-          <svg className="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-xl bg-white border border-slate-200 text-sm text-slate-900 shadow-2xl flex items-center gap-3 max-w-md w-full mx-4 animate-fade-in">
+          <svg className="w-4 h-4 text-emerald-700 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
           <span className="flex-1">{waitlistToast}</span>
-          <button onClick={() => setWaitlistToast('')} className="text-gray-500 hover:text-white transition">✕</button>
+          <button onClick={() => setWaitlistToast('')} className="text-slate-500 hover:text-slate-900 transition">✕</button>
         </div>
       )}
 
       {/* --- MODALS --- */}
       {/* Add / Edit Form Modal */}
       {(isAddOpen || isEditOpen) && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 overflow-y-auto">
-          <div className="bg-[#12131a] border border-white/[0.08] rounded-2xl p-6 w-full max-w-2xl shadow-2xl my-8">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 backdrop-blur-sm p-4 overflow-y-auto">
+          <div className="bg-white border border-slate-200 rounded-2xl p-6 w-full max-w-2xl shadow-2xl my-8">
             <h2 className="text-xl font-bold mb-6">{isEditOpen ? 'Edit Equipment' : 'Add New Equipment'}</h2>
 
             <form onSubmit={isEditOpen ? handleEditSubmit : handleAddSubmit} className="space-y-4">
@@ -386,7 +386,7 @@ const EquipmentList = () => {
 
                   <div>
 
-                    <label className="block text-sm text-gray-400 mb-1">
+                    <label className="block text-sm text-slate-500 mb-1">
                       Equipment Status
                     </label>
 
@@ -394,7 +394,7 @@ const EquipmentList = () => {
                         name="status"
                         value={formData.status}
                         onChange={handleInputChange}
-                        className="w-full bg-[#181922] border border-white/[0.08] rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-purple-500"
+                        className="w-full bg-white border border-slate-200 rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-purple-500"
                     >
                       <option value="AVAILABLE">Available</option>
                       <option value="BOOKED">Booked</option>
@@ -410,39 +410,39 @@ const EquipmentList = () => {
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
 
                     <div>
-                      <label className="block text-sm text-gray-400 mb-1">Name *</label>
+                      <label className="block text-sm text-slate-500 mb-1">Name *</label>
                       <input
                           required
                           name="name"
                           value={formData.name}
                           onChange={handleInputChange}
-                          className="w-full bg-[#181922] border border-white/[0.08] rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-purple-500"
+                          className="w-full bg-white border border-slate-200 rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-purple-500"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-sm text-gray-400 mb-1">Category *</label>
+                      <label className="block text-sm text-slate-500 mb-1">Category *</label>
                       <input
                           required
                           name="category"
                           value={formData.category}
                           onChange={handleInputChange}
-                          className="w-full bg-[#181922] border border-white/[0.08] rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-purple-500"
+                          className="w-full bg-white border border-slate-200 rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-purple-500"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-sm text-gray-400 mb-1">Manufacturer</label>
+                      <label className="block text-sm text-slate-500 mb-1">Manufacturer</label>
                       <input
                           name="manufacturer"
                           value={formData.manufacturer}
                           onChange={handleInputChange}
-                          className="w-full bg-[#181922] border border-white/[0.08] rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-purple-500"
+                          className="w-full bg-white border border-slate-200 rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-purple-500"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-sm text-gray-400 mb-1">Quantity *</label>
+                      <label className="block text-sm text-slate-500 mb-1">Quantity *</label>
                       <input
                           required
                           type="number"
@@ -450,37 +450,37 @@ const EquipmentList = () => {
                           name="quantity"
                           value={formData.quantity}
                           onChange={handleInputChange}
-                          className="w-full bg-[#181922] border border-white/[0.08] rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-purple-500"
+                          className="w-full bg-white border border-slate-200 rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-purple-500"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-sm text-gray-400 mb-1">Department</label>
+                      <label className="block text-sm text-slate-500 mb-1">Department</label>
                       <input
                           name="department"
                           value={formData.department}
                           onChange={handleInputChange}
-                          className="w-full bg-[#181922] border border-white/[0.08] rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-purple-500"
+                          className="w-full bg-white border border-slate-200 rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-purple-500"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-sm text-gray-400 mb-1">Institution</label>
+                      <label className="block text-sm text-slate-500 mb-1">Institution</label>
                       <input
                           name="institution"
                           value={formData.institution}
                           onChange={handleInputChange}
-                          className="w-full bg-[#181922] border border-white/[0.08] rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-purple-500"
+                          className="w-full bg-white border border-slate-200 rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-purple-500"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-sm text-gray-400 mb-1">Status *</label>
+                      <label className="block text-sm text-slate-500 mb-1">Status *</label>
                       <select
                           name="status"
                           value={formData.status}
                           onChange={handleInputChange}
-                          className="w-full bg-[#181922] border border-white/[0.08] rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-purple-500"
+                          className="w-full bg-white border border-slate-200 rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-purple-500"
                       >
                         <option value="AVAILABLE">Available</option>
                         <option value="BOOKED">Booked</option>
@@ -494,7 +494,7 @@ const EquipmentList = () => {
 
               )}
 
-              <div className="flex justify-end gap-3 pt-6 border-t border-white/[0.05] mt-6">
+              <div className="flex justify-end gap-3 pt-6 border-t border-slate-200 mt-6">
 
                 <button
                     type="button"
@@ -502,14 +502,14 @@ const EquipmentList = () => {
                       setIsAddOpen(false);
                       setIsEditOpen(false);
                     }}
-                    className="px-4 py-2 rounded-lg bg-white/[0.05] hover:bg-white/[0.1] text-sm transition"
+                    className="px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-100 text-sm transition"
                 >
                   Cancel
                 </button>
 
                 <button
                     type="submit"
-                    className="px-4 py-2 rounded-lg bg-purple-600 hover:bg-purple-500 text-sm font-medium transition shadow-lg shadow-purple-500/20"
+                    className="px-4 py-2 rounded-lg bg-purple-600 hover:bg-purple-500 text-sm font-medium transition shadow-lg shadow-purple-500/20 text-white"
                 >
                   {user.role === "LAB_TECHNICIAN"
                       ? "Update Status"
@@ -525,16 +525,16 @@ const EquipmentList = () => {
 
       {/* Delete Confirmation Modal */}
       {isDeleteOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-          <div className="bg-[#12131a] border border-white/[0.08] rounded-2xl p-6 w-full max-w-sm shadow-2xl text-center">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 backdrop-blur-sm p-4">
+          <div className="bg-white border border-slate-200 rounded-2xl p-6 w-full max-w-sm shadow-2xl text-center">
             <div className="mx-auto w-12 h-12 bg-red-500/10 text-red-500 rounded-full flex items-center justify-center mb-4">
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
             </div>
             <h3 className="text-lg font-bold mb-2">Delete Equipment</h3>
-            <p className="text-sm text-gray-400 mb-6">Are you sure you want to delete <span className="text-white font-medium">{selectedItem?.name}</span>? This action cannot be undone.</p>
+            <p className="text-sm text-slate-500 mb-6">Are you sure you want to delete <span className="text-slate-900 font-medium">{selectedItem?.name}</span>? This action cannot be undone.</p>
             <div className="flex justify-center gap-3">
-              <button onClick={() => setIsDeleteOpen(false)} className="px-4 py-2 rounded-lg bg-white/[0.05] hover:bg-white/[0.1] text-sm transition">Cancel</button>
-              <button onClick={handleDeleteConfirm} className="px-4 py-2 rounded-lg bg-red-600 hover:bg-red-500 text-sm font-medium transition shadow-lg shadow-red-500/20">Yes, Delete</button>
+              <button onClick={() => setIsDeleteOpen(false)} className="px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-100 text-sm transition">Cancel</button>
+              <button onClick={handleDeleteConfirm} className="px-4 py-2 rounded-lg bg-red-600 hover:bg-red-500 text-sm font-medium transition shadow-lg shadow-red-500/20 text-white">Yes, Delete</button>
             </div>
           </div>
         </div>

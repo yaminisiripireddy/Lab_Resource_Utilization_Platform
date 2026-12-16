@@ -3,7 +3,9 @@
 /* ── Base Resets ── */
 body {
   margin: 0;
-  background-color: #0d0e12;
+  background-color: #ffffff;
+  color: #0f172a;
+  color-scheme: light;
   font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -48,17 +50,37 @@ body {
 .animate-delay-300 { animation-delay: 300ms; }
 .animate-delay-400 { animation-delay: 400ms; }
 
+/* ── Layout: the top bar is 4rem tall, so pages fill the rest of the viewport ── */
+.app-main .min-h-screen {
+  min-height: calc(100vh - 4rem);
+}
+
 /* ── No Scroll Page ── */
 .page-no-scroll {
-  height: calc(100vh - 74px);
+  height: calc(100vh - 4rem);
   overflow: hidden;
 }
 
+/* Tailwind v4 defaults borders to currentColor – keep un-coloured borders soft */
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop {
+    border-color: var(--color-slate-200, #e2e8f0);
+  }
+}
+
+/* Slim, light scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
 /* ── Form Element Fixes ── */
-/* Makes the default browser calendar icon visible on dark backgrounds */
+/* Browser calendar icon: default (dark) icon works on the light theme */
 input[type="date"]::-webkit-calendar-picker-indicator,
 input[type="datetime-local"]::-webkit-calendar-picker-indicator,
 input[type="time"]::-webkit-calendar-picker-indicator {
-  filter: invert(1) brightness(0.8);
   cursor: pointer;
 }

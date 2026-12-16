@@ -71,7 +71,7 @@ import UtilizationDashboard from './pages/dashboards/UtilizationDashboard';
 import Users from './pages/Users';
 import SystemSettings from './pages/SystemSettings';
 
-import Navbar from './components/Navbar';
+import AppLayout from './components/AppLayout';
 import ScrollToTop from './components/ScrollToTop';
 
 const ProtectedRoute = ({ children, allowedRoles }) => {
@@ -79,7 +79,7 @@ const ProtectedRoute = ({ children, allowedRoles }) => {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#0d0e12] text-white">
+      <div className="min-h-screen flex items-center justify-center bg-white text-slate-900">
         <div className="animate-spin rounded-full h-12 w-12 border-4 border-purple-500 border-t-transparent"></div>
       </div>
     );
@@ -93,12 +93,7 @@ const ProtectedRoute = ({ children, allowedRoles }) => {
     return <Navigate to="/" replace />;
   }
 
-  return (
-    <>
-      <Navbar />
-      {children}
-    </>
-  );
+  return <AppLayout>{children}</AppLayout>;
 };
 
 function App() {

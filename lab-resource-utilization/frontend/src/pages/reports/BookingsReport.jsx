@@ -168,67 +168,67 @@ const BookingsReport = () => {
 
     if (loading) {
         return (
-            <div className="min-h-screen bg-[#0d0e12] flex justify-center items-center text-white">
+            <div className="min-h-screen bg-white flex justify-center items-center text-slate-900">
                 Loading Bookings Report...
             </div>
         );
     }
 
     return (
-        <div className="min-h-screen bg-[#0d0e12] text-white p-8">
+        <div className="min-h-screen bg-white text-slate-900 p-8">
             <div className="max-w-7xl mx-auto">
                 <h1 className="text-4xl font-bold">Bookings Report</h1>
-                <p className="text-gray-400 mt-2">
+                <p className="text-slate-500 mt-2">
                     Generate booking reports in PDF or Excel format.
                 </p>
 
                 {/* Summary */}
                 <div className="grid md:grid-cols-4 gap-5 mt-8">
-                    <div className="bg-[#15171f] rounded-xl p-5">
-                        <p className="text-gray-400 text-sm">Total Bookings</p>
-                        <h2 className="text-3xl mt-2 font-bold text-purple-400">
+                    <div className="bg-slate-50 rounded-xl p-5">
+                        <p className="text-slate-500 text-sm">Total Bookings</p>
+                        <h2 className="text-3xl mt-2 font-bold text-purple-600">
                             {summary["Total Bookings"]}
                         </h2>
                     </div>
-                    <div className="bg-[#15171f] rounded-xl p-5">
-                        <p className="text-gray-400 text-sm">Active / Approved</p>
-                        <h2 className="text-3xl mt-2 font-bold text-green-400">
+                    <div className="bg-slate-50 rounded-xl p-5">
+                        <p className="text-slate-500 text-sm">Active / Approved</p>
+                        <h2 className="text-3xl mt-2 font-bold text-green-700">
                             {summary["Active / Approved"]}
                         </h2>
                     </div>
-                    <div className="bg-[#15171f] rounded-xl p-5">
-                        <p className="text-gray-400 text-sm">Completed</p>
-                        <h2 className="text-3xl mt-2 font-bold text-blue-400">
+                    <div className="bg-slate-50 rounded-xl p-5">
+                        <p className="text-slate-500 text-sm">Completed</p>
+                        <h2 className="text-3xl mt-2 font-bold text-blue-600">
                             {summary["Completed"]}
                         </h2>
                     </div>
-                    <div className="bg-[#15171f] rounded-xl p-5">
-                        <p className="text-gray-400 text-sm">Cancelled / Rejected</p>
-                        <h2 className="text-3xl mt-2 font-bold text-red-400">
+                    <div className="bg-slate-50 rounded-xl p-5">
+                        <p className="text-slate-500 text-sm">Cancelled / Rejected</p>
+                        <h2 className="text-3xl mt-2 font-bold text-red-600">
                             {summary["Cancelled / Rejected"]}
                         </h2>
                     </div>
                 </div>
 
                 {/* Filters */}
-                <div className="bg-[#15171f] rounded-xl mt-8 p-6">
+                <div className="bg-slate-50 rounded-xl mt-8 p-6">
                     <div className="grid md:grid-cols-5 gap-5">
                         <input
                             type="date"
                             value={fromDate}
                             onChange={(e) => setFromDate(e.target.value)}
-                            className="bg-[#0d0e12] rounded-lg p-3 text-white border border-white/10"
+                            className="bg-white rounded-lg p-3 text-slate-900 border border-slate-200"
                         />
                         <input
                             type="date"
                             value={toDate}
                             onChange={(e) => setToDate(e.target.value)}
-                            className="bg-[#0d0e12] rounded-lg p-3 text-white border border-white/10"
+                            className="bg-white rounded-lg p-3 text-slate-900 border border-slate-200"
                         />
                         <select
                             value={status}
                             onChange={(e) => setStatus(e.target.value)}
-                            className="bg-[#0d0e12] rounded-lg p-3 text-white border border-white/10"
+                            className="bg-white rounded-lg p-3 text-slate-900 border border-slate-200"
                         >
                             <option value="ALL">All Status</option>
                             <option value="APPROVED">Approved</option>
@@ -240,7 +240,7 @@ const BookingsReport = () => {
                         <select
                             value={equipment}
                             onChange={(e) => setEquipment(e.target.value)}
-                            className="bg-[#0d0e12] rounded-lg p-3 text-white border border-white/10"
+                            className="bg-white rounded-lg p-3 text-slate-900 border border-slate-200"
                         >
                             {equipments.map((item) => (
                                 <option key={item} value={item}>
@@ -252,7 +252,7 @@ const BookingsReport = () => {
                             placeholder="Search..."
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
-                            className="bg-[#0d0e12] rounded-lg p-3 text-white border border-white/10"
+                            className="bg-white rounded-lg p-3 text-slate-900 border border-slate-200"
                         />
                     </div>
 
@@ -265,7 +265,7 @@ const BookingsReport = () => {
                                 setEquipment("ALL");
                                 setSearch("");
                             }}
-                            className="px-5 py-3 rounded-lg bg-white/10 hover:bg-white/20 transition font-medium"
+                            className="px-5 py-3 rounded-lg bg-slate-100 hover:bg-slate-200 transition font-medium"
                         >
                             Clear Filters
                         </button>
@@ -273,13 +273,13 @@ const BookingsReport = () => {
                         <div className="flex gap-4">
                             <button
                                 onClick={handlePDF}
-                                className="bg-red-600 hover:bg-red-500 px-6 py-3 rounded-lg font-semibold transition"
+                                className="bg-red-600 hover:bg-red-500 px-6 py-3 rounded-lg font-semibold transition text-white"
                             >
                                 📄 Generate PDF
                             </button>
                             <button
                                 onClick={handleExcel}
-                                className="bg-green-600 hover:bg-green-500 px-6 py-3 rounded-lg font-semibold transition"
+                                className="bg-green-600 hover:bg-green-500 px-6 py-3 rounded-lg font-semibold transition text-white"
                             >
                                 📊 Export Excel
                             </button>
@@ -288,13 +288,13 @@ const BookingsReport = () => {
 
                     <div className="mt-10">
                         <h2 className="text-2xl font-bold">Bookings History Preview</h2>
-                        <p className="text-gray-400 mt-2 mb-6">
+                        <p className="text-slate-500 mt-2 mb-6">
                             Showing {filteredBookings.length} of {bookings.length} booking records
                         </p>
 
-                        <div className="overflow-x-auto rounded-xl border border-white/10">
+                        <div className="overflow-x-auto rounded-xl border border-slate-200">
                             <table className="min-w-full">
-                                <thead className="bg-[#1b1d26]">
+                                <thead className="bg-slate-50">
                                     <tr>
                                         <th className="text-left p-4">ID</th>
                                         <th className="text-left p-4">Equipment</th>
@@ -308,13 +308,13 @@ const BookingsReport = () => {
                                 <tbody>
                                     {filteredBookings.length === 0 ? (
                                         <tr>
-                                            <td colSpan="7" className="text-center p-10 text-gray-400">
+                                            <td colSpan="7" className="text-center p-10 text-slate-500">
                                                 No booking records found.
                                             </td>
                                         </tr>
                                     ) : (
                                         filteredBookings.map((record) => (
-                                            <tr key={record.id} className="border-t border-white/10 hover:bg-white/5 transition">
+                                            <tr key={record.id} className="border-t border-slate-200 hover:bg-slate-100 transition">
                                                 <td className="p-4">{record.id}</td>
                                                 <td className="p-4">{record.equipmentName || record.equipment?.name || "-"}</td>
                                                 <td className="p-4">{record.userName || record.user?.name || record.userEmail || "-"}</td>
@@ -324,10 +324,10 @@ const BookingsReport = () => {
                                                 <td className="p-4">
                                                     <span className={`px-3 py-1 rounded-full text-sm font-medium ${
                                                         record.status === "APPROVED" || record.status === "CONFIRMED" || record.status === "IN_USE"
-                                                            ? "bg-green-500/20 text-green-400"
+                                                            ? "bg-green-500/20 text-green-700"
                                                             : record.status === "COMPLETED"
-                                                            ? "bg-blue-500/20 text-blue-400"
-                                                            : "bg-red-500/20 text-red-400"
+                                                            ? "bg-blue-500/20 text-blue-600"
+                                                            : "bg-red-500/20 text-red-600"
                                                     }`}>
                                                         {record.status}
                                                     </span>

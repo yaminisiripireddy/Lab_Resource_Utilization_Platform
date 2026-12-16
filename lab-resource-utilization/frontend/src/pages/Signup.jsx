@@ -223,10 +223,10 @@ const Signup = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#0d0e12] px-4 md:p-12 relative overflow-hidden font-sans text-white">
+    <div className="min-h-screen flex items-center justify-center bg-white px-4 md:p-8 relative overflow-hidden font-sans text-slate-900">
       {/* Background Neon Glows */}
-      <div className="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] rounded-full bg-purple-900/20 blur-[120px] pointer-events-none"></div>
-      <div className="absolute bottom-[-10%] right-[-10%] w-[500px] h-[500px] rounded-full bg-violet-900/20 blur-[120px] pointer-events-none"></div>
+      <div className="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] rounded-full bg-purple-100/80 blur-[120px] pointer-events-none"></div>
+      <div className="absolute bottom-[-10%] right-[-10%] w-[500px] h-[500px] rounded-full bg-violet-100/80 blur-[120px] pointer-events-none"></div>
       <div className="w-full max-w-md relative z-10">
         
         {/* Header */}
@@ -236,22 +236,22 @@ const Signup = () => {
               Lab Resource
             </span>
           </h1>
-          <p className="text-gray-400">Create your account to get started</p>
+          <p className="text-slate-500">Create your account to get started</p>
         </div>
 
         {/* Card */}
-        <div className="bg-white/[0.03] backdrop-blur-md border border-white/[0.08] rounded-2xl p-8 shadow-2xl transition-all duration-300 hover:border-purple-500/30">
+        <div className="bg-slate-50 backdrop-blur-md border border-slate-200 rounded-2xl p-8 shadow-2xl transition-all duration-300 hover:border-purple-500/30">
           
           {/* Step Indicator */}
           <div className="flex gap-2 mb-8">
-            <div className={`flex-1 h-2 rounded-full transition-all ${['email', 'verify-email-otp', 'details'].includes(step) ? 'bg-purple-600' : 'bg-white/20'}`}></div>
-            <div className={`flex-1 h-2 rounded-full transition-all ${['verify-email-otp', 'details'].includes(step) ? 'bg-purple-600' : 'bg-white/20'}`}></div>
-            <div className={`flex-1 h-2 rounded-full transition-all ${step === 'details' ? 'bg-purple-600' : 'bg-white/20'}`}></div>
+            <div className={`flex-1 h-2 rounded-full transition-all ${['email', 'verify-email-otp', 'details'].includes(step) ? 'bg-purple-600 text-white' : 'bg-slate-200'}`}></div>
+            <div className={`flex-1 h-2 rounded-full transition-all ${['verify-email-otp', 'details'].includes(step) ? 'bg-purple-600 text-white' : 'bg-slate-200'}`}></div>
+            <div className={`flex-1 h-2 rounded-full transition-all ${step === 'details' ? 'bg-purple-600 text-white' : 'bg-slate-200'}`}></div>
           </div>
 
           {/* Success Message */}
           {success && (
-            <div className="mb-6 p-4 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 rounded-lg text-sm flex gap-2">
+            <div className="mb-6 p-4 bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 rounded-lg text-sm flex gap-2">
               <svg className="w-5 h-5 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7" />
               </svg>
@@ -261,7 +261,7 @@ const Signup = () => {
 
           {/* Error Message */}
           {error && (
-            <div className="mb-6 p-4 bg-red-500/10 border border-red-500/20 text-red-400 rounded-lg text-sm flex gap-2">
+            <div className="mb-6 p-4 bg-red-500/10 border border-red-500/20 text-red-600 rounded-lg text-sm flex gap-2">
               <svg className="w-5 h-5 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
               </svg>
@@ -273,7 +273,7 @@ const Signup = () => {
           {step === 'email' && (
             <form onSubmit={handleSendVerificationOtp} className="space-y-4">
               <div>
-                <label className="block text-sm text-gray-400 mb-2">Email Address</label>
+                <label className="block text-sm text-slate-500 mb-2">Email Address</label>
                 <input
                   type="email"
                   value={email}
@@ -283,11 +283,11 @@ const Signup = () => {
                   }}
                   placeholder="john@example.com"
                   required
-                  className="w-full bg-[#181922] border border-white/[0.08] rounded-lg px-4 py-3 text-sm focus:ring-2 focus:ring-purple-500 focus:outline-none text-white placeholder-gray-600 transition"
+                  className="w-full bg-white border border-slate-200 rounded-lg px-4 py-3 text-sm focus:ring-2 focus:ring-purple-500 focus:outline-none text-slate-900 placeholder-slate-400 transition"
                 />
               </div>
 
-              <p className="text-gray-500 text-xs">
+              <p className="text-slate-500 text-xs">
                 We'll send a verification code to your email to confirm it's valid
               </p>
 
@@ -311,20 +311,20 @@ const Signup = () => {
           {/* Step 2: Verify Email OTP */}
           {step === 'verify-email-otp' && (
             <form onSubmit={handleVerifyEmailOtp} className="space-y-4">
-              <div className="mb-4 p-3 bg-purple-500/10 border border-purple-500/20 text-purple-400 rounded-lg text-sm text-center">
+              <div className="mb-4 p-3 bg-purple-500/10 border border-purple-500/20 text-purple-600 rounded-lg text-sm text-center">
                 <p className="font-mono">{email}</p>
               </div>
 
               {/* Display OTP for testing */}
               {displayEmailOtp && (
-                <div className="bg-blue-900/20 border border-blue-500/50 p-4 rounded-lg text-center mb-4">
-                  <p className="text-blue-200 text-2xl font-mono font-bold tracking-widest">{displayEmailOtp}</p>
-                  <p className="text-blue-300 text-sm mt-2">OTP sent</p>
+                <div className="bg-blue-100/80 border border-blue-500/50 p-4 rounded-lg text-center mb-4">
+                  <p className="text-blue-600 text-2xl font-mono font-bold tracking-widest">{displayEmailOtp}</p>
+                  <p className="text-blue-600 text-sm mt-2">OTP sent</p>
                 </div>
               )}
 
               <div>
-                <label className="block text-sm text-gray-400 mb-2">Enter OTP</label>
+                <label className="block text-sm text-slate-500 mb-2">Enter OTP</label>
                 <input
                   type="text"
                   value={emailOtp}
@@ -335,7 +335,7 @@ const Signup = () => {
                   placeholder="000000"
                   maxLength="6"
                   required
-                  className="w-full bg-[#181922] border border-white/[0.08] rounded-lg px-4 py-3 text-2xl text-center font-mono tracking-widest focus:ring-2 focus:ring-purple-500 focus:outline-none text-white placeholder-gray-600 transition"
+                  className="w-full bg-white border border-slate-200 rounded-lg px-4 py-3 text-2xl text-center font-mono tracking-widest focus:ring-2 focus:ring-purple-500 focus:outline-none text-slate-900 placeholder-slate-400 transition"
                 />
               </div>
 
@@ -358,7 +358,7 @@ const Signup = () => {
                 <button
                   type="button"
                   onClick={handleBackFromEmailOtp}
-                  className="flex-1 bg-white/[0.05] hover:bg-white/[0.1] text-white font-semibold py-3 rounded-lg transition"
+                  className="flex-1 bg-slate-100 hover:bg-slate-100 text-slate-900 font-semibold py-3 rounded-lg transition"
                 >
                   Back
                 </button>
@@ -366,7 +366,7 @@ const Signup = () => {
                   type="button"
                   onClick={handleResendEmailOtp}
                   disabled={loading || resendCooldown > 0}
-                  className="flex-1 bg-white/[0.05] hover:bg-white/[0.1] disabled:opacity-50 text-white font-semibold py-3 rounded-lg transition"
+                  className="flex-1 bg-slate-100 hover:bg-slate-100 disabled:opacity-50 text-slate-900 font-semibold py-3 rounded-lg transition"
                 >
                   {loading ? 'Sending...' : resendCooldown > 0 ? `Resend (${resendCooldown}s)` : 'Resend OTP'}
                 </button>
@@ -377,13 +377,13 @@ const Signup = () => {
           {/* Step 3: Account Details & Create Account */}
           {step === 'details' && (
             <form onSubmit={handleSubmitAccountDetails} className="space-y-4">
-              <div className="mb-4 p-3 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 rounded-lg text-sm text-center">
+              <div className="mb-4 p-3 bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 rounded-lg text-sm text-center">
                 <p className="font-mono">{email}</p>
                 <p className="text-xs mt-1">✓ Email verified</p>
               </div>
 
               <div>
-                <label className="block text-sm text-gray-400 mb-2">Full Name</label>
+                <label className="block text-sm text-slate-500 mb-2">Full Name</label>
                 <input
                   type="text"
                   name="name"
@@ -391,12 +391,12 @@ const Signup = () => {
                   onChange={handleInputChange}
                   placeholder="John Doe"
                   required
-                  className="w-full bg-[#181922] border border-white/[0.08] rounded-lg px-4 py-3 text-sm focus:ring-2 focus:ring-purple-500 focus:outline-none text-white placeholder-gray-600 transition"
+                  className="w-full bg-white border border-slate-200 rounded-lg px-4 py-3 text-sm focus:ring-2 focus:ring-purple-500 focus:outline-none text-slate-900 placeholder-slate-400 transition"
                 />
               </div>
 
               <div>
-                <label className="block text-sm text-gray-400 mb-2">Password</label>
+                <label className="block text-sm text-slate-500 mb-2">Password</label>
                 <input
                   type="password"
                   name="password"
@@ -404,20 +404,20 @@ const Signup = () => {
                   onChange={handleInputChange}
                   placeholder="Enter password"
                   required
-                  className="w-full bg-[#181922] border border-white/[0.08] rounded-lg px-4 py-3 text-sm focus:ring-2 focus:ring-purple-500 focus:outline-none text-white placeholder-gray-600 transition"
+                  className="w-full bg-white border border-slate-200 rounded-lg px-4 py-3 text-sm focus:ring-2 focus:ring-purple-500 focus:outline-none text-slate-900 placeholder-slate-400 transition"
                 />
-                <p className="text-xs text-gray-500 mt-1">
-                  Example: <span className="text-gray-400">{passwordExample}</span> (Min 8 chars, uppercase, lowercase, number, special character)
+                <p className="text-xs text-slate-500 mt-1">
+                  Example: <span className="text-slate-500">{passwordExample}</span> (Min 8 chars, uppercase, lowercase, number, special character)
                 </p>
               </div>
 
               <div>
-                <label className="block text-sm text-gray-400 mb-2">Role</label>
+                <label className="block text-sm text-slate-500 mb-2">Role</label>
                 <select
                   name="role"
                   value={formData.role}
                   onChange={handleInputChange}
-                  className="w-full bg-[#181922] border border-white/[0.08] rounded-lg px-4 py-3 text-sm focus:ring-2 focus:ring-purple-500 focus:outline-none text-white transition"
+                  className="w-full bg-white border border-slate-200 rounded-lg px-4 py-3 text-sm focus:ring-2 focus:ring-purple-500 focus:outline-none text-slate-900 transition"
                 >
                   {roles.map(r => (
                     <option key={r} value={r}>{r.replace(/_/g, ' ')}</option>
@@ -443,7 +443,7 @@ const Signup = () => {
               <button
                 type="button"
                 onClick={handleBackFromDetails}
-                className="w-full bg-white/[0.05] hover:bg-white/[0.1] text-white font-semibold py-3 rounded-lg transition"
+                className="w-full bg-slate-100 hover:bg-slate-100 text-slate-900 font-semibold py-3 rounded-lg transition"
               >
                 Back
               </button>
@@ -451,9 +451,9 @@ const Signup = () => {
           )}
 
           {/* Footer */}
-          <div className="mt-8 pt-6 border-t border-white/[0.08] text-center">
-            <p className="text-gray-400 text-sm">
-              Already have an account? <Link to="/login" className="text-purple-400 hover:text-purple-300 font-semibold transition">Login</Link>
+          <div className="mt-8 pt-6 border-t border-slate-200 text-center">
+            <p className="text-slate-500 text-sm">
+              Already have an account? <Link to="/login" className="text-purple-600 hover:text-purple-600 font-semibold transition">Login</Link>
             </p>
           </div>
         </div>

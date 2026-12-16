@@ -252,7 +252,7 @@ const ResearcherReports = () => {
 
         return(
 
-            <div className="min-h-screen bg-[#0d0e12] text-white flex justify-center items-center">
+            <div className="min-h-screen bg-white text-slate-900 flex justify-center items-center">
 
                 Loading...
 
@@ -266,7 +266,7 @@ const ResearcherReports = () => {
 
     return(
 
-        <div className="min-h-screen bg-[#0d0e12] text-white p-8">
+        <div className="min-h-screen bg-white text-slate-900 p-8">
 
             <div className="max-w-7xl mx-auto">
 
@@ -276,7 +276,7 @@ const ResearcherReports = () => {
 
                 </h1>
 
-                <p className="text-gray-400 mt-2">
+                <p className="text-slate-500 mt-2">
 
                     Generate booking history reports in PDF or Excel format.
 
@@ -288,11 +288,11 @@ const ResearcherReports = () => {
 
                 <div className="grid md:grid-cols-4 gap-5 mt-8">
 
-                    <div className="bg-[#15171f] rounded-xl p-5">
+                    <div className="bg-slate-50 rounded-xl p-5">
 
                         <p>Total Bookings</p>
 
-                        <h2 className="text-3xl mt-2 font-bold text-purple-400">
+                        <h2 className="text-3xl mt-2 font-bold text-purple-600">
 
                             {bookings.length}
 
@@ -302,11 +302,11 @@ const ResearcherReports = () => {
 
 
 
-                    <div className="bg-[#15171f] rounded-xl p-5">
+                    <div className="bg-slate-50 rounded-xl p-5">
 
                         <p>Completed</p>
 
-                        <h2 className="text-3xl mt-2 font-bold text-green-400">
+                        <h2 className="text-3xl mt-2 font-bold text-green-700">
 
                             {bookings.filter(b=>b.status==="COMPLETED").length}
 
@@ -316,11 +316,11 @@ const ResearcherReports = () => {
 
 
 
-                    <div className="bg-[#15171f] rounded-xl p-5">
+                    <div className="bg-slate-50 rounded-xl p-5">
 
                         <p>Cancelled</p>
 
-                        <h2 className="text-3xl mt-2 font-bold text-red-400">
+                        <h2 className="text-3xl mt-2 font-bold text-red-600">
 
                             {bookings.filter(b=>b.status==="CANCELLED").length}
 
@@ -330,11 +330,11 @@ const ResearcherReports = () => {
 
 
 
-                    <div className="bg-[#15171f] rounded-xl p-5">
+                    <div className="bg-slate-50 rounded-xl p-5">
 
                         <p>Rejected</p>
 
-                        <h2 className="text-3xl mt-2 font-bold text-yellow-400">
+                        <h2 className="text-3xl mt-2 font-bold text-yellow-700">
 
                             {bookings.filter(b=>b.status==="REJECTED").length}
 
@@ -348,7 +348,7 @@ const ResearcherReports = () => {
 
                 {/* Filters */}
 
-                <div className="bg-[#15171f] rounded-xl mt-8 p-6">
+                <div className="bg-slate-50 rounded-xl mt-8 p-6">
 
                     <div className="grid md:grid-cols-5 gap-5">
 
@@ -360,7 +360,7 @@ const ResearcherReports = () => {
 
                             onChange={e=>setFromDate(e.target.value)}
 
-                            className="bg-[#0d0e12] rounded-lg p-3"
+                            className="bg-white rounded-lg p-3"
 
                         />
 
@@ -374,7 +374,7 @@ const ResearcherReports = () => {
 
                             onChange={e=>setToDate(e.target.value)}
 
-                            className="bg-[#0d0e12] rounded-lg p-3"
+                            className="bg-white rounded-lg p-3"
 
                         />
 
@@ -386,7 +386,7 @@ const ResearcherReports = () => {
 
                             onChange={e=>setStatus(e.target.value)}
 
-                            className="bg-[#0d0e12] rounded-lg p-3"
+                            className="bg-white rounded-lg p-3"
 
                         >
 
@@ -410,7 +410,7 @@ const ResearcherReports = () => {
 
                             onChange={e=>setEquipment(e.target.value)}
 
-                            className="bg-[#0d0e12] rounded-lg p-3"
+                            className="bg-white rounded-lg p-3"
 
                         >
 
@@ -432,7 +432,7 @@ const ResearcherReports = () => {
 
                             onChange={e=>setSearch(e.target.value)}
 
-                            className="bg-[#0d0e12] rounded-lg p-3"
+                            className="bg-white rounded-lg p-3"
 
                         />
 
@@ -446,14 +446,14 @@ const ResearcherReports = () => {
 
                         <button
                             onClick={() => generatePDFReport(reportData)}
-                            className="flex items-center gap-2 bg-red-600 hover:bg-red-500 px-6 py-3 rounded-lg font-semibold transition"
+                            className="flex items-center gap-2 bg-red-600 hover:bg-red-500 px-6 py-3 rounded-lg font-semibold transition text-white"
                         >
                             📄 Generate PDF
                         </button>
 
                         <button
                             onClick={() => generateExcelReport(reportData)}
-                            className="flex items-center gap-2 bg-green-600 hover:bg-green-500 px-6 py-3 rounded-lg font-semibold transition"
+                            className="flex items-center gap-2 bg-green-600 hover:bg-green-500 px-6 py-3 rounded-lg font-semibold transition text-white"
                         >
                             📊 Export Excel
                         </button>
@@ -474,12 +474,12 @@ const ResearcherReports = () => {
 
                                 </h2>
 
-                                <p className="text-gray-400 mt-1">
+                                <p className="text-slate-500 mt-1">
 
-                                    Showing <span className="text-purple-400 font-semibold">
+                                    Showing <span className="text-purple-600 font-semibold">
                     {filteredBookings.length}
                 </span> of{" "}
-                                    <span className="text-purple-400 font-semibold">
+                                    <span className="text-purple-600 font-semibold">
                     {bookings.length}
                 </span>{" "}
                                     bookings
@@ -490,11 +490,11 @@ const ResearcherReports = () => {
 
                         </div>
 
-                        <div className="overflow-x-auto rounded-xl border border-white/10">
+                        <div className="overflow-x-auto rounded-xl border border-slate-200">
 
                             <table className="min-w-full">
 
-                                <thead className="bg-[#1b1d26]">
+                                <thead className="bg-slate-50">
 
                                 <tr>
 
@@ -522,7 +522,7 @@ const ResearcherReports = () => {
 
                                         <td
                                             colSpan="6"
-                                            className="text-center text-gray-400 p-10"
+                                            className="text-center text-slate-500 p-10"
                                         >
                                             No bookings found for the selected filters.
                                         </td>
@@ -535,7 +535,7 @@ const ResearcherReports = () => {
 
                                         <tr
                                             key={booking.id}
-                                            className="border-t border-white/10 hover:bg-white/5 transition"
+                                            className="border-t border-slate-200 hover:bg-slate-100 transition"
                                         >
 
                                             <td className="p-4">{booking.id}</td>
@@ -562,12 +562,12 @@ const ResearcherReports = () => {
                                 className={`px-3 py-1 rounded-full text-sm font-medium
                                 ${
                                     booking.status === "COMPLETED"
-                                        ? "bg-green-500/20 text-green-400"
+                                        ? "bg-green-500/20 text-green-700"
                                         : booking.status === "CANCELLED"
-                                            ? "bg-red-500/20 text-red-400"
+                                            ? "bg-red-500/20 text-red-600"
                                             : booking.status === "REJECTED"
-                                                ? "bg-gray-500/20 text-gray-300"
-                                                : "bg-yellow-500/20 text-yellow-400"
+                                                ? "bg-gray-500/20 text-slate-600"
+                                                : "bg-yellow-500/20 text-yellow-700"
                                 }`}
                             >
                                 {booking.status}

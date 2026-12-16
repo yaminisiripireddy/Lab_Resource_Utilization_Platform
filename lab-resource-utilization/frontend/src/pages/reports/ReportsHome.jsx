@@ -7,7 +7,7 @@ const ReportsHome = () => {
 
     return (
 
-        <div className="min-h-screen bg-[#0d0e12] text-white p-10">
+        <div className="min-h-screen bg-white text-slate-900 p-8">
 
             <div className="max-w-6xl mx-auto">
 
@@ -17,7 +17,7 @@ const ReportsHome = () => {
 
                 </h1>
 
-                <p className="text-gray-400 mt-3">
+                <p className="text-slate-500 mt-3">
 
                     Generate downloadable reports for Maintenance and Calibration activities.
 
@@ -27,7 +27,7 @@ const ReportsHome = () => {
 
                     {/* Maintenance */}
 
-                    <div className="bg-[#15171f] rounded-2xl p-8 border border-white/10 hover:border-purple-500 transition">
+                    <div className="bg-slate-50 rounded-2xl p-8 border border-slate-200 hover:border-purple-500 transition">
 
                         <div className="text-5xl">
 
@@ -41,7 +41,7 @@ const ReportsHome = () => {
 
                         </h2>
 
-                        <p className="text-gray-400 mt-3">
+                        <p className="text-slate-500 mt-3">
 
                             View maintenance requests, work orders, completed repairs and export reports in PDF or Excel.
 
@@ -51,7 +51,7 @@ const ReportsHome = () => {
 
                             onClick={() => navigate("/reports/maintenance")}
 
-                            className="mt-8 bg-purple-600 hover:bg-purple-500 px-6 py-3 rounded-lg font-semibold"
+                            className="mt-8 bg-purple-600 hover:bg-purple-500 px-6 py-3 rounded-lg font-semibold text-white"
 
                         >
 
@@ -63,7 +63,7 @@ const ReportsHome = () => {
 
                     {/* Calibration */}
 
-                    <div className="bg-[#15171f] rounded-2xl p-8 border border-white/10 hover:border-purple-500 transition">
+                    <div className="bg-slate-50 rounded-2xl p-8 border border-slate-200 hover:border-purple-500 transition">
 
                         <div className="text-5xl">
 
@@ -77,7 +77,7 @@ const ReportsHome = () => {
 
                         </h2>
 
-                        <p className="text-gray-400 mt-3">
+                        <p className="text-slate-500 mt-3">
 
                             Generate calibration history, due dates and completed calibration reports.
 
@@ -87,7 +87,7 @@ const ReportsHome = () => {
 
                             onClick={() => navigate("/reports/calibration")}
 
-                            className="mt-8 bg-purple-600 hover:bg-purple-500 px-6 py-3 rounded-lg font-semibold"
+                            className="mt-8 bg-purple-600 hover:bg-purple-500 px-6 py-3 rounded-lg font-semibold text-white"
 
                         >
 

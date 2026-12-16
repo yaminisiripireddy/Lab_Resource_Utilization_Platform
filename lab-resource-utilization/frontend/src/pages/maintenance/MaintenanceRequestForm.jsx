@@ -87,7 +87,7 @@ const MaintenanceRequestForm = () => {
     (selectedEquipment ? form.quantity <= maxAvailable : true);
 
   return (
-    <div className="page-no-scroll flex items-center justify-center bg-[#020617] text-white">
+    <div className="page-no-scroll flex items-center justify-center bg-white text-slate-900">
       <div className="w-full max-w-[600px] px-4">
         <div className="flex items-center justify-between mb-6">
           <h2 className="text-2xl font-semibold text-left whitespace-nowrap">
@@ -96,7 +96,7 @@ const MaintenanceRequestForm = () => {
           
           <button
             onClick={() => navigate("/maintenance")}
-            className="w-[88px] flex items-center justify-center gap-2 px-3 py-2 rounded-lg bg-white/[0.05] border border-white/[0.1] hover:bg-white/[0.1] transition text-sm font-medium"
+            className="w-[88px] flex items-center justify-center gap-2 px-3 py-2 rounded-lg bg-slate-100 border border-slate-200 hover:bg-slate-100 transition text-sm font-medium"
           >
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -107,7 +107,7 @@ const MaintenanceRequestForm = () => {
 
         <form
           onSubmit={handleSubmit}
-          className="bg-[#0f172a] p-5 rounded-xl border border-gray-700 space-y-4 shadow-lg"
+          className="bg-slate-50 p-5 rounded-xl border border-slate-200 space-y-4 shadow-lg"
         >
           {/* Equipment Dropdown */}
           <EquipmentDropdown
@@ -125,7 +125,7 @@ const MaintenanceRequestForm = () => {
             <textarea
               rows="3"
               placeholder="Describe the issue"
-              className="w-full p-3 bg-[#0f172a] text-white border border-gray-600 rounded-lg focus:border-purple-500 focus:outline-none"
+              className="w-full p-3 bg-white text-slate-900 border border-slate-300 rounded-lg focus:border-purple-500 focus:outline-none"
               value={form.description}
               onChange={(e) =>
                 setForm({
@@ -135,7 +135,7 @@ const MaintenanceRequestForm = () => {
               }
             />
             {errors.description && (
-              <p className="text-red-400 text-xs mt-1">
+              <p className="text-red-600 text-xs mt-1">
                 {errors.description}
               </p>
             )}
@@ -151,11 +151,11 @@ const MaintenanceRequestForm = () => {
                 setOpen(!open);
                 setHoverIndex(0);
               }}
-              className="w-full p-3 rounded-lg border border-gray-600 bg-[#0f172a] text-white text-left flex items-center justify-between"
+              className="w-full p-3 rounded-lg border border-slate-300 bg-slate-50 text-slate-900 text-left flex items-center justify-between"
             >
               <span>{form.priority}</span>
               <svg
-                className={`w-4 h-4 text-gray-400 transition-transform duration-200 ${open ? "rotate-180" : ""}`}
+                className={`w-4 h-4 text-slate-500 transition-transform duration-200 ${open ? "rotate-180" : ""}`}
                 fill="none" stroke="currentColor" viewBox="0 0 24 24"
               >
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
@@ -163,7 +163,7 @@ const MaintenanceRequestForm = () => {
             </button>
 
             {open && (
-              <ul className="absolute w-full mt-1 bg-[#0f172a] border border-gray-700 rounded-lg shadow-lg z-10">
+              <ul className="absolute w-full mt-1 bg-white border border-slate-200 rounded-lg shadow-lg z-10">
                 {options.map((item, index) => (
                   <li
                     key={item}
@@ -177,7 +177,7 @@ const MaintenanceRequestForm = () => {
                     }}
                     className={`px-4 py-2 cursor-pointer ${
                       hoverIndex === index
-                        ? "bg-purple-700"
+                        ? "bg-purple-700 text-white"
                         : ""
                     }`}
                   >
@@ -193,7 +193,7 @@ const MaintenanceRequestForm = () => {
               <label className="block mb-2 text-sm">
                 Quantity
                 {selectedEquipment && (
-                  <span className="ml-2 text-gray-400 text-xs">
+                  <span className="ml-2 text-slate-500 text-xs">
                     (Max Available: {selectedEquipment.availableQuantity ?? selectedEquipment.quantity})
                   </span>
                 )}
@@ -202,7 +202,7 @@ const MaintenanceRequestForm = () => {
                 type="number"
                 min="1"
                 max={selectedEquipment ? (selectedEquipment.availableQuantity ?? selectedEquipment.quantity) : ""}
-                className="w-full p-3 rounded-lg border border-gray-600 bg-[#0f172a] text-white focus:border-purple-500 focus:outline-none"
+                className="w-full p-3 rounded-lg border border-slate-300 bg-white text-slate-900 focus:border-purple-500 focus:outline-none"
                 value={form.quantity}
                 onChange={(e) => {
                   let rawVal = e.target.value;
@@ -232,7 +232,7 @@ const MaintenanceRequestForm = () => {
             </label>
 
             <select
-              className="w-full p-3 bg-[#0f172a] text-white border border-gray-600 rounded-lg focus:border-purple-500 focus:outline-none"
+              className="w-full p-3 bg-white text-slate-900 border border-slate-300 rounded-lg focus:border-purple-500 focus:outline-none"
               value={form.technician}
               onChange={(e) =>
                 setForm({
@@ -256,8 +256,8 @@ const MaintenanceRequestForm = () => {
             disabled={!isValid}
             className={`w-full py-3 rounded-lg font-medium ${
               isValid
-                ? "bg-white text-black hover:bg-gray-200"
-                : "bg-gray-600 text-gray-300 cursor-not-allowed"
+                ? "bg-purple-600 text-white hover:bg-purple-700 shadow-md shadow-purple-600/20"
+                : "bg-slate-100 text-slate-400 border border-slate-200 cursor-not-allowed"
             }`}
           >
             Submit Request
@@ -329,7 +329,7 @@ const EquipmentDropdown = ({ value, onChange, error }) => {
         <input
           type="text"
           placeholder="Search or select equipment..."
-          className="w-full p-3 bg-[#0f172a] text-white border border-gray-600 rounded-lg focus:border-purple-500 focus:outline-none pr-10"
+          className="w-full p-3 bg-white text-slate-900 border border-slate-300 rounded-lg focus:border-purple-500 focus:outline-none pr-10"
           value={search}
           onChange={(e) => {
             const val = e.target.value;
@@ -344,7 +344,7 @@ const EquipmentDropdown = ({ value, onChange, error }) => {
         <button
           type="button"
           onClick={() => setIsOpen((prev) => !prev)}
-          className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white transition-colors"
+          className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-900 transition-colors"
         >
           <svg
             className={`w-4 h-4 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
@@ -356,11 +356,11 @@ const EquipmentDropdown = ({ value, onChange, error }) => {
 
         {/* Dropdown list */}
         {isOpen && (
-          <ul className="absolute z-20 w-full mt-1 bg-[#1e293b] border border-gray-600 rounded-lg shadow-xl max-h-48 overflow-y-auto">
+          <ul className="absolute z-20 w-full mt-1 bg-slate-100 border border-slate-300 rounded-lg shadow-xl max-h-48 overflow-y-auto">
             {loading ? (
-              <li className="px-4 py-3 text-gray-400 text-sm">Loading equipment...</li>
+              <li className="px-4 py-3 text-slate-500 text-sm">Loading equipment...</li>
             ) : filtered.length === 0 ? (
-              <li className="px-4 py-3 text-gray-400 text-sm">No available equipment found</li>
+              <li className="px-4 py-3 text-slate-500 text-sm">No available equipment found</li>
             ) : (
               filtered.map((eq, idx) => {
                 const name = eq.name || eq.equipmentName || "";
@@ -375,7 +375,7 @@ const EquipmentDropdown = ({ value, onChange, error }) => {
                       <span className="w-2 h-2 rounded-full bg-purple-400 flex-shrink-0" />
                       <span>{name}</span>
                     </div>
-                    <span className="text-xs px-2.5 py-0.5 rounded-full bg-emerald-900/80 text-emerald-300 border border-emerald-500/30 font-medium">
+                    <span className="text-xs px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-500/30 font-medium">
                       Avail: {avail} / {eq.quantity}
                     </span>
                   </li>
@@ -385,7 +385,7 @@ const EquipmentDropdown = ({ value, onChange, error }) => {
           </ul>
         )}
       </div>
-      {error && <p className="text-red-400 text-xs mt-1">{error}</p>}
+      {error && <p className="text-red-600 text-xs mt-1">{error}</p>}
     </div>
   );
 };

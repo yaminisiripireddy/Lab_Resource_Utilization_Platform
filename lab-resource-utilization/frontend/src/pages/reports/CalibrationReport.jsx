@@ -300,7 +300,7 @@ const CalibrationReport = () => {
 
         return(
 
-            <div className="min-h-screen bg-[#0d0e12] flex justify-center items-center text-white">
+            <div className="min-h-screen bg-white flex justify-center items-center text-slate-900">
 
                 Loading Calibration Report...
 
@@ -312,7 +312,7 @@ const CalibrationReport = () => {
 
     return (
 
-        <div className="min-h-screen bg-[#0d0e12] text-white p-8">
+        <div className="min-h-screen bg-white text-slate-900 p-8">
 
             <div className="max-w-7xl mx-auto">
 
@@ -322,7 +322,7 @@ const CalibrationReport = () => {
 
                 </h1>
 
-                <p className="text-gray-400 mt-2">
+                <p className="text-slate-500 mt-2">
 
                     Generate calibration reports in PDF or Excel format.
 
@@ -332,11 +332,11 @@ const CalibrationReport = () => {
 
                 <div className="grid md:grid-cols-4 gap-5 mt-8">
 
-                    <div className="bg-[#15171f] rounded-xl p-5">
+                    <div className="bg-slate-50 rounded-xl p-5">
 
                         <p>Total Records</p>
 
-                        <h2 className="text-3xl mt-2 font-bold text-purple-400">
+                        <h2 className="text-3xl mt-2 font-bold text-purple-600">
 
                             {summary["Total Records"]}
 
@@ -344,11 +344,11 @@ const CalibrationReport = () => {
 
                     </div>
 
-                    <div className="bg-[#15171f] rounded-xl p-5">
+                    <div className="bg-slate-50 rounded-xl p-5">
 
                         <p>Passed</p>
 
-                        <h2 className="text-3xl mt-2 font-bold text-green-400">
+                        <h2 className="text-3xl mt-2 font-bold text-green-700">
 
                             {summary["Passed"]}
 
@@ -356,11 +356,11 @@ const CalibrationReport = () => {
 
                     </div>
 
-                    <div className="bg-[#15171f] rounded-xl p-5">
+                    <div className="bg-slate-50 rounded-xl p-5">
 
                         <p>Failed</p>
 
-                        <h2 className="text-3xl mt-2 font-bold text-red-400">
+                        <h2 className="text-3xl mt-2 font-bold text-red-600">
 
                             {summary["Failed"]}
 
@@ -368,11 +368,11 @@ const CalibrationReport = () => {
 
                     </div>
 
-                    <div className="bg-[#15171f] rounded-xl p-5">
+                    <div className="bg-slate-50 rounded-xl p-5">
 
                         <p>Due Soon</p>
 
-                        <h2 className="text-3xl mt-2 font-bold text-yellow-400">
+                        <h2 className="text-3xl mt-2 font-bold text-yellow-700">
 
                             {summary["Due Soon"]}
 
@@ -384,7 +384,7 @@ const CalibrationReport = () => {
 
                 {/* ================= Filters ================= */}
 
-                <div className="bg-[#15171f] rounded-xl mt-8 p-6">
+                <div className="bg-slate-50 rounded-xl mt-8 p-6">
 
                     <div className="grid md:grid-cols-5 gap-5">
 
@@ -396,7 +396,7 @@ const CalibrationReport = () => {
 
                             onChange={(e)=>setFromDate(e.target.value)}
 
-                            className="bg-[#0d0e12] rounded-lg p-3"
+                            className="bg-white rounded-lg p-3"
 
                         />
 
@@ -408,7 +408,7 @@ const CalibrationReport = () => {
 
                             onChange={(e)=>setToDate(e.target.value)}
 
-                            className="bg-[#0d0e12] rounded-lg p-3"
+                            className="bg-white rounded-lg p-3"
 
                         />
 
@@ -418,7 +418,7 @@ const CalibrationReport = () => {
 
                             onChange={(e)=>setStatus(e.target.value)}
 
-                            className="bg-[#0d0e12] rounded-lg p-3"
+                            className="bg-white rounded-lg p-3"
 
                         >
 
@@ -438,7 +438,7 @@ const CalibrationReport = () => {
 
                             onChange={(e)=>setEquipment(e.target.value)}
 
-                            className="bg-[#0d0e12] rounded-lg p-3"
+                            className="bg-white rounded-lg p-3"
 
                         >
 
@@ -462,7 +462,7 @@ const CalibrationReport = () => {
 
                             onChange={(e)=>setSearch(e.target.value)}
 
-                            className="bg-[#0d0e12] rounded-lg p-3"
+                            className="bg-white rounded-lg p-3"
 
                         />
 
@@ -482,7 +482,7 @@ const CalibrationReport = () => {
 
                             }}
 
-                            className="px-5 py-3 rounded-lg bg-white/10 hover:bg-white/20"
+                            className="px-5 py-3 rounded-lg bg-slate-100 hover:bg-slate-200"
 
                         >
 
@@ -496,7 +496,7 @@ const CalibrationReport = () => {
 
                                 onClick={handlePDF}
 
-                                className="bg-red-600 hover:bg-red-500 px-6 py-3 rounded-lg font-semibold"
+                                className="bg-red-600 hover:bg-red-500 px-6 py-3 rounded-lg font-semibold text-white"
 
                             >
 
@@ -508,7 +508,7 @@ const CalibrationReport = () => {
 
                                 onClick={handleExcel}
 
-                                className="bg-green-600 hover:bg-green-500 px-6 py-3 rounded-lg font-semibold"
+                                className="bg-green-600 hover:bg-green-500 px-6 py-3 rounded-lg font-semibold text-white"
 
                             >
 
@@ -528,17 +528,17 @@ const CalibrationReport = () => {
 
                         </h2>
 
-                        <p className="text-gray-400 mt-2 mb-5">
+                        <p className="text-slate-500 mt-2 mb-5">
 
                             Showing {filteredRecords.length} of {records.length} calibration records
 
                         </p>
 
-                        <div className="overflow-x-auto rounded-xl border border-white/10">
+                        <div className="overflow-x-auto rounded-xl border border-slate-200">
 
                             <table className="min-w-full">
 
-                                <thead className="bg-[#1b1d26]">
+                                <thead className="bg-slate-50">
 
                                 <tr>
 
@@ -566,7 +566,7 @@ const CalibrationReport = () => {
 
                                         <td
                                             colSpan="6"
-                                            className="text-center p-10 text-gray-400"
+                                            className="text-center p-10 text-slate-500"
                                         >
 
                                             No calibration records found.
@@ -581,7 +581,7 @@ const CalibrationReport = () => {
 
                                         key={record.id}
 
-                                        className="border-t border-white/10 hover:bg-white/5"
+                                        className="border-t border-slate-200 hover:bg-slate-100"
 
                                     >
 
@@ -624,9 +624,9 @@ const CalibrationReport = () => {
                                             ${
                                                     record.result==="PASS"
                                             
-                                                        ?"bg-green-500/20 text-green-400"
+                                                        ?"bg-green-500/20 text-green-700"
                                             
-                                                        :"bg-red-500/20 text-red-400"
+                                                        :"bg-red-500/20 text-red-600"
                                             
                                                 }
                                             

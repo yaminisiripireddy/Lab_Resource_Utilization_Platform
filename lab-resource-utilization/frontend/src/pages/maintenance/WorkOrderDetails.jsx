@@ -71,7 +71,7 @@ const WorkOrderDetails = () => {
   };
 
   if (!request) {
-    return <div className="text-white p-6">Loading...</div>;
+    return <div className="text-slate-900 p-6">Loading...</div>;
   }
 
   const isPending    = request.status === "Pending";
@@ -79,18 +79,18 @@ const WorkOrderDetails = () => {
   const isCompleted  = request.status === "Completed";
 
   const statusColor =
-    isPending    ? "text-yellow-400" :
-    isInProgress ? "text-blue-400"   :
-    isCompleted  ? "text-green-400"  : "text-gray-400";
+    isPending    ? "text-yellow-700" :
+    isInProgress ? "text-blue-600"   :
+    isCompleted  ? "text-green-700"  : "text-slate-500";
 
   return (
-    <div className="page-no-scroll flex justify-center items-center px-4 text-white">
+    <div className="page-no-scroll flex justify-center items-center px-4 text-slate-900">
       <div className="w-full max-w-xl">
         <div className="flex items-center justify-between mb-6">
           <h2 className="text-2xl font-bold">Work Order Details</h2>
           <button
             onClick={() => navigate("/maintenance")}
-            className="flex items-center gap-2 px-4 py-2 rounded-lg bg-white/[0.05] border border-white/[0.1] hover:bg-white/[0.1] transition text-sm font-medium"
+            className="flex items-center gap-2 px-4 py-2 rounded-lg bg-slate-100 border border-slate-200 hover:bg-slate-100 transition text-sm font-medium"
           >
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -99,43 +99,43 @@ const WorkOrderDetails = () => {
           </button>
         </div>
 
-        <div className="bg-[#0f172a] border border-gray-700 rounded-xl p-6 shadow-md space-y-6">
+        <div className="bg-slate-50 border border-slate-200 rounded-xl p-6 shadow-md space-y-6">
 
           <div className="grid grid-cols-2 gap-6">
             <div>
-              <p className="text-sm text-gray-400 mb-1">Equipment</p>
+              <p className="text-sm text-slate-500 mb-1">Equipment</p>
               <p className="text-lg font-medium">{request.equipment}</p>
             </div>
 
             <div>
-              <p className="text-sm text-gray-400 mb-1">Status</p>
+              <p className="text-sm text-slate-500 mb-1">Status</p>
               <p className={`font-medium ${statusColor}`}>{request.status}</p>
             </div>
 
             <div>
-              <p className="text-sm text-gray-400 mb-1">Priority</p>
-              <p className="font-medium text-white">{request.priority}</p>
+              <p className="text-sm text-slate-500 mb-1">Priority</p>
+              <p className="font-medium text-slate-900">{request.priority}</p>
             </div>
 
             <div>
-              <p className="text-sm text-gray-400 mb-1">Quantity</p>
-              <p className="font-medium text-white">{request.quantity}</p>
+              <p className="text-sm text-slate-500 mb-1">Quantity</p>
+              <p className="font-medium text-slate-900">{request.quantity}</p>
             </div>
 
             <div>
-              <p className="text-sm text-gray-400 mb-1">Technician</p>
-              <p className="text-gray-300">{request.technician || "Not Assigned"}</p>
+              <p className="text-sm text-slate-500 mb-1">Technician</p>
+              <p className="text-slate-600">{request.technician || "Not Assigned"}</p>
             </div>
 
             <div>
-              <p className="text-sm text-gray-400 mb-1">Request ID</p>
-              <p className="text-gray-400 text-sm">{request.id}</p>
+              <p className="text-sm text-slate-500 mb-1">Request ID</p>
+              <p className="text-slate-500 text-sm">{request.id}</p>
             </div>
           </div>
 
           <div>
-            <p className="text-sm text-gray-400 mb-1">Description</p>
-            <p className="text-gray-300 break-words bg-[#1e293b] p-3 rounded-lg border border-gray-600/50">
+            <p className="text-sm text-slate-500 mb-1">Description</p>
+            <p className="text-slate-600 break-words bg-slate-100 p-3 rounded-lg border border-slate-300">
               {request.description}
             </p>
           </div>
@@ -148,8 +148,8 @@ const WorkOrderDetails = () => {
                 disabled={!isPending}
                 className={`w-full py-3 rounded-lg font-medium transition-all ${
                   isPending
-                    ? "bg-yellow-500 hover:bg-yellow-600 cursor-pointer"
-                    : "bg-gray-700 text-gray-500 cursor-not-allowed opacity-50"
+                    ? "bg-yellow-500 hover:bg-yellow-600 cursor-pointer text-white"
+                    : "bg-slate-200 text-slate-500 cursor-not-allowed opacity-50"
                 }`}
               >
                 Start Work
@@ -161,8 +161,8 @@ const WorkOrderDetails = () => {
                 disabled={!isInProgress}
                 className={`w-full py-3 rounded-lg font-medium transition-all ${
                   isInProgress
-                    ? "bg-green-600 hover:bg-green-700 cursor-pointer"
-                    : "bg-gray-700 text-gray-500 cursor-not-allowed opacity-50"
+                    ? "bg-green-600 hover:bg-green-700 cursor-pointer text-white"
+                    : "bg-slate-200 text-slate-500 cursor-not-allowed opacity-50"
                 }`}
               >
                 Complete Work
@@ -195,43 +195,43 @@ const WorkOrderDetails = () => {
       
       {/* Details Modal */}
       {showModal && calibrationRecord && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-          <div className="bg-[#161821] border border-white/10 rounded-2xl p-8 w-full max-w-lg shadow-2xl relative">
-            <h2 className="text-2xl font-bold mb-6 border-b border-white/10 pb-4">Calibration Details</h2>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 backdrop-blur-sm p-4">
+          <div className="bg-white border border-slate-200 rounded-2xl p-8 w-full max-w-lg shadow-2xl relative">
+            <h2 className="text-2xl font-bold mb-6 border-b border-slate-200 pb-4">Calibration Details</h2>
             
             <div className="space-y-4">
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <p className="text-sm text-gray-400 mb-1">Certificate Number</p>
-                  <p className="font-mono text-purple-400">{calibrationRecord.certificateNumber}</p>
+                  <p className="text-sm text-slate-500 mb-1">Certificate Number</p>
+                  <p className="font-mono text-purple-600">{calibrationRecord.certificateNumber}</p>
                 </div>
                 <div>
-                  <p className="text-sm text-gray-400 mb-1">Equipment ID</p>
+                  <p className="text-sm text-slate-500 mb-1">Equipment ID</p>
                   <p>{calibrationRecord.equipmentId}</p>
                 </div>
                 <div>
-                  <p className="text-sm text-gray-400 mb-1">Calibration Date</p>
+                  <p className="text-sm text-slate-500 mb-1">Calibration Date</p>
                   <p>{calibrationRecord.calibrationDate}</p>
                 </div>
                 <div>
-                  <p className="text-sm text-gray-400 mb-1">Next Due Date</p>
+                  <p className="text-sm text-slate-500 mb-1">Next Due Date</p>
                   <p>{calibrationRecord.nextDueDate || "N/A"}</p>
                 </div>
                 <div>
-                  <p className="text-sm text-gray-400 mb-1">Technician</p>
+                  <p className="text-sm text-slate-500 mb-1">Technician</p>
                   <p>{calibrationRecord.technicianName}</p>
                 </div>
                 <div>
-                  <p className="text-sm text-gray-400 mb-1">Result</p>
-                  <span className={`px-2 py-1 rounded-md text-xs font-semibold ${calibrationRecord.result === 'PASS' ? 'bg-green-500/20 text-green-400' : 'bg-red-500/20 text-red-400'}`}>
+                  <p className="text-sm text-slate-500 mb-1">Result</p>
+                  <span className={`px-2 py-1 rounded-md text-xs font-semibold ${calibrationRecord.result === 'PASS' ? 'bg-green-500/20 text-green-700' : 'bg-red-500/20 text-red-600'}`}>
                     {calibrationRecord.result}
                   </span>
                 </div>
               </div>
               
               <div className="pt-2">
-                <p className="text-sm text-gray-400 mb-1">Remarks</p>
-                <p className="bg-[#1f2230] p-3 rounded-lg text-sm border border-white/5">
+                <p className="text-sm text-slate-500 mb-1">Remarks</p>
+                <p className="bg-slate-100 p-3 rounded-lg text-sm border border-slate-200">
                   {calibrationRecord.remarks || "No remarks provided."}
                 </p>
               </div>
@@ -240,7 +240,7 @@ const WorkOrderDetails = () => {
             <div className="mt-8 flex justify-end">
               <button 
                 onClick={() => setShowModal(false)}
-                className="bg-gray-700 hover:bg-gray-600 px-6 py-2 rounded-lg transition-colors cursor-pointer"
+                className="bg-slate-200 hover:bg-slate-300 px-6 py-2 rounded-lg transition-colors cursor-pointer"
               >
                 Close
               </button>
@@ -253,4 +253,4 @@ const WorkOrderDetails = () => {
   );
 };
 
-export default WorkOrderDetails;
+export default WorkOrderDetails;

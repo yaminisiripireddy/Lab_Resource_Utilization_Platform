@@ -112,7 +112,7 @@ const NewBooking = () => {
     if (loading) {
 
         return (
-            <div className="min-h-screen bg-[#0d0e12] flex justify-center items-center text-white">
+            <div className="min-h-screen bg-white flex justify-center items-center text-slate-900">
                 Loading...
             </div>
         );
@@ -149,14 +149,14 @@ const NewBooking = () => {
 
     return (
 
-        <div className="min-h-screen bg-[#0d0e12] text-white">
+        <div className="min-h-screen bg-white text-slate-900">
 
             <div className="max-w-4xl mx-auto py-10 px-6">
 
                 <h1 className="text-3xl font-bold">
                     {error && (
 
-                        <div className="mt-6 p-4 rounded-lg bg-red-500/10 border border-red-500/30 text-red-300">
+                        <div className="mt-6 p-4 rounded-lg bg-red-500/10 border border-red-500/30 text-red-600">
 
                             {error}
 
@@ -166,13 +166,13 @@ const NewBooking = () => {
                     Create New Booking
                 </h1>
 
-                <p className="text-gray-400 mt-2">
+                <p className="text-slate-500 mt-2">
                     Request laboratory equipment for your research.
                 </p>
 
                 {message && (
 
-                    <div className="mt-6 p-4 rounded-lg bg-green-500/10 border border-green-500/30 text-green-300">
+                    <div className="mt-6 p-4 rounded-lg bg-green-500/10 border border-green-500/30 text-green-700">
 
                         {message}
 
@@ -196,7 +196,7 @@ const NewBooking = () => {
                             value={form.equipmentId}
                             onChange={handleChange}
                             required
-                            className="w-full bg-[#12131a] border border-white/10 rounded-lg p-3"
+                            className="w-full bg-white border border-slate-200 rounded-lg p-3"
                         >
 
                             <option value="">
@@ -220,7 +220,7 @@ const NewBooking = () => {
 
                     {form.equipmentId && (
 
-                        <div className="mt-5 bg-[#181a22] rounded-xl p-5 border border-white/10">
+                        <div className="mt-5 bg-slate-50 rounded-xl p-5 border border-slate-200">
 
                             {equipment
                                 .filter(e => e.id == form.equipmentId)
@@ -276,7 +276,7 @@ const NewBooking = () => {
                             onChange={handleChange}
                             required
                             rows="4"
-                            className="w-full bg-[#12131a] border border-white/10 rounded-lg p-3"
+                            className="w-full bg-white border border-slate-200 rounded-lg p-3"
                         />
 
                     </div>
@@ -296,7 +296,7 @@ const NewBooking = () => {
                             disabled={!form.equipmentId}
                             max={equipment.find(e => e.id == form.equipmentId)?.quantity || 1}
                             required
-                            className="w-full bg-[#12131a] border border-white/10 rounded-lg p-3 disabled:opacity-50 disabled:cursor-not-allowed"
+                            className="w-full bg-white border border-slate-200 rounded-lg p-3 disabled:opacity-50 disabled:cursor-not-allowed"
                         />
 
                     </div>
@@ -315,7 +315,7 @@ const NewBooking = () => {
                                 value={form.startTime}
                                 onChange={handleChange}
                                 required
-                                className="w-full bg-[#12131a] border border-white/10 rounded-lg p-3"
+                                className="w-full bg-white border border-slate-200 rounded-lg p-3"
                             />
 
                         </div>
@@ -332,7 +332,7 @@ const NewBooking = () => {
                                 value={form.endTime}
                                 onChange={handleChange}
                                 required
-                                className="w-full bg-[#12131a] border border-white/10 rounded-lg p-3"
+                                className="w-full bg-white border border-slate-200 rounded-lg p-3"
                             />
 
                         </div>
@@ -343,7 +343,7 @@ const NewBooking = () => {
                         <button
                             type="submit"
                             disabled={submitting}
-                            className="px-6 py-3 rounded-lg bg-purple-600 hover:bg-purple-500 transition"
+                            className="px-6 py-3 rounded-lg bg-purple-600 hover:bg-purple-500 transition text-white"
                         >
                             {submitting ? "Submitting..." : "Submit Booking"}
                         </button>
@@ -353,7 +353,7 @@ const NewBooking = () => {
                                 type="button"
                                 onClick={handleJoinWaitlist}
                                 disabled={submitting}
-                                className="px-6 py-3 rounded-lg bg-amber-600 hover:bg-amber-500 transition shadow-lg shadow-amber-500/20"
+                                className="px-6 py-3 rounded-lg bg-amber-600 hover:bg-amber-500 transition shadow-lg shadow-amber-500/20 text-white"
                             >
                                 {submitting ? "Joining..." : "Join Waitlist Instead"}
                             </button>

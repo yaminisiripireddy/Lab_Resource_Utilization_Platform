@@ -85,7 +85,7 @@ const ResearcherDashboard = () => {
 
     if (loading) {
         return (
-            <div className="min-h-screen bg-[#0d0e12] flex items-center justify-center text-white">
+            <div className="min-h-screen bg-white flex items-center justify-center text-slate-900">
                 Loading Dashboard...
             </div>
         );
@@ -118,8 +118,8 @@ const ResearcherDashboard = () => {
         .filter(item => item.status === "AVAILABLE")
         .slice(0, 3);
   return (
-    <div className="min-h-screen bg-[#0d0e12] text-white font-sans pb-16 relative">
-      <div className="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] rounded-full bg-purple-900/10 blur-[120px] pointer-events-none"></div>
+    <div className="min-h-screen bg-white text-slate-900 font-sans pb-16 relative">
+      <div className="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] rounded-full bg-purple-100/80 blur-[120px] pointer-events-none"></div>
 
       {/* Main */}
       <main className="max-w-7xl mx-auto px-6 mt-8 relative z-10 animate-fadeIn">
@@ -129,7 +129,7 @@ const ResearcherDashboard = () => {
 
                   {greeting},
 
-                  <span className="text-purple-400">
+                  <span className="text-purple-600">
             {" "}{user?.name}
         </span>
 
@@ -137,7 +137,7 @@ const ResearcherDashboard = () => {
 
               </h1>
 
-              <p className="text-gray-400 mt-2">
+              <p className="text-slate-500 mt-2">
 
                   Welcome to your Researcher Dashboard.
                   Here's an overview of your bookings and laboratory activities.
@@ -146,8 +146,8 @@ const ResearcherDashboard = () => {
 
           </div>
           <div className="flex flex-col md:flex-row gap-6 mb-8">
-              <div className="bg-[#12131a] border border-white/[0.05] rounded-2xl p-6 flex-1 flex flex-col justify-center">
-                  <p className="text-gray-400">
+              <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6 flex-1 flex flex-col justify-center">
+                  <p className="text-slate-500">
                       Total Bookings
                   </p>
                   <h2 className="text-4xl font-bold mt-2">
@@ -156,18 +156,18 @@ const ResearcherDashboard = () => {
               </div>
               <div
                   onClick={() => navigate("/researcher/UsageSummary")}
-                  className="bg-[#12131a] border border-white/[0.05] rounded-2xl p-6 flex-1 shadow-xl hover:border-purple-500/30 hover:-translate-y-1 transition cursor-pointer flex flex-col justify-center"
+                  className="bg-white border border-slate-200 rounded-2xl p-6 flex-1 shadow-xl hover:border-purple-500/30 hover:-translate-y-1 transition cursor-pointer flex flex-col justify-center"
               >
                   <div className="flex justify-between items-center">
                       <div>
                           <h3 className="text-xl font-semibold">
                               Usage Summary
                           </h3>
-                          <p className="text-gray-400 mt-2 text-sm">
+                          <p className="text-slate-500 mt-2 text-sm">
                               View your equipment usage statistics and booking trends.
                           </p>
                       </div>
-                      <span className="text-purple-400 text-xl">
+                      <span className="text-purple-600 text-xl">
                           →
                       </span>
                   </div>
@@ -181,18 +181,18 @@ const ResearcherDashboard = () => {
                   <div
                       key={index}
                       onClick={() => navigate(card.path)}
-                      className="bg-[#12131a] border border-white/[0.05] rounded-2xl p-6 shadow-xl transition hover:-translate-y-1 hover:border-purple-500/30 cursor-pointer"
+                      className="bg-white border border-slate-200 rounded-2xl p-6 shadow-xl transition hover:-translate-y-1 hover:border-purple-500/30 cursor-pointer"
                   >
 
                       <div
                           className={`p-3 rounded-lg inline-block mb-4 ${
                               card.color === "indigo"
-                                  ? "bg-indigo-500/10 text-indigo-400"
+                                  ? "bg-indigo-500/10 text-indigo-600"
                                   : card.color === "emerald"
-                                      ? "bg-emerald-500/10 text-emerald-400"
+                                      ? "bg-emerald-500/10 text-emerald-700"
                                       : card.color === "amber"
-                                          ? "bg-amber-500/10 text-amber-400"
-                                          : "bg-purple-500/10 text-purple-400"
+                                          ? "bg-amber-500/10 text-amber-700"
+                                          : "bg-purple-500/10 text-purple-600"
                           }`}
                       >
 
@@ -234,11 +234,11 @@ const ResearcherDashboard = () => {
                           {card.count}
                       </h1>
 
-                      <p className="text-gray-400 text-sm mt-3">
+                      <p className="text-slate-500 text-sm mt-3">
                           {card.description}
                       </p>
 
-                      <div className="mt-5 text-purple-400 text-sm font-medium">
+                      <div className="mt-5 text-purple-600 text-sm font-medium">
                           View Details →
                       </div>
 
@@ -250,19 +250,19 @@ const ResearcherDashboard = () => {
 
           {bookings.length === 0 && (
 
-              <div className="mt-8 bg-[#12131a] border border-white/[0.05] rounded-2xl p-8 text-center">
+              <div className="mt-8 bg-slate-50 border border-slate-200 rounded-2xl p-8 text-center">
 
                   <h2 className="text-2xl font-semibold">
                       No Bookings Yet
                   </h2>
 
-                  <p className="text-gray-400 mt-3">
+                  <p className="text-slate-500 mt-3">
                       You haven't created any booking requests yet.
                   </p>
 
                   <button
                       onClick={() => navigate("/bookings")}
-                      className="mt-6 px-6 py-3 rounded-lg bg-purple-600 hover:bg-purple-500 transition"
+                      className="mt-6 px-6 py-3 rounded-lg bg-purple-600 hover:bg-purple-500 transition text-white"
                   >
                       Create First Booking
                   </button>
@@ -281,7 +281,7 @@ const ResearcherDashboard = () => {
 
               <div
                   onClick={() => navigate("/researcher/equipment")}
-                  className="md:col-span-1 h-full bg-[#12131a] border border-white/[0.05] rounded-2xl p-6 shadow-xl hover:border-purple-500/30 hover:-translate-y-1 transition cursor-pointer flex flex-col justify-between"
+                  className="md:col-span-1 h-full bg-white border border-slate-200 rounded-2xl p-6 shadow-xl hover:border-purple-500/30 hover:-translate-y-1 transition cursor-pointer flex flex-col justify-between"
               >
 
                   <div className="flex justify-between items-start">
@@ -292,13 +292,13 @@ const ResearcherDashboard = () => {
                               Equipment Availability
                           </h3>
 
-                          <p className="text-gray-400 mt-2 text-sm">
+                          <p className="text-slate-500 mt-2 text-sm">
                               Live laboratory inventory status.
                           </p>
 
                       </div>
 
-                      <span className="text-purple-400 text-xl">
+                      <span className="text-purple-600 text-xl">
                 →
             </span>
 
@@ -307,19 +307,19 @@ const ResearcherDashboard = () => {
                   <div className="flex-1 flex flex-col justify-center mt-4">
                       <div className="grid grid-cols-2 gap-y-6 gap-x-4">
                           <div>
-                              <p className="text-gray-500 text-sm lg:text-base">Total</p>
+                              <p className="text-slate-500 text-sm lg:text-base">Total</p>
                               <h2 className="text-3xl lg:text-4xl font-bold mt-2">{totalEquipment}</h2>
                           </div>
                           <div>
-                              <p className="text-green-400 text-sm lg:text-base">Available</p>
+                              <p className="text-green-700 text-sm lg:text-base">Available</p>
                               <h2 className="text-3xl lg:text-4xl font-bold mt-2">{availableEquipment}</h2>
                           </div>
                           <div>
-                              <p className="text-blue-400 text-sm lg:text-base">Booked</p>
+                              <p className="text-blue-600 text-sm lg:text-base">Booked</p>
                               <h2 className="text-3xl lg:text-4xl font-bold mt-2">{bookedEquipment}</h2>
                           </div>
                           <div>
-                              <p className="text-yellow-400 text-sm lg:text-base">Maintenance</p>
+                              <p className="text-yellow-700 text-sm lg:text-base">Maintenance</p>
                               <h2 className="text-3xl lg:text-4xl font-bold mt-2">{maintenanceEquipment}</h2>
                           </div>
                       </div>
@@ -346,7 +346,7 @@ const ResearcherDashboard = () => {
 
               {recommendedEquipment.length === 0 ? (
 
-                  <div className="bg-[#12131a] border border-white/[0.05] rounded-2xl p-8 text-center">
+                  <div className="bg-slate-50 border border-slate-200 rounded-2xl p-8 text-center">
 
                       <h3 className="text-xl font-semibold">
 
@@ -354,7 +354,7 @@ const ResearcherDashboard = () => {
 
                       </h3>
 
-                      <p className="text-gray-400 mt-3">
+                      <p className="text-slate-500 mt-3">
 
                           There are currently no available laboratory resources.
 
@@ -371,7 +371,7 @@ const ResearcherDashboard = () => {
                           <div
                               key={item.id}
                               onClick={() => navigate(`/equipment/${item.id}`)}
-                              className="bg-[#12131a] border border-white/[0.05] rounded-2xl p-6 hover:border-purple-500/30 hover:-translate-y-1 transition cursor-pointer"
+                              className="bg-slate-50 border border-slate-200 rounded-2xl p-6 hover:border-purple-500/30 hover:-translate-y-1 transition cursor-pointer"
                           >
 
                               <h3 className="font-semibold text-lg">
@@ -380,7 +380,7 @@ const ResearcherDashboard = () => {
 
                               </h3>
 
-                              <p className="text-gray-400 text-sm mt-3">
+                              <p className="text-slate-500 text-sm mt-3">
 
                                   {item.category}
 
@@ -394,7 +394,7 @@ const ResearcherDashboard = () => {
 
                         </span>
 
-                                  <span className="text-green-400">
+                                  <span className="text-green-700">
 
                             {item.status.replace(/_/g, " ")}
 
@@ -407,7 +407,7 @@ const ResearcherDashboard = () => {
                                       e.stopPropagation();
                                       navigate("/bookings");
                                   }}
-                                  className="mt-5 w-full bg-purple-600 hover:bg-purple-500 rounded-lg py-2 transition"
+                                  className="mt-5 w-full bg-purple-600 hover:bg-purple-500 rounded-lg py-2 transition text-white"
                               >
 
                                   Book Now

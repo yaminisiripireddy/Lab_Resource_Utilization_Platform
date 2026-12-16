@@ -66,7 +66,7 @@ const CompletedBookings = () => {
 
         return (
 
-            <div className="min-h-screen bg-[#0d0e12] flex justify-center items-center text-white">
+            <div className="min-h-screen bg-white flex justify-center items-center text-slate-900">
 
                 Loading Booking History...
 
@@ -77,7 +77,7 @@ const CompletedBookings = () => {
     }
 
     return (
-        <div className="min-h-screen bg-[#0d0e12] text-white px-8 py-8">
+        <div className="min-h-screen bg-white text-slate-900 px-8 py-8">
 
             <div className="max-w-7xl mx-auto">
 
@@ -87,7 +87,7 @@ const CompletedBookings = () => {
                     Booking History
                 </h1>
 
-                <p className="text-gray-400 mt-2">
+                <p className="text-slate-500 mt-2">
                     View all your completed laboratory bookings.
                 </p>
 
@@ -95,15 +95,15 @@ const CompletedBookings = () => {
 
                 <div className="grid md:grid-cols-1 gap-6 mt-8">
 
-                    <div className="bg-[#12131a] rounded-xl p-5">
+                    <div className="bg-slate-50 rounded-xl p-5">
 
-                        <p className="text-gray-400 text-sm">
+                        <p className="text-slate-500 text-sm">
 
                             Booking History
 
                         </p>
 
-                        <h2 className="text-3xl font-bold mt-2 text-purple-400">
+                        <h2 className="text-3xl font-bold mt-2 text-purple-600">
 
                             {bookings.length}
 
@@ -122,17 +122,17 @@ const CompletedBookings = () => {
                         placeholder="Search by Booking ID or Equipment..."
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
-                        className="w-full bg-[#12131a] border border-white/10 rounded-lg px-4 py-3 outline-none"
+                        className="w-full bg-white border border-slate-200 rounded-lg px-4 py-3 outline-none"
                     />
 
                 </div>
 
                 {/* Booking History Table */}
 
-                <div className="mt-8 overflow-x-auto rounded-xl border border-white/10">
+                <div className="mt-8 overflow-x-auto rounded-xl border border-slate-200">
                     <table className="min-w-full">
 
-                        <thead className="bg-[#161821]">
+                        <thead className="bg-slate-50">
 
                         <tr>
 
@@ -150,16 +150,16 @@ const CompletedBookings = () => {
                         <tbody>
                             {filteredBookings.length === 0 ? (
                                 <tr>
-                                    <td colSpan="7" className="p-8 text-center bg-[#12131a]">
-                                        <h2 className="text-2xl font-semibold text-white">No Booking History</h2>
-                                        <p className="text-gray-400 mt-3">You don't have any completed or closed bookings matching your search.</p>
+                                    <td colSpan="7" className="p-8 text-center bg-slate-50">
+                                        <h2 className="text-2xl font-semibold text-slate-900">No Booking History</h2>
+                                        <p className="text-slate-500 mt-3">You don't have any completed or closed bookings matching your search.</p>
                                     </td>
                                 </tr>
                             ) : (
                                 filteredBookings.map((booking) => (
                                     <tr
                                         key={booking.id}
-                                        className="border-t border-white/10 hover:bg-white/5"
+                                        className="border-t border-slate-200 hover:bg-slate-100"
                                     >
                                         <td className="p-4">{booking.id}</td>
                                         <td className="p-4">{booking.equipmentName}</td>
@@ -170,12 +170,12 @@ const CompletedBookings = () => {
                                             <span
                                                 className={`px-3 py-1 rounded-full text-sm font-medium
                                                     ${booking.status==="COMPLETED"
-                                                        ?"bg-green-500/20 text-green-400"
+                                                        ?"bg-green-500/20 text-green-700"
                                                         :booking.status==="CANCELLED"
-                                                            ?"bg-red-500/20 text-red-400"
+                                                            ?"bg-red-500/20 text-red-600"
                                                             :booking.status==="REJECTED"
-                                                                ?"bg-gray-500/20 text-gray-300"
-                                                                :"bg-yellow-500/20 text-yellow-400"
+                                                                ?"bg-gray-500/20 text-slate-600"
+                                                                :"bg-yellow-500/20 text-yellow-700"
                                                     }`}
                                             >
                                                 {booking.status}
@@ -184,7 +184,7 @@ const CompletedBookings = () => {
                                         <td className="p-4">
                                             <button 
                                                 onClick={() => setSelectedBooking(booking)}
-                                                className="text-purple-400 hover:text-purple-300 transition font-medium"
+                                                className="text-purple-600 hover:text-purple-600 transition font-medium"
                                             >
                                                 View Details
                                             </button>
@@ -200,13 +200,13 @@ const CompletedBookings = () => {
 
             {/* View Details Modal */}
             {selectedBooking && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-                    <div className="bg-[#12131a] border border-white/[0.08] rounded-2xl p-6 w-full max-w-md shadow-2xl">
+                <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 backdrop-blur-sm p-4">
+                    <div className="bg-white border border-slate-200 rounded-2xl p-6 w-full max-w-md shadow-2xl">
                         <div className="flex justify-between items-start mb-6">
                             <h2 className="text-xl font-bold">Booking Details</h2>
                             <button 
                                 onClick={() => setSelectedBooking(null)}
-                                className="text-gray-400 hover:text-white"
+                                className="text-slate-500 hover:text-slate-900"
                             >
                                 ✕
                             </button>
@@ -214,34 +214,34 @@ const CompletedBookings = () => {
                         
                         <div className="space-y-4">
                             <div>
-                                <p className="text-xs text-gray-400 uppercase tracking-wide mb-1">Booking ID</p>
+                                <p className="text-xs text-slate-500 uppercase tracking-wide mb-1">Booking ID</p>
                                 <p className="font-medium">{selectedBooking.id}</p>
                             </div>
                             <div>
-                                <p className="text-xs text-gray-400 uppercase tracking-wide mb-1">Equipment</p>
-                                <p className="font-medium text-purple-400">{selectedBooking.equipmentName}</p>
+                                <p className="text-xs text-slate-500 uppercase tracking-wide mb-1">Equipment</p>
+                                <p className="font-medium text-purple-600">{selectedBooking.equipmentName}</p>
                             </div>
                             <div>
-                                <p className="text-xs text-gray-400 uppercase tracking-wide mb-1">Purpose</p>
+                                <p className="text-xs text-slate-500 uppercase tracking-wide mb-1">Purpose</p>
                                 <p className="font-medium">{selectedBooking.purpose || 'No purpose specified'}</p>
                             </div>
                             <div className="grid grid-cols-2 gap-4">
                                 <div>
-                                    <p className="text-xs text-gray-400 uppercase tracking-wide mb-1">Start</p>
+                                    <p className="text-xs text-slate-500 uppercase tracking-wide mb-1">Start</p>
                                     <p className="font-medium">{new Date(selectedBooking.startTime).toLocaleString()}</p>
                                 </div>
                                 <div>
-                                    <p className="text-xs text-gray-400 uppercase tracking-wide mb-1">End</p>
+                                    <p className="text-xs text-slate-500 uppercase tracking-wide mb-1">End</p>
                                     <p className="font-medium">{new Date(selectedBooking.endTime).toLocaleString()}</p>
                                 </div>
                             </div>
                             <div>
-                                <p className="text-xs text-gray-400 uppercase tracking-wide mb-1">Status</p>
+                                <p className="text-xs text-slate-500 uppercase tracking-wide mb-1">Status</p>
                                 <span className={`inline-block px-2.5 py-1 rounded-full text-xs font-semibold ${
-                                    selectedBooking.status === 'COMPLETED' ? 'bg-green-500/20 text-green-400 border border-green-500/20' : 
-                                    selectedBooking.status === 'CANCELLED' ? 'bg-red-500/20 text-red-400 border border-red-500/20' :
-                                    selectedBooking.status === 'REJECTED' ? 'bg-gray-500/20 text-gray-300 border border-gray-500/20' :
-                                    'bg-yellow-500/20 text-yellow-400 border border-yellow-500/20'
+                                    selectedBooking.status === 'COMPLETED' ? 'bg-green-500/20 text-green-700 border border-green-500/20' : 
+                                    selectedBooking.status === 'CANCELLED' ? 'bg-red-500/20 text-red-600 border border-red-500/20' :
+                                    selectedBooking.status === 'REJECTED' ? 'bg-gray-500/20 text-slate-600 border border-slate-300' :
+                                    'bg-yellow-500/20 text-yellow-700 border border-yellow-500/20'
                                 }`}>
                                     {selectedBooking.status.replace(/_/g, ' ')}
                                 </span>
@@ -251,7 +251,7 @@ const CompletedBookings = () => {
                         <div className="mt-8 flex justify-end gap-3">
                             <button 
                                 onClick={() => setSelectedBooking(null)}
-                                className="px-4 py-2 bg-white/10 hover:bg-white/20 rounded-lg text-sm font-medium transition"
+                                className="px-4 py-2 bg-slate-100 hover:bg-slate-200 rounded-lg text-sm font-medium transition"
                             >
                                 Close
                             </button>

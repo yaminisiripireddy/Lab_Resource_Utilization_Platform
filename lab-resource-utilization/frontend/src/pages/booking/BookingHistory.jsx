@@ -4,12 +4,12 @@ import api from '../../services/api';
 import { AuthContext } from '../../context/AuthContext';
 
 const STATUS_STYLES = {
-  PENDING_APPROVAL: 'bg-amber-500/10 text-amber-400 border-amber-500/20',
-  CONFIRMED:        'bg-emerald-500/10 text-emerald-400 border-emerald-500/20',
-  IN_USE:           'bg-blue-500/10 text-blue-400 border-blue-500/20',
-  COMPLETED:        'bg-purple-500/10 text-purple-400 border-purple-500/20',
-  CANCELLED:        'bg-red-500/10 text-red-400 border-red-500/20',
-  REJECTED:         'bg-red-500/10 text-red-400 border-red-500/20',
+  PENDING_APPROVAL: 'bg-amber-500/10 text-amber-700 border-amber-500/20',
+  CONFIRMED:        'bg-emerald-500/10 text-emerald-700 border-emerald-500/20',
+  IN_USE:           'bg-blue-500/10 text-blue-600 border-blue-500/20',
+  COMPLETED:        'bg-purple-500/10 text-purple-600 border-purple-500/20',
+  CANCELLED:        'bg-red-500/10 text-red-600 border-red-500/20',
+  REJECTED:         'bg-red-500/10 text-red-600 border-red-500/20',
 };
 
 const ALL_STATUSES = ['PENDING_APPROVAL','CONFIRMED','IN_USE','COMPLETED','CANCELLED','REJECTED'];
@@ -128,18 +128,18 @@ const BookingHistory = () => {
 
   /* ── render ──────────────────────────────────────────────────── */
   return (
-    <div className="min-h-screen bg-[#0d0e12] text-white p-6 md:p-12 font-sans">
+    <div className="min-h-screen bg-white text-slate-900 p-6 md:p-8 font-sans">
       <div className="max-w-7xl mx-auto">
 
         {/* Header */}
         <div className="flex items-center justify-between mb-8 gap-4">
           <div>
             <h1 className="text-3xl font-bold tracking-tight">Booking History</h1>
-            <p className="text-gray-400 mt-1">Complete audit trail of all reservation activity.</p>
+            <p className="text-slate-500 mt-1">Complete audit trail of all reservation activity.</p>
           </div>
           <button
             onClick={() => navigate('/bookings')}
-            className="flex items-center gap-2 px-4 py-2 rounded-lg bg-white/[0.05] border border-white/[0.1] hover:bg-white/[0.1] transition font-medium text-sm shrink-0"
+            className="flex items-center gap-2 px-4 py-2 rounded-lg bg-slate-100 border border-slate-200 hover:bg-slate-100 transition font-medium text-sm shrink-0"
           >
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 19l-7-7 7-7" />
@@ -158,40 +158,40 @@ const BookingHistory = () => {
                   prev === s.label.replace(/ /g, '_') ? '' : s.label.replace(/ /g, '_')
                 )}
                 className={`px-3 py-1.5 text-xs font-semibold rounded-full border transition
-                  ${statusFilter === s.label.replace(/ /g, '_') ? 'ring-2 ring-white/20' : ''}
+                  ${statusFilter === s.label.replace(/ /g, '_') ? 'ring-2 ring-slate-300' : ''}
                   ${s.style}`}
               >
                 {s.label} · {s.count}
               </button>
             ))}
-            <span className="ml-auto text-xs text-gray-500 self-center">
+            <span className="ml-auto text-xs text-slate-500 self-center">
               {filtered.length} of {bookings.length} records
             </span>
           </div>
         )}
 
         {/* Filters */}
-        <div className="bg-[#12131a] border border-white/[0.05] rounded-xl p-4 mb-6">
+        <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 mb-6">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             {/* Search */}
             <div className="lg:col-span-2">
-              <label className="block text-xs text-gray-500 mb-1">Search</label>
+              <label className="block text-xs text-slate-500 mb-1">Search</label>
               <input
                 type="text"
                 placeholder="Equipment, user, purpose…"
                 value={searchTerm}
                 onChange={e => setSearchTerm(e.target.value)}
-                className="w-full bg-[#181922] border border-white/[0.08] rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-purple-500 focus:outline-none"
+                className="w-full bg-white border border-slate-200 rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-purple-500 focus:outline-none"
               />
             </div>
 
             {/* Status */}
             <div>
-              <label className="block text-xs text-gray-500 mb-1">Status</label>
+              <label className="block text-xs text-slate-500 mb-1">Status</label>
               <select
                 value={statusFilter}
                 onChange={e => setStatusFilter(e.target.value)}
-                className="w-full bg-[#181922] border border-white/[0.08] rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-purple-500 focus:outline-none"
+                className="w-full bg-white border border-slate-200 rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-purple-500 focus:outline-none"
               >
                 <option value="">All</option>
                 {ALL_STATUSES.map(s => (
@@ -202,11 +202,11 @@ const BookingHistory = () => {
 
             {/* Sort */}
             <div>
-              <label className="block text-xs text-gray-500 mb-1">Sort</label>
+              <label className="block text-xs text-slate-500 mb-1">Sort</label>
               <select
                 value={sortOrder}
                 onChange={e => setSortOrder(e.target.value)}
-                className="w-full bg-[#181922] border border-white/[0.08] rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-purple-500 focus:outline-none"
+                className="w-full bg-white border border-slate-200 rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-purple-500 focus:outline-none"
               >
                 <option value="desc">Newest First</option>
                 <option value="asc">Oldest First</option>
@@ -215,21 +215,21 @@ const BookingHistory = () => {
 
             {/* Date range */}
             <div>
-              <label className="block text-xs text-gray-500 mb-1">From Date</label>
+              <label className="block text-xs text-slate-500 mb-1">From Date</label>
               <input
                 type="date"
                 value={fromDate}
                 onChange={e => setFromDate(e.target.value)}
-                className="w-full bg-[#181922] border border-white/[0.08] rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-purple-500 focus:outline-none"
+                className="w-full bg-white border border-slate-200 rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-purple-500 focus:outline-none"
               />
             </div>
             <div>
-              <label className="block text-xs text-gray-500 mb-1">To Date</label>
+              <label className="block text-xs text-slate-500 mb-1">To Date</label>
               <input
                 type="date"
                 value={toDate}
                 onChange={e => setToDate(e.target.value)}
-                className="w-full bg-[#181922] border border-white/[0.08] rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-purple-500 focus:outline-none"
+                className="w-full bg-white border border-slate-200 rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-purple-500 focus:outline-none"
               />
             </div>
 
@@ -238,7 +238,7 @@ const BookingHistory = () => {
               <div className="flex items-end">
                 <button
                   onClick={clearFilters}
-                  className="px-4 py-2 rounded-lg bg-white/[0.05] border border-white/[0.08] hover:bg-white/[0.1] text-sm transition w-full"
+                  className="px-4 py-2 rounded-lg bg-slate-100 border border-slate-200 hover:bg-slate-100 text-sm transition w-full"
                 >
                   Clear Filters
                 </button>
@@ -248,64 +248,64 @@ const BookingHistory = () => {
         </div>
 
         {/* History table */}
-        <div className="bg-[#12131a] border border-white/[0.05] rounded-xl overflow-hidden shadow-xl">
+        <div className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xl">
           {loading ? (
-            <div className="p-12 text-center text-gray-400">Loading history…</div>
+            <div className="p-12 text-center text-slate-500">Loading history…</div>
           ) : error ? (
-            <div className="p-12 text-center text-red-400">{error}</div>
+            <div className="p-12 text-center text-red-600">{error}</div>
           ) : filtered.length === 0 ? (
-            <div className="p-12 text-center text-gray-500">No records match your filters.</div>
+            <div className="p-12 text-center text-slate-500">No records match your filters.</div>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse whitespace-nowrap">
                 <thead>
-                  <tr className="bg-[#161720] border-b border-white/[0.05]">
-                    <th className="px-6 py-4 text-xs font-semibold text-gray-400 uppercase">#</th>
-                    <th className="px-6 py-4 text-xs font-semibold text-gray-400 uppercase">Equipment</th>
+                  <tr className="bg-slate-50 border-b border-slate-200">
+                    <th className="px-6 py-4 text-xs font-semibold text-slate-500 uppercase">#</th>
+                    <th className="px-6 py-4 text-xs font-semibold text-slate-500 uppercase">Equipment</th>
                     {isManagerOrAdmin && (
-                      <th className="px-6 py-4 text-xs font-semibold text-gray-400 uppercase">Reserved By</th>
+                      <th className="px-6 py-4 text-xs font-semibold text-slate-500 uppercase">Reserved By</th>
                     )}
-                    <th className="px-6 py-4 text-xs font-semibold text-gray-400 uppercase">Start</th>
-                    <th className="px-6 py-4 text-xs font-semibold text-gray-400 uppercase">End</th>
-                    <th className="px-6 py-4 text-xs font-semibold text-gray-400 uppercase">Duration</th>
-                    <th className="px-6 py-4 text-xs font-semibold text-gray-400 uppercase">Status</th>
-                    <th className="px-6 py-4 text-xs font-semibold text-gray-400 uppercase">Recurring</th>
-                    <th className="px-6 py-4 text-xs font-semibold text-gray-400 uppercase text-right">Details</th>
+                    <th className="px-6 py-4 text-xs font-semibold text-slate-500 uppercase">Start</th>
+                    <th className="px-6 py-4 text-xs font-semibold text-slate-500 uppercase">End</th>
+                    <th className="px-6 py-4 text-xs font-semibold text-slate-500 uppercase">Duration</th>
+                    <th className="px-6 py-4 text-xs font-semibold text-slate-500 uppercase">Status</th>
+                    <th className="px-6 py-4 text-xs font-semibold text-slate-500 uppercase">Recurring</th>
+                    <th className="px-6 py-4 text-xs font-semibold text-slate-500 uppercase text-right">Details</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-white/[0.03]">
+                <tbody className="divide-y divide-slate-200">
                   {filtered.map((b, idx) => (
                     <React.Fragment key={b.id}>
-                      <tr className="hover:bg-white/[0.02] transition">
-                        <td className="px-6 py-4 text-xs text-gray-600">{b.id}</td>
-                        <td className="px-6 py-4 font-medium text-white">{b.equipmentName}</td>
+                      <tr className="hover:bg-slate-50 transition">
+                        <td className="px-6 py-4 text-xs text-slate-400">{b.id}</td>
+                        <td className="px-6 py-4 font-medium text-slate-900">{b.equipmentName}</td>
                         {isManagerOrAdmin && (
-                          <td className="px-6 py-4 text-sm text-gray-400">
+                          <td className="px-6 py-4 text-sm text-slate-500">
                             <div>{b.userName}</div>
-                            <div className="text-xs text-gray-600">{b.userEmail}</div>
+                            <div className="text-xs text-slate-400">{b.userEmail}</div>
                           </td>
                         )}
-                        <td className="px-6 py-4 text-sm text-gray-400">{fmt(b.startTime)}</td>
-                        <td className="px-6 py-4 text-sm text-gray-400">{fmt(b.endTime)}</td>
-                        <td className="px-6 py-4 text-sm text-gray-500">{duration(b.startTime, b.endTime)}</td>
+                        <td className="px-6 py-4 text-sm text-slate-500">{fmt(b.startTime)}</td>
+                        <td className="px-6 py-4 text-sm text-slate-500">{fmt(b.endTime)}</td>
+                        <td className="px-6 py-4 text-sm text-slate-500">{duration(b.startTime, b.endTime)}</td>
                         <td className="px-6 py-4">
                           <span className={`px-2.5 py-1 text-xs font-medium rounded-full border whitespace-nowrap inline-block ${STATUS_STYLES[b.status] || STATUS_STYLES.CANCELLED}`}>
                             {b.status.replace(/_/g, ' ')}
                           </span>
                         </td>
-                        <td className="px-6 py-4 text-sm text-gray-500">
+                        <td className="px-6 py-4 text-sm text-slate-500">
                           {b.isRecurring ? (
-                            <span className="px-2 py-0.5 text-xs rounded bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+                            <span className="px-2 py-0.5 text-xs rounded bg-indigo-500/10 text-indigo-600 border border-indigo-500/20">
                               {b.recurrencePattern || 'Recurring'}
                             </span>
                           ) : (
-                            <span className="text-gray-700">—</span>
+                            <span className="text-slate-500">—</span>
                           )}
                         </td>
                         <td className="px-6 py-4 text-right">
                           <button
                             onClick={() => setExpandedId(prev => prev === b.id ? null : b.id)}
-                            className="text-xs px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/[0.08] hover:bg-white/[0.08] transition text-gray-300"
+                            className="text-xs px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-200 hover:bg-slate-100 transition text-slate-600"
                           >
                             {expandedId === b.id ? 'Hide' : 'View'}
                           </button>
@@ -314,50 +314,50 @@ const BookingHistory = () => {
 
                       {/* Expanded audit detail row */}
                       {expandedId === b.id && (
-                        <tr className="bg-[#0d0e12]/60">
+                        <tr className="bg-white/80">
                           <td colSpan={isManagerOrAdmin ? 9 : 8} className="px-8 py-5">
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
                               <div>
-                                <p className="text-xs text-gray-500 uppercase tracking-wider mb-2">Booking Details</p>
+                                <p className="text-xs text-slate-500 uppercase tracking-wider mb-2">Booking Details</p>
                                 <dl className="space-y-1.5">
                                   <div className="flex gap-2">
-                                    <dt className="text-gray-500 w-24 shrink-0">ID</dt>
-                                    <dd className="text-gray-300">#{b.id}</dd>
+                                    <dt className="text-slate-500 w-24 shrink-0">ID</dt>
+                                    <dd className="text-slate-600">#{b.id}</dd>
                                   </div>
                                   <div className="flex gap-2">
-                                    <dt className="text-gray-500 w-24 shrink-0">Equipment</dt>
-                                    <dd className="text-gray-300">{b.equipmentName}</dd>
+                                    <dt className="text-slate-500 w-24 shrink-0">Equipment</dt>
+                                    <dd className="text-slate-600">{b.equipmentName}</dd>
                                   </div>
                                   <div className="flex gap-2">
-                                    <dt className="text-gray-500 w-24 shrink-0">Purpose</dt>
-                                    <dd className="text-gray-300">{b.purpose || '—'}</dd>
+                                    <dt className="text-slate-500 w-24 shrink-0">Purpose</dt>
+                                    <dd className="text-slate-600">{b.purpose || '—'}</dd>
                                   </div>
                                 </dl>
                               </div>
 
                               <div>
-                                <p className="text-xs text-gray-500 uppercase tracking-wider mb-2">Time Slot</p>
+                                <p className="text-xs text-slate-500 uppercase tracking-wider mb-2">Time Slot</p>
                                 <dl className="space-y-1.5">
                                   <div className="flex gap-2">
-                                    <dt className="text-gray-500 w-24 shrink-0">Start</dt>
-                                    <dd className="text-gray-300">{fmt(b.startTime)}</dd>
+                                    <dt className="text-slate-500 w-24 shrink-0">Start</dt>
+                                    <dd className="text-slate-600">{fmt(b.startTime)}</dd>
                                   </div>
                                   <div className="flex gap-2">
-                                    <dt className="text-gray-500 w-24 shrink-0">End</dt>
-                                    <dd className="text-gray-300">{fmt(b.endTime)}</dd>
+                                    <dt className="text-slate-500 w-24 shrink-0">End</dt>
+                                    <dd className="text-slate-600">{fmt(b.endTime)}</dd>
                                   </div>
                                   <div className="flex gap-2">
-                                    <dt className="text-gray-500 w-24 shrink-0">Duration</dt>
-                                    <dd className="text-gray-300">{duration(b.startTime, b.endTime)}</dd>
+                                    <dt className="text-slate-500 w-24 shrink-0">Duration</dt>
+                                    <dd className="text-slate-600">{duration(b.startTime, b.endTime)}</dd>
                                   </div>
                                 </dl>
                               </div>
 
                               <div>
-                                <p className="text-xs text-gray-500 uppercase tracking-wider mb-2">Audit</p>
+                                <p className="text-xs text-slate-500 uppercase tracking-wider mb-2">Audit</p>
                                 <dl className="space-y-1.5">
                                   <div className="flex gap-2">
-                                    <dt className="text-gray-500 w-24 shrink-0">Status</dt>
+                                    <dt className="text-slate-500 w-24 shrink-0">Status</dt>
                                     <dd>
                                       <span className={`px-2 py-0.5 text-xs rounded-full border whitespace-nowrap inline-block ${STATUS_STYLES[b.status] || STATUS_STYLES.CANCELLED}`}>
                                         {b.status.replace(/_/g, ' ')}
@@ -366,26 +366,26 @@ const BookingHistory = () => {
                                   </div>
                                   {b.approvedBy && (
                                     <div className="flex gap-2">
-                                      <dt className="text-gray-500 w-24 shrink-0">Approved By</dt>
-                                      <dd className="text-gray-300">{b.approvedBy}</dd>
+                                      <dt className="text-slate-500 w-24 shrink-0">Approved By</dt>
+                                      <dd className="text-slate-600">{b.approvedBy}</dd>
                                     </div>
                                   )}
                                   {b.rejectionReason && (
                                     <div className="flex gap-2">
-                                      <dt className="text-gray-500 w-24 shrink-0">Reason</dt>
-                                      <dd className="text-red-400">{b.rejectionReason}</dd>
+                                      <dt className="text-slate-500 w-24 shrink-0">Reason</dt>
+                                      <dd className="text-red-600">{b.rejectionReason}</dd>
                                     </div>
                                   )}
                                   {b.isRecurring && (
                                     <div className="flex gap-2">
-                                      <dt className="text-gray-500 w-24 shrink-0">Recurrence</dt>
-                                      <dd className="text-indigo-400">{b.recurrencePattern}</dd>
+                                      <dt className="text-slate-500 w-24 shrink-0">Recurrence</dt>
+                                      <dd className="text-indigo-600">{b.recurrencePattern}</dd>
                                     </div>
                                   )}
                                   {b.createdAt && (
                                     <div className="flex gap-2">
-                                      <dt className="text-gray-500 w-24 shrink-0">Created</dt>
-                                      <dd className="text-gray-300">{fmt(b.createdAt)}</dd>
+                                      <dt className="text-slate-500 w-24 shrink-0">Created</dt>
+                                      <dd className="text-slate-600">{fmt(b.createdAt)}</dd>
                                     </div>
                                   )}
                                 </dl>
@@ -404,7 +404,7 @@ const BookingHistory = () => {
 
         {/* Footer count */}
         {!loading && !error && filtered.length > 0 && (
-          <p className="text-xs text-gray-600 mt-4 text-right">
+          <p className="text-xs text-slate-400 mt-4 text-right">
             Showing {filtered.length} record{filtered.length !== 1 ? 's' : ''}
           </p>
         )}

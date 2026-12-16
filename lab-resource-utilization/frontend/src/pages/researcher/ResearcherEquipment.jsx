@@ -65,7 +65,7 @@ const ResearcherEquipment = () => {
 
         return (
 
-            <div className="min-h-screen bg-[#0d0e12] flex justify-center items-center text-white">
+            <div className="min-h-screen bg-white flex justify-center items-center text-slate-900">
 
                 Loading Equipment...
 
@@ -77,7 +77,7 @@ const ResearcherEquipment = () => {
 
     return (
 
-        <div className="min-h-screen bg-[#0d0e12] text-white px-8 py-8">
+        <div className="min-h-screen bg-white text-slate-900 px-8 py-8">
 
             <div className="max-w-7xl mx-auto">
 
@@ -89,7 +89,7 @@ const ResearcherEquipment = () => {
 
                 </h1>
 
-                <p className="text-gray-400 mt-2">
+                <p className="text-slate-500 mt-2">
 
                     Browse laboratory equipment currently available in the system.
 
@@ -99,9 +99,9 @@ const ResearcherEquipment = () => {
 
                 <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-6 mt-8">
 
-                    <div className="bg-[#12131a] rounded-xl p-6">
+                    <div className="bg-slate-50 rounded-xl p-6">
 
-                        <p className="text-gray-400">
+                        <p className="text-slate-500">
 
                             Total Equipment
 
@@ -115,15 +115,15 @@ const ResearcherEquipment = () => {
 
                     </div>
 
-                    <div className="bg-[#12131a] rounded-xl p-6">
+                    <div className="bg-slate-50 rounded-xl p-6">
 
-                        <p className="text-gray-400">
+                        <p className="text-slate-500">
 
                             Available
 
                         </p>
 
-                        <h2 className="text-4xl font-bold mt-3 text-green-400">
+                        <h2 className="text-4xl font-bold mt-3 text-green-700">
 
                             {available}
 
@@ -131,15 +131,15 @@ const ResearcherEquipment = () => {
 
                     </div>
 
-                    <div className="bg-[#12131a] rounded-xl p-6">
+                    <div className="bg-slate-50 rounded-xl p-6">
 
-                        <p className="text-gray-400">
+                        <p className="text-slate-500">
 
                             Booked
 
                         </p>
 
-                        <h2 className="text-4xl font-bold mt-3 text-blue-400">
+                        <h2 className="text-4xl font-bold mt-3 text-blue-600">
 
                             {booked}
 
@@ -147,15 +147,15 @@ const ResearcherEquipment = () => {
 
                     </div>
 
-                    <div className="bg-[#12131a] rounded-xl p-6">
+                    <div className="bg-slate-50 rounded-xl p-6">
 
-                        <p className="text-gray-400">
+                        <p className="text-slate-500">
 
                             Under Maintenance
 
                         </p>
 
-                        <h2 className="text-4xl font-bold mt-3 text-yellow-400">
+                        <h2 className="text-4xl font-bold mt-3 text-yellow-700">
 
                             {maintenance}
 
@@ -179,7 +179,7 @@ const ResearcherEquipment = () => {
 
                         onChange={(e) => setSearch(e.target.value)}
 
-                        className="flex-1 bg-[#12131a] border border-white/10 rounded-lg px-4 py-3 outline-none"
+                        className="flex-1 bg-white border border-slate-200 rounded-lg px-4 py-3 outline-none"
 
                     />
 
@@ -189,7 +189,7 @@ const ResearcherEquipment = () => {
 
                         onChange={(e) => setStatusFilter(e.target.value)}
 
-                        className="bg-[#12131a] border border-white/10 rounded-lg px-4 py-3"
+                        className="bg-white border border-slate-200 rounded-lg px-4 py-3"
 
                     >
 
@@ -208,7 +208,7 @@ const ResearcherEquipment = () => {
 
                 {filteredEquipment.length === 0 ? (
 
-                    <div className="mt-10 bg-[#12131a] rounded-xl p-10 text-center">
+                    <div className="mt-10 bg-slate-50 rounded-xl p-10 text-center">
 
                         <h2 className="text-2xl font-semibold">
 
@@ -216,7 +216,7 @@ const ResearcherEquipment = () => {
 
                         </h2>
 
-                        <p className="text-gray-400 mt-3">
+                        <p className="text-slate-500 mt-3">
 
                             No equipment matches your search or filter.
 
@@ -226,11 +226,11 @@ const ResearcherEquipment = () => {
 
                 ) : (
 
-                    <div className="mt-10 overflow-x-auto rounded-xl border border-white/10">
+                    <div className="mt-10 overflow-x-auto rounded-xl border border-slate-200">
 
                         <table className="min-w-full">
 
-                            <thead className="bg-[#161821]">
+                            <thead className="bg-slate-50">
 
                             <tr>
 
@@ -255,7 +255,7 @@ const ResearcherEquipment = () => {
 
                                     onClick={() => navigate(`/equipment/${item.id}`)}
 
-                                    className="border-t border-white/10 hover:bg-white/5 cursor-pointer"
+                                    className="border-t border-slate-200 hover:bg-slate-100 cursor-pointer"
 
                                 >
 
@@ -298,21 +298,21 @@ const ResearcherEquipment = () => {
                                     ${
                                         item.status === "AVAILABLE"
 
-                                            ? "bg-green-500/20 text-green-400"
+                                            ? "bg-green-500/20 text-green-700"
 
                                             : item.status === "BOOKED"
 
-                                                ? "bg-blue-500/20 text-blue-400"
+                                                ? "bg-blue-500/20 text-blue-600"
 
                                                 : item.status === "UNDER_MAINTENANCE"
 
-                                                    ? "bg-yellow-500/20 text-yellow-400"
+                                                    ? "bg-yellow-500/20 text-yellow-700"
 
                                                     : item.status === "OUT_OF_SERVICE"
 
-                                                        ? "bg-red-500/20 text-red-400"
+                                                        ? "bg-red-500/20 text-red-600"
 
-                                                        : "bg-gray-500/20 text-gray-300"
+                                                        : "bg-gray-500/20 text-slate-600"
                                     }`}
 
                                 >

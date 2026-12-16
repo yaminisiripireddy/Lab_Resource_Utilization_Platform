@@ -24,14 +24,14 @@ const ExpiredCalibrations = () => {
 
     if (loading) {
         return (
-            <div className="min-h-screen bg-[#0d0e12] flex items-center justify-center">
-                <h2 className="text-white text-xl">Loading...</h2>
+            <div className="min-h-screen bg-white flex items-center justify-center">
+                <h2 className="text-slate-900 text-xl">Loading...</h2>
             </div>
         );
     }
 
     return (
-        <div className="min-h-screen bg-[#0d0e12] text-white px-8 py-8">
+        <div className="min-h-screen bg-white text-slate-900 px-8 py-8">
 
             <div className="flex justify-between items-center mb-8">
 
@@ -40,25 +40,25 @@ const ExpiredCalibrations = () => {
                         Expired Calibrations
                     </h1>
 
-                    <p className="text-gray-400 mt-2">
+                    <p className="text-slate-500 mt-2">
                         Equipment requiring immediate recalibration
                     </p>
                 </div>
 
                 <Link
                     to="/calibrations"
-                    className="bg-gray-700 hover:bg-gray-600 px-5 py-3 rounded-lg"
+                    className="bg-slate-200 hover:bg-slate-300 px-5 py-3 rounded-lg"
                 >
                     Back
                 </Link>
 
             </div>
 
-            <div className="bg-[#161821] rounded-xl border border-white/10 overflow-hidden">
+            <div className="bg-slate-50 rounded-xl border border-slate-200 overflow-hidden">
 
                 <table className="w-full">
 
-                    <thead className="bg-[#1f2230]">
+                    <thead className="bg-slate-100">
                         <tr>
                             <th className="p-4 text-left">Equipment</th>
                             <th className="p-4 text-left">Calibration Date</th>
@@ -76,7 +76,7 @@ const ExpiredCalibrations = () => {
                             <tr>
                                 <td
                                     colSpan="6"
-                                    className="text-center py-10 text-gray-400"
+                                    className="text-center py-10 text-slate-500"
                                 >
                                     No expired calibrations found.
                                 </td>
@@ -88,7 +88,7 @@ const ExpiredCalibrations = () => {
 
                                 <tr
                                     key={record.id}
-                                    className="border-t border-white/10 hover:bg-[#202330]"
+                                    className="border-t border-slate-200 hover:bg-slate-100"
                                 >
 
                                     <td className="p-4">
@@ -112,7 +112,7 @@ const ExpiredCalibrations = () => {
                                     </td>
 
                                     <td className="p-4">
-                                        <span className="bg-red-500/20 text-red-400 px-3 py-1 rounded-full text-sm font-semibold">
+                                        <span className="bg-red-500/20 text-red-600 px-3 py-1 rounded-full text-sm font-semibold">
                                             EXPIRED
                                         </span>
                                     </td>
