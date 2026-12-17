@@ -1,5 +1,6 @@
 package com.example.lab_resource_utilization.repository;
-
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import com.example.lab_resource_utilization.entity.Calibration;
 import com.example.lab_resource_utilization.entity.CalibrationResult;
 import com.example.lab_resource_utilization.entity.Equipment;
@@ -30,7 +31,10 @@ public interface CalibrationRepository extends JpaRepository<Calibration, Long> 
 
     // Get all failed calibrations
     List<Calibration> findByResult(CalibrationResult result);
-
+    
+    @Query("SELECT c FROM Calibration c JOIN FETCH c.equipment")
+    List<Calibration> findAllWithEquipment();
+    
     // Get all active calibrations
     List<Calibration> findByResultAndNextDueDateAfter(
             CalibrationResult result,

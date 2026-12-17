@@ -1,5 +1,5 @@
 package com.example.lab_resource_utilization.service;
-
+import org.springframework.transaction.annotation.Transactional;
 import com.example.lab_resource_utilization.dto.CalibrationRequest;
 import com.example.lab_resource_utilization.dto.CalibrationResponse;
 import com.example.lab_resource_utilization.dto.CalibrationSuccessEmailDTO;
@@ -55,8 +55,10 @@ public class CalibrationServiceImpl implements CalibrationService {
 
         response.setId(calibration.getId());
 
-        response.setEquipmentId(calibration.getEquipment().getId());
-        response.setEquipmentName(calibration.getEquipment().getName());
+        Equipment equipment = calibration.getEquipment();
+
+        response.setEquipmentId(equipment.getId());
+        response.setEquipmentName(equipment.getName());
 
         response.setCalibrationDate(calibration.getCalibrationDate());
         response.setNextDueDate(calibration.getNextDueDate());
@@ -70,7 +72,6 @@ public class CalibrationServiceImpl implements CalibrationService {
         response.setCreatedAt(calibration.getCreatedAt());
         response.setUpdatedAt(calibration.getUpdatedAt());
 
-        Equipment equipment = calibration.getEquipment();
         response.setQuantity(equipment.getQuantity());
 
         Integer activeQty = bookingRepository.sumFutureActiveQuantity(equipment.getId(), LocalDateTime.now());
@@ -100,6 +101,7 @@ public class CalibrationServiceImpl implements CalibrationService {
     }
 
     // Add Calibration
+    @Transactional
     @Override
     public CalibrationResponse addCalibration(CalibrationRequest request) {
 
@@ -136,16 +138,18 @@ public class CalibrationServiceImpl implements CalibrationService {
         return mapToResponse(saved);
     }
         // Get All Calibrations
+    @Transactional(readOnly = true)
     @Override
     public List<CalibrationResponse> getAllCalibrations() {
 
-        return calibrationRepository.findAll()
-                .stream()
-                .map(this::mapToResponse)
-                .collect(Collectors.toList());
+        return calibrationRepository.findAllWithEquipment()
+            .stream()
+            .map(this::mapToResponse)
+            .collect(Collectors.toList());
     }
 
     // Get Calibration By ID
+    @Transactional(readOnly = true)
     @Override
     public CalibrationResponse getCalibrationById(Long id) {
 
@@ -158,6 +162,7 @@ public class CalibrationServiceImpl implements CalibrationService {
     }
 
     // Update Calibration
+    @Transactional
     @Override
     public CalibrationResponse updateCalibration(Long id, CalibrationRequest request) {
 
@@ -201,6 +206,7 @@ public class CalibrationServiceImpl implements CalibrationService {
         return mapToResponse(updated);
     }
         // Delete Calibration
+    @Transactional
     @Override
     public void deleteCalibration(Long id) {
 
@@ -213,6 +219,7 @@ public class CalibrationServiceImpl implements CalibrationService {
     }
 
     // Get Calibration History by Equipment
+    @Transactional(readOnly = true)
     @Override
     public List<CalibrationResponse> getCalibrationHistory(Long equipmentId) {
 
@@ -229,6 +236,7 @@ public class CalibrationServiceImpl implements CalibrationService {
     }
 
     // Get Due Soon Calibrations
+    @Transactional(readOnly = true)
     @Override
     public List<CalibrationResponse> getDueSoonCalibrations(int days) {
 
@@ -243,6 +251,7 @@ public class CalibrationServiceImpl implements CalibrationService {
     }
 
     // Get Expired Calibrations
+    @Transactional(readOnly = true)
     @Override
     public List<CalibrationResponse> getExpiredCalibrations() {
 
@@ -253,6 +262,7 @@ public class CalibrationServiceImpl implements CalibrationService {
                 .collect(Collectors.toList());
     }
         // Get Active Calibrations
+    @Transactional(readOnly = true)
     @Override
     public List<CalibrationResponse> getActiveCalibrations() {
 
@@ -265,7 +275,7 @@ public class CalibrationServiceImpl implements CalibrationService {
                 .map(this::mapToResponse)
                 .collect(Collectors.toList());
     }
-
+    @Transactional(readOnly = true)
     // Get Failed Calibrations
     @Override
     public List<CalibrationResponse> getFailedCalibrations() {
@@ -278,6 +288,7 @@ public class CalibrationServiceImpl implements CalibrationService {
     }
 
     // Dashboard Summary
+    @Transactional(readOnly = true)
     @Override
     public Map<String, Long> getCalibrationSummary() {
 
