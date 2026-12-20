@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const API = "http://localhost:8081/api/maintenance";
+const API = "https://intelligent-laboratory-equipment-sharing-t9hx.onrender.com/api/maintenance";
 
 export const createRequest = (data) => axios.post(API, data);
 
