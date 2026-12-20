@@ -2,7 +2,10 @@ import { useParams, useNavigate } from "react-router-dom";
 import { useState, useEffect, useContext } from "react";
 import { AuthContext } from "../../context/AuthContext";
 import calibrationService from "../../services/calibrationService";
-
+import {
+  getRequestById,
+  updateStatus as updateMaintenanceStatus
+} from "../../services/maintenanceService";
 const WorkOrderDetails = () => {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -19,56 +22,76 @@ const WorkOrderDetails = () => {
     return () => { document.body.style.overflow = ""; };
   }, []);
 
+  
   // Fetch work order
   useEffect(() => {
-    fetch(`http://localhost:8081/api/maintenance/${id}`)
-      .then((res) => res.json())
-      .then(async (data) => {
+    let cancelled = false;
+
+    const fetchWorkOrder = async () => {
+      try {
+        const response = await getRequestById(id);
+        const data = response.data;
+
+        if (cancelled) return;
+
         setRequest(data);
+
         if (data.status === "Completed") {
           try {
             const calRes = await calibrationService.getAllCalibrations();
-            const found = calRes.data.find(c => c.certificateNumber?.includes(`CERT-REQ-${id}-`));
+
+            if (cancelled) return;
+
+            const found = calRes.data.find(c =>
+              c.certificateNumber?.includes(`CERT-REQ-${id}-`)
+            );
+
             if (found) {
               setCalibrationRecord(found);
             }
           } catch (err) {
-            console.error(err);
+            console.error("Calibration fetch failed:", err);
           }
         }
-      })
-      .catch((err) => console.error(err));
+      } catch (err) {
+        console.error("Maintenance details fetch failed:", err);
+      }
+    };
+
+    fetchWorkOrder();
+
+    return () => {
+      cancelled = true;
+    };
   }, [id]);
 
+
+  
   // Update status
   const updateStatus = async (status) => {
     if (status === "Completed") {
       const generatedCert = `CERT-REQ-${request.id}-${Math.floor(1000 + Math.random() * 9000)}`;
-      navigate("/calibrations/add", { 
-        state: { 
+
+      navigate("/calibrations/add", {
+        state: {
           prefilledEquipment: request.equipment,
           prefilledCertificateNumber: generatedCert,
           prefilledTechnician: request.technician,
           maintenanceRequestId: request.id
-        } 
+        }
       });
+
       return;
     }
 
-    const res = await fetch(
-      `http://localhost:8081/api/maintenance/${id}/status`,
-      {
-        method: "PUT",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ status }),
-      }
-    );
-
-    const data = await res.json();
-    setRequest(data);
+    try {
+      const res = await updateMaintenanceStatus(id, status);
+      setRequest(res.data);
+    } catch (err) {
+      console.error("Maintenance status update failed:", err);
+    }
   };
+
 
   if (!request) {
     return <div className="text-slate-900 p-6">Loading...</div>;
